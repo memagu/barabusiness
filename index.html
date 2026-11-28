@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ETSF25 – kursdashboard</title>
+<meta name="description" content="All information för ETSF25 Affärsdriven programvaruutveckling samlad per kursvecka: föreläsningar, seminarier, deadlines och exakt vilka sidor du ska läsa.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%234f46e5'/%3E%3Ctext x='50' y='68' font-size='46' font-family='system-ui,sans-serif' font-weight='700' fill='white' text-anchor='middle'%3EE%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#veckor">Hoppa till veckorna</a>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-code">ETSF25</span>
+    <div class="brand-text">
+      <h1>Affärsdriven programvaruutveckling</h1>
+      <p>The Business of Software · HT 2026</p>
+    </div>
+  </div>
+
+  <nav class="topnav" aria-label="Sektioner">
+    <a href="#nu">Nu</a>
+    <a href="#veckor">Veckor</a>
+    <a href="#deadlines">Deadlines</a>
+    <a href="#litteratur">Litteratur</a>
+    <a class="ext" id="canvasLink" href="#" target="_blank" rel="noopener">Canvas</a>
+  </nav>
+
+  <div class="progress" id="progress" title="Andel avklarade punkter">
+    <svg viewBox="0 0 36 36" aria-hidden="true">
+      <circle class="ring-bg" cx="18" cy="18" r="15.5"></circle>
+      <circle class="ring-fg" id="ringFg" cx="18" cy="18" r="15.5"></circle>
+    </svg>
+    <span id="progressText">0 %</span>
+  </div>
+</header>
+
+<main id="top">
+  <section id="nu" class="now" aria-labelledby="nu-h">
+    <h2 id="nu-h">Läget nu</h2>
+    <div id="nowBody"></div>
+  </section>
+
+  <div class="toolbar">
+    <button type="button" id="btnDone" class="chip-btn" aria-pressed="true">Dölj avklarat</button>
+    <button type="button" id="btnFocus" class="chip-btn" aria-pressed="false">Endast aktuella veckor</button>
+    <button type="button" id="btnReset" class="chip-btn ghost">Nollställ</button>
+    <span class="toolbar-note">Checkboxarna sparas bara i din webbläsare.</span>
+  </div>
+
+  <div id="veckor"></div>
+
+  <section id="deadlines" class="panel" aria-labelledby="dl-h">
+    <h2 id="dl-h">Alla deadlines</h2>
+    <p class="lede">Kursens samtliga inlämningar i datumordning. Tiderna är svensk tid.</p>
+    <div id="deadlineTable"></div>
+  </section>
+
+  <section id="litteratur" class="panel" aria-labelledby="lit-h">
+    <h2 id="lit-h">Litteratur per område</h2>
+    <p class="lede">
+      Kursens läslista, samma uppdelning som på Canvas. Klicka på en rad för att öppna PDF:en
+      på rätt sida. <strong>Läs</strong> = kursen förväntar sig att du läser den,
+      <strong>Skumma</strong> = läs abstract, inledning och slutsats,
+      <strong>Valfri</strong> = fördjupning.
+    </p>
+    <div id="litIndex"></div>
+  </section>
+
+  <section class="panel two-col" aria-labelledby="om-h">
+    <div>
+      <h2 id="om-h">Om kursen</h2>
+      <ul class="facts">
+        <li><strong>Kursansvarig:</strong> <span id="resp"></span></li>
+        <li><strong>Lärare:</strong> <span id="teachers"></span></li>
+        <li><strong>Seminarietider:</strong> klass C <span id="sC"></span>, klass D <span id="sD"></span>, klass E <span id="sE"></span></li>
+        <li><strong>Betyg:</strong> <span id="exam"></span></li>
+      </ul>
+      <p class="small">
+        Seminarierna är obligatoriska. Missar du ett behöver du en skriftlig reflektion på
+        400–1000 ord inom två veckor, och du ska meddela seminarieledarna före seminariet.
+        Missar du fler än två behöver du kontakta kursansvarig.
+      </p>
+    </div>
+    <div>
+      <h2>Snabbkurs i kursen</h2>
+      <div id="tracks"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>
+    Inofficiell dashboard för ETSF25 HT 2026. Kursmaterialet tillhör LTH och respektive författare;
+    PDF:erna är hämtade från kursens Canvas-sida och är tänkta för kursens deltagare.
+  </p>
+  <p>
+    Källor:
+    <a href="https://canvas.education.lu.se/courses/43923" target="_blank" rel="noopener">Canvas</a> ·
+    <a href="pdfs/kursoversikt.pdf" data-pdf="pdfs/kursoversikt.pdf" data-page="1">Kursöversikt</a> ·
+    <a href="pdfs/kursprogram.pdf" data-pdf="pdfs/kursprogram.pdf" data-page="1">Kursprogram</a>
+  </p>
+</footer>
+
+<dialog id="pdfModal" aria-labelledby="pdfTitle">
+  <div class="modal-head">
+    <div class="modal-title">
+      <strong id="pdfTitle">PDF</strong>
+      <span id="pdfPageInfo" class="modal-page"></span>
+    </div>
+    <div class="modal-actions">
+      <button type="button" id="pdfPrev" title="Föregående sida" aria-label="Föregående sida">‹</button>
+      <button type="button" id="pdfNext" title="Nästa sida" aria-label="Nästa sida">›</button>
+      <a id="pdfOpen" href="#" target="_blank" rel="noopener" title="Öppna i ny flik">Öppna ↗</a>
+      <button type="button" id="pdfClose" title="Stäng" aria-label="Stäng">✕</button>
+    </div>
+  </div>
+  <div class="modal-body" id="pdfFrameWrap"></div>
+</dialog>
+
+<script src="data/course.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
