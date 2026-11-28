@@ -3,17 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f4f3ef" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#151614" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f4f3ef" id="themeColor">
 <title>ETSF25 – kursdashboard</title>
 <meta name="description" content="All information för ETSF25 Affärsdriven programvaruutveckling samlad per kursvecka: föreläsningar, seminarier, deadlines och exakt vilka sidor du ska läsa.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("etsf25-theme"); } catch (e) {}
+      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+      var m = document.getElementById("themeColor");
+      if (m) m.content = t === "dark" ? "#151614" : "#f4f3ef";
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%234f46e5'/%3E%3Ctext x='50' y='68' font-size='46' font-family='system-ui,sans-serif' font-weight='700' fill='white' text-anchor='middle'%3EE%3C/text%3E%3C/svg%3E">
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-lecture" viewBox="0 0 24 24"><path d="M3 3.5h18M5 3.5v10.5h14V3.5M12 14v3.5M8.5 21l3.5-3.5 3.5 3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8.5 5.5v13L19 12z" fill="none" stroke="currentColor" stroke-linejoin="round"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M6 3.5h9.5A2.5 2.5 0 0 1 18 6v14.5H8.5A2.5 2.5 0 0 1 6 18zM6 18a2.5 2.5 0 0 1 2.5-2.5H18M10 5v10" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V3.5M6 4.5h12l-2.6 4 2.6 4H6z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9.2" cy="8.4" r="2.9" fill="none" stroke="currentColor"/><path d="M3.6 19c0-2.8 2.5-4.6 5.6-4.6s5.6 1.8 5.6 4.6" fill="none" stroke="currentColor" stroke-linecap="round"/><circle cx="16.8" cy="9" r="2.1" fill="none" stroke="currentColor"/><path d="M16.5 14.4c2.3.2 4.3 1.7 4.3 4.6" fill="none" stroke="currentColor" stroke-linecap="round"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor"/><path d="M12 2.6v2.3M12 19.1v2.3M2.6 12h2.3M19.1 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" fill="none" stroke="currentColor" stroke-linecap="round"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.8A8.6 8.6 0 0 1 9.2 4 8.6 8.6 0 1 0 20 14.8z" fill="none" stroke="currentColor" stroke-linejoin="round"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM14 3v4h4" fill="none" stroke="currentColor" stroke-linejoin="round"/></symbol>
+</svg>
+
 <a class="skip" href="#veckor">Hoppa till veckorna</a>
 
 <header class="topbar">
@@ -29,9 +49,13 @@
     <a href="#nu">Nu</a>
     <a href="#veckor">Veckor</a>
     <a href="#deadlines">Deadlines</a>
-    <a href="#litteratur">Litteratur</a>
+    <a href="#material">Kursmaterial</a>
     <a class="ext" id="canvasLink" href="#" target="_blank" rel="noopener">Canvas</a>
   </nav>
+
+  <button type="button" class="theme-btn" id="themeBtn" aria-label="Byt till mörkt tema">
+    <svg class="ico" width="15" height="15" aria-hidden="true" focusable="false"><use href="#i-moon"></use></svg>
+  </button>
 
   <div class="progress" id="progress" title="Avklarade punkter">
     <span id="progressText">0 av 0</span>
@@ -52,6 +76,8 @@
     <span class="toolbar-note">Checkboxarna sparas bara i din webbläsare.</span>
   </div>
 
+  <nav class="termin" id="termin" aria-label="Kursveckor"></nav>
+
   <div id="veckor"></div>
 
   <section id="deadlines" class="panel" aria-labelledby="dl-h">
@@ -60,17 +86,12 @@
     <div id="deadlineTable"></div>
   </section>
 
-  <details id="litteratur" class="panel">
+  <details id="material" class="panel">
     <summary>
-      <h2>Litteratur per område</h2>
-      <span class="fold-hint">alla källor · klicka för att öppna på rätt sida</span>
+      <h2>Kursmaterial</h2>
+      <span class="fold-hint">litteratur, videor och övriga dokument</span>
     </summary>
-    <p class="lede">
-      Kursens läslista, samma uppdelning som på Canvas. <strong>Läs</strong> = kursen förväntar sig
-      att du läser den, <strong>Skumma</strong> = läs abstract, inledning och slutsats,
-      <strong>Valfri</strong> = fördjupning.
-    </p>
-    <div id="litIndex"></div>
+    <div id="materialBody"></div>
   </details>
 
   <details class="panel">

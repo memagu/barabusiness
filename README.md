@@ -25,7 +25,11 @@ Publicerad på **https://memagu.github.io/barabusiness/**
 - **Progress:** bocka av förberedelse, läsning och deadlines. Sparas i `localStorage` — inget konto,
   ingen server. Ringdiagrammet uppe till höger visar andelen avklarade punkter.
 - **Filter:** *Dölj avklarat* och *Endast aktuella veckor*.
-- **Litteraturindex** per område (BUS/OSS/SPM/PRE/LEG/ETH) med `Läs` / `Skumma` / `Valfri`.
+- **Kursmaterial** i ett enda veck i botten: litteratur per område (BUS/OSS/SPM/PRE/LEG/ETH) med
+  `Läs` / `Skumma` / `Valfri`, alla videor med längd, seminarieuppgifterna S1–S7 samt
+  projekt-/uppsatsbeskrivning, slides och veckans To Do.
+- **Ljust och mörkt tema.** Knappen i huvudet växlar och valet sparas i `localStorage`; utan val
+  följer sidan operativsystemets inställning. Temat sätts före första målningen så inget blinkar.
 - Fungerar offline (förutom att PDF:erna ändå ligger i repot) och i mobil.
 
 ## Design

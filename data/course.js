@@ -121,7 +121,7 @@ window.COURSE = {
           title: "Mullins (2010) — What to do before you write a business plan",
           file: "pdfs/bus-mullins-2010.pdf",
           level: "las",
-          why: "2 sidor. Grunden för S1-frågan om customer-driven feasibility study.",
+          why: "Grunden för S1-frågan om feasibility.",
           chunks: [
             { label: "Hela (s. 1–2)", page: 1 },
           ],
@@ -132,7 +132,7 @@ window.COURSE = {
           title: "Osterwalder (2010) — Business Model Environment + SWOT",
           file: "pdfs/bus-osterwalder-swot.pdf",
           level: "las",
-          why: "Utdrag ur Business Model Generation, boks. 200–203 och 216–224 = alla 12 sidor i filen.",
+          why: "SWOT-underlaget för projektets marknadsanalys.",
           chunks: [
             { label: "Affärsmiljö & trender (s. 1–3)", page: 1 },
             { label: "SWOT-bedömning (s. 4–7)", page: 4 },
@@ -145,7 +145,7 @@ window.COURSE = {
           title: "Khalimonchuk (2021) — How to fill in the Lean Canvas",
           file: "pdfs/bus-khalimonchuk-lean-canvas.pdf",
           level: "las",
-          why: "Steg-för-steg-guide du använder direkt i S1 task 2a.",
+          why: "Steg för steg — används direkt i S1.",
           chunks: [
             { label: "Guiden, 9 block på 20 min (s. 3–7)", page: 3 },
             { label: "Varför Lean Canvas (s. 2)", page: 2 },
@@ -157,7 +157,7 @@ window.COURSE = {
           title: "Bjarnason (2021) — Prototyping practices in software startups",
           file: "pdfs/bus-bjarnason-2021.pdf",
           level: "las",
-          why: "Kort konferenspapper (6 s.). Fokus på avsnitt I, II.C–D, V och VI.",
+          why: "Varför startups prototypa. Kort papper.",
           chunks: [
             { label: "Intro + metod (s. 1–2)", page: 1 },
             { label: "Resultat (s. 3–5)", page: 3 },
@@ -170,7 +170,7 @@ window.COURSE = {
           title: "Bjarnason m.fl. (2023) — An empirically based model of software prototyping",
           file: "pdfs/bus-bjarnason-2023.pdf",
           level: "las",
-          why: "Kursens huvudreferens för prototyping. Läs abstraktet + §5 (modellen) + §6.3 (validering). Hoppa över metodavsnitten.",
+          why: "Kursens huvudreferens. Hoppa över metoden.",
           chunks: [
             { label: "Abstrakt (s. 1)", page: 1 },
             { label: "§5 Resultat: PAM-modellen (s. 12–23)", page: 12 },
@@ -183,7 +183,7 @@ window.COURSE = {
           title: "Olsen (2015) — The Lean Product Playbook",
           file: "pdfs/bus-olsen-lean-product-playbook.pdf",
           level: "las",
-          why: "Kursen säger s. xvii–xxii + kap 1–2. I PDF:en = introduktionen och de två första kapitlen.",
+          why: "Product–market fit, problem vs lösning.",
           chunks: [
             { label: "Introduktion (s. xvii–xxii → PDF 18–23)", page: 18 },
             { label: "Kap 1: product–market fit (PDF 26–35)", page: 26 },
@@ -197,7 +197,7 @@ window.COURSE = {
           file: null,
           link: "https://theforge.mcmaster.ca/wp-content/uploads/2024/02/The-Mom-Test.pdf",
           level: "las",
-          why: "Läs s. 7–22 och cheat sheet s. 114–118. Finns även som två korta videor på Canvas.",
+          why: "Så frågar du användare utan att ljuga.",
           chunks: [],
         },
         {
@@ -207,7 +207,7 @@ window.COURSE = {
           file: null,
           link: "https://canvas.education.lu.se/courses/43923/pages/kurslitteratur-med-lashanvisningar",
           level: "valfri",
-          why: "Boken finns inte som PDF i Canvas. s. 98–101 (uppl. 7) / 110–113 (uppl. 8) / 108–113 (uppl. 9).",
+          why: "Nulägesanalys/SWOT. Inte som PDF.",
           chunks: [],
         },
       ],
@@ -298,7 +298,7 @@ window.COURSE = {
           title: "Riehle (2009) — The commercial open source business model",
           file: "pdfs/oss-riehle-2009.pdf",
           level: "las",
-          why: "Kursen pekar ut §1 och §3. §3 ger definitionerna community vs commercial OSS som du använder i S2.",
+          why: "Community vs commercial OSS — för S2.",
           chunks: [
             { label: "§1 Introduktion (s. 1–2)", page: 1 },
             { label: "§3 Community vs commercial OSS (s. 3–5)", page: 3 },
@@ -311,7 +311,7 @@ window.COURSE = {
           title: "Lindman m.fl. (2011) — Matching OSS licenses with business models",
           file: "pdfs/oss-lindman-2011.pdf",
           level: "las",
-          why: "Kort IEEE Software-artikel (5 s.) om permissiva vs restriktiva licenser — direkt underlag för S2 task 2.",
+          why: "Permissiva vs restriktiva licenser.",
           chunks: [{ label: "Hela (s. 1–5)", page: 1 }],
         },
         {
@@ -320,7 +320,7 @@ window.COURSE = {
           title: "Jansen & Cusumano (2012) — Defining software ecosystems",
           file: "pdfs/oss-jansen-2012.pdf",
           level: "skum",
-          why: "Läs §1, §3.2, §3.4, §5 (intro) och §5.1. Resten är klassificeringsmodell och statistik — skumma.",
+          why: "Software vs business ecosystem. Skumma resten.",
           chunks: [
             { label: "§1 + §2 (s. 1–4)", page: 1 },
             { label: "§3.2 Business ecosystems (s. 5)", page: 5 },
@@ -334,7 +334,7 @@ window.COURSE = {
           title: "Schöttle (2019) — Open source license compliance: why and how?",
           file: "pdfs/oss-schottle-2019.pdf",
           level: "las",
-          why: "5 sidor om licensuppföljning i praktiken — bra bakgrund både för S2 och för uppsatsens OSS-del.",
+          why: "Licensuppföljning i praktiken.",
           chunks: [{ label: "Hela (s. 1–5)", page: 1 }],
         },
         {
@@ -343,7 +343,7 @@ window.COURSE = {
           title: "Heidrich m.fl. (2016) — Exploiting big data's benefits",
           file: "pdfs/oss-heidrich-2016.pdf",
           level: "skum",
-          why: "Kopplar användardata till affärsnytta (F3). 6 sidor — läs inledning och slutsats, skumma mitten.",
+          why: "Användardata som affärsnytta.",
           chunks: [{ label: "Hela (s. 1–6)", page: 1 }],
         },
       ],
@@ -467,7 +467,7 @@ window.COURSE = {
           title: "McBride (2016) — Project management basics",
           file: "pdfs/spm-mcbride-2016.pdf",
           level: "las",
-          why: "Kursen säger s. xiii–xiv och 1–2 — hela utdraget är 4 sidor.",
+          why: "Grunderna i projektledning.",
           chunks: [{ label: "Hela (s. 1–4)", page: 1 }],
         },
         {
@@ -476,7 +476,7 @@ window.COURSE = {
           title: "Ghazi m.fl. (2014) — Looking for the Holy Grail of software development",
           file: "pdfs/spm-ghazi-2014.pdf",
           level: "las",
-          why: "4 sidor. Tabell 1 och 2 är underlaget för S3-fråga 2 (teknik vs management).",
+          why: "Teknik vs management som framgångsfaktor.",
           chunks: [
             { label: "Hela (s. 1–4), tabell 1–2 på s. 3", page: 1 },
           ],
@@ -487,7 +487,7 @@ window.COURSE = {
           title: "Taxén (2011) — System anatomy (utdrag)",
           file: "pdfs/spm-taxen-2011.pdf",
           level: "las",
-          why: "Läs kap 2 (s. 1–4) — det är anatomibegreppet du använder i S3. Kap 4–5 skummas.",
+          why: "Systemanatomin du använder i S3.",
           chunks: [
             { label: "Kap 2: systemanatomi (s. 1–4)", page: 1 },
             { label: "Utdrag kap 4–5 (s. 5–14, skumma)", page: 5 },
@@ -499,7 +499,7 @@ window.COURSE = {
           title: "Pasha m.fl. (2018) — Critical analysis of software risk management techniques",
           file: "pdfs/spm-pasha-2018.pdf",
           level: "skum",
-          why: "Kursen säger avsnitt I–III. Det är s. 1–8; IV och framåt är jämförelsemodell.",
+          why: "Riskhantering i stora system. Läs I–III.",
           chunks: [
             { label: "§I–III (s. 1–8)", page: 1 },
             { label: "§IV–V jämförelse (s. 8–12, valfri)", page: 8 },
@@ -511,7 +511,7 @@ window.COURSE = {
           title: "Hughes & Cotterell — Metoder för riskanalys (kap 2)",
           file: "pdfs/spm-hughes-ch2-risk.pdf",
           level: "las",
-          why: "2 sidor. Direkt användbart för riskavsnittet i projektrapporten.",
+          why: "Riskanalysmetoder för rapporten.",
           chunks: [{ label: "Hela (s. 1–2)", page: 1 }],
         },
         {
@@ -520,7 +520,7 @@ window.COURSE = {
           title: "Hughes & Cotterell — Resursallokering (kap 8)",
           file: "pdfs/spm-hughes-ch8-resource.pdf",
           level: "las",
-          why: "2 sidor om resursallokering.",
+          why: "Resursallokering.",
           chunks: [{ label: "Hela (s. 1–2)", page: 1 }],
         },
         {
@@ -529,7 +529,7 @@ window.COURSE = {
           title: "Hughes & Cotterell — Metoder för kostnadsuppskattning (kap 5)",
           file: "pdfs/spm-hughes-ch5-cost.pdf",
           level: "valfri",
-          why: "15 sidor. Skumma om ni redan har en uppskattningsmetod i gruppen.",
+          why: "Kostnadsuppskattning. Skumma vid behov.",
           chunks: [{ label: "Hela (s. 1–15)", page: 1 }],
         },
         {
@@ -539,7 +539,7 @@ window.COURSE = {
           file: null,
           link: "https://canvas.education.lu.se/courses/43923/pages/kurslitteratur-med-lashanvisningar",
           level: "valfri",
-          why: "Boken finns inte som PDF. Riskkapitlet (kap 10, s. 229–238) är det mest användbara.",
+          why: "Riskkapitlet är det mest användbara.",
           chunks: [],
         },
       ],
@@ -661,7 +661,7 @@ window.COURSE = {
           title: "Bjarnason (2019) — Structuring text: top-down writing & section moves",
           file: "pdfs/pre-bjarnason-structuring-text-2019.pdf",
           level: "las",
-          why: "2 sidor som styr hela uppsatsens introduktion. Läs före S4.",
+          why: "Strukturen för uppsatsens introduktion.",
           chunks: [
             { label: "Moves & steps (s. 1)", page: 1 },
             { label: "Exempel på en introduktion (s. 2)", page: 2 },
@@ -673,7 +673,7 @@ window.COURSE = {
           title: "Höst m.fl. (2006) — Att genomföra examensarbete (utdrag)",
           file: "pdfs/pre-host-exjobb-2006.pdf",
           level: "las",
-          why: "Kursen säger s. 60–70 (och 127–130). Hela utdraget är 8 sidor.",
+          why: "Att skriva och strukturera examensarbete.",
           chunks: [{ label: "Hela (s. 1–8)", page: 1 }],
         },
         {
@@ -682,7 +682,7 @@ window.COURSE = {
           title: "Höst (2022) — EDAA35, kapitel 3 och 7",
           file: "pdfs/pre-host-edaa35-2022.pdf",
           level: "skum",
-          why: "Kursen säger kap 3 s. 9–16 och kap 7 s. 51–60. I PDF:en: kap 3 = s. 15–22, kap 7 = s. 57–66.",
+          why: "Vetenskapliga artiklar och referenshantering.",
           chunks: [
             { label: "Kap 3: vetenskapliga artiklar & sökning (s. 15–22)", page: 15 },
             { label: "Kap 7: referenshantering (s. 57–66)", page: 57 },
@@ -695,7 +695,7 @@ window.COURSE = {
           file: null,
           link: "https://canvas.education.lu.se/courses/43923/pages/kurslitteratur-med-lashanvisningar",
           level: "valfri",
-          why: "s. 136–140 (uppl. 8) / 148–152 (uppl. 9). Boken finns inte som PDF.",
+          why: "Retorisk disposition. Inte som PDF.",
           chunks: [],
         },
         {
@@ -705,7 +705,7 @@ window.COURSE = {
           file: null,
           link: "https://canvas.education.lu.se/courses/12628",
           level: "valfri",
-          why: "Samlar videor och checklistor. Använd som uppslagsverk, inte som sammanhängande läsning.",
+          why: "Uppslagsverk, inte sammanhängande läsning.",
           chunks: [],
         },
       ],
@@ -791,7 +791,7 @@ window.COURSE = {
           title: "D1 WIPO — What is intellectual property?",
           file: "pdfs/leg-d1-wipo-what-is-ip.pdf",
           level: "las",
-          why: "Läs 3–7, 10–11, 14–15 och 22–24. Hoppa över patentens territoriella förfarande (8–9), geografiska indikationer (18–21) och om WIPO som organisation (27–28).",
+          why: "IPR-typerna. Hoppa över patentförfarandet.",
           chunks: [
             { label: "Vad är IP + varför det spelar roll (s. 3–4)", page: 3 },
             { label: "Kategorier + patent (s. 5–7)", page: 5 },
@@ -806,7 +806,7 @@ window.COURSE = {
           title: "D3 European IPR Helpdesk — IPR management in software development",
           file: "pdfs/leg-d3-ipr-in-software.pdf",
           level: "las",
-          why: "Viktigast av allt: tabellen på s. 3 som mappar IPR-typ mot mjukvarukomponent (Task 1). Läs även licenskategorierna s. 5–7 och compliance s. 12.",
+          why: "Tabellen på s. 3 ger hela Task 1.",
           chunks: [
             { label: "§1 IPR-typer + tabellen (s. 2–4)", page: 2 },
             { label: "§2.1 FOSS-licenser: permissiv/reciprok/kontextuell (s. 5–7)", page: 5 },
@@ -819,7 +819,7 @@ window.COURSE = {
           title: "D4 Datainspektionen — Enkla grunder i dataskydd",
           file: "pdfs/leg-d4-gdpr-grunder.pdf",
           level: "las",
-          why: "4 sidor infografik. Svarar ordagrant på två av entry-frågorna (känsliga uppgifter s. 2, fritidsintressen s. 3).",
+          why: "Svarar på två av entry-frågorna ordagrant.",
           chunks: [
             { label: "Vad är en personuppgift? (s. 1)", page: 1 },
             { label: "Rättsliga grunder + känsliga uppgifter (s. 2)", page: 2 },
@@ -832,7 +832,7 @@ window.COURSE = {
           title: "D5 Dataskydd — Bättre regler för små företag",
           file: "pdfs/leg-d5-gdpr-sma-foretag.pdf",
           level: "skum",
-          why: "Broschyr. Läs vad som räknas som personuppgift (s. 1) och vad företag måste göra (s. 3–4).",
+          why: "Personuppgifter och vad företag måste göra.",
           chunks: [
             { label: "Vad är personuppgifter (s. 1)", page: 1 },
             { label: "Vad ditt företag måste göra (s. 3–4)", page: 3 },
@@ -844,7 +844,7 @@ window.COURSE = {
           title: "Gatto (2019) — Open source software policies",
           file: "pdfs/leg-gatto-2019.pdf",
           level: "las",
-          why: "Kärnan för Task 3: tainting (s. 2), patent (s. 3) och dual licensing (s. 4). Policychecklistan s. 4–6 skummas.",
+          why: "Tainting, patent och dual licensing.",
           chunks: [
             { label: "Varför OSS-policy + tainting (s. 1–2)", page: 1 },
             { label: "Patent i OSS-licenser (s. 3)", page: 3 },
@@ -858,7 +858,7 @@ window.COURSE = {
           file: null,
           link: "https://www.open.edu/openlearn/science-maths-technology/software-and-the-law/content-section-3.3",
           level: "las",
-          why: "Kort intervju med EPO om varför mjukvara ”som sådan” inte är patenterbart i Europa och vad som krävs i stället (teknisk bidrag). Läs bara 3.3.",
+          why: "Varför mjukvara inte patenteras i EU.",
           chunks: [],
         },
         {
@@ -867,7 +867,7 @@ window.COURSE = {
           title: "D2 WIPO — Technology trends 2019: Artificial Intelligence (extraläsning)",
           file: "pdfs/leg-d2-wipo-ai.pdf",
           level: "valfri",
-          why: "Bara om din uppsats har AI-koppling. 158 sidor — läs sammanfattningen.",
+          why: "Bara om uppsatsen handlar om AI.",
           chunks: [{ label: "Sammanfattning (s. 1–20)", page: 1 }],
         },
       ],
@@ -967,7 +967,7 @@ window.COURSE = {
           title: "Berenbach & Broy (2009) — Professional and ethical dilemmas in SE",
           file: "pdfs/eth-berenbach-2009.pdf",
           level: "las",
-          why: "7 sidor. Huvudkällan för S6 task 2 — dilemmatabellen.",
+          why: "Dilemmatabellen för S6.",
           chunks: [{ label: "Hela (s. 1–7)", page: 1 }],
         },
         {
@@ -976,7 +976,7 @@ window.COURSE = {
           title: "Rashid m.fl. (2009) — Software engineering ethics in a digital world",
           file: "pdfs/eth-rashid-2009.pdf",
           level: "las",
-          why: "8 sidor. Dual use-diskussionen som entry-fråga 2 bygger på.",
+          why: "Dual use — grunden för entry-fråga 2.",
           chunks: [{ label: "Hela (s. 1–8)", page: 1 }],
         },
         {
@@ -985,7 +985,7 @@ window.COURSE = {
           title: "Olsen (2008) — The $100,000 keying error",
           file: "pdfs/eth-olsen-2008.pdf",
           level: "las",
-          why: "3 sidor. Fallet som entry-fråga 3 och debatt-case 2 utgår från.",
+          why: "Fallet bakom entry-fråga 3.",
           chunks: [{ label: "Hela (s. 1–3)", page: 1 }],
         },
         {
@@ -994,7 +994,7 @@ window.COURSE = {
           title: "Hatton & van Genuchten (2016) — When software crosses a line",
           file: "pdfs/eth-hatton-2016.pdf",
           level: "las",
-          why: "3 sidor om när mjukvara blir farlig.",
+          why: "När mjukvara blir farlig.",
           chunks: [{ label: "Hela (s. 1–3)", page: 1 }],
         },
         {
@@ -1003,7 +1003,7 @@ window.COURSE = {
           title: "Spinellis (2016) — Developer, debug thyself",
           file: "pdfs/eth-spinellis-2016.pdf",
           level: "las",
-          why: "3 sidor, kort och läsvärd.",
+          why: "Kort om utvecklarens eget ansvar.",
           chunks: [{ label: "Hela (s. 1–3)", page: 1 }],
         },
       ],
@@ -1098,6 +1098,18 @@ window.COURSE = {
       ],
       readings: [],
     },
+  ],
+
+  /* Övrigt material som inte hör till en viss vecka. */
+  materials: [
+    { label: "Kursöversikt", file: "pdfs/kursoversikt.pdf", note: "Hela terminen: schema och alla deadlines på en sida" },
+    { label: "Kursprogram", file: "pdfs/kursprogram.pdf", note: "Innehåll, läsanvisningar och betygskriterier" },
+    { label: "Projektuppgiften", file: "pdfs/project-assignment.pdf", note: "Task 1–13 med betygskriterier" },
+    { label: "Uppsatsuppgiften", file: "pdfs/essay-assignment.pdf", note: "Krav, disposition och betygsmatris" },
+    { label: "F7 — planering & skrivande", file: "pdfs/f7b-planering-skrivande.pdf", note: "Slides från föreläsningen" },
+    { label: "F8 — patent, copyright & GDPR", file: "pdfs/f8-legal-patent-gdpr.pdf", note: "Slides från Fredrik Edman" },
+    { label: "Veckans To Do, kv 2", file: "pdfs/kv2-todo.pdf", note: "Lärarnas checklista" },
+    { label: "Veckans To Do, kv 4", file: "pdfs/kv4-todo.pdf", note: "Lärarnas checklista" },
   ],
 
   /* Projektets och uppsatsens uppgiftstrappa, för referens. */

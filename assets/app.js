@@ -82,6 +82,45 @@
 
   /* ------------------------------------------------------------ header */
 
+  /* ------------------------------------------------------------- tema */
+
+  const themeBtn = $("#themeBtn");
+  const themeMeta = $("#themeColor");
+
+  function applyTheme(mode, persist) {
+    document.documentElement.dataset.theme = mode;
+    if (themeMeta) themeMeta.content = mode === "dark" ? "#151614" : "#f4f3ef";
+    if (themeBtn) {
+      themeBtn.innerHTML = `<svg class="ico" width="15" height="15" aria-hidden="true" focusable="false"><use href="#i-${
+        mode === "dark" ? "sun" : "moon"
+      }"></use></svg>`;
+      themeBtn.setAttribute(
+        "aria-label",
+        mode === "dark" ? "Byt till ljust tema" : "Byt till mörkt tema"
+      );
+    }
+    if (persist) {
+      try {
+        localStorage.setItem("etsf25-theme", mode);
+      } catch {}
+    }
+  }
+
+  applyTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+
+  themeBtn?.addEventListener("click", () => {
+    applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark", true);
+  });
+
+  /* följ OS-inställningen så länge användaren inte valt själv */
+  matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", (e) => {
+    let saved = null;
+    try {
+      saved = localStorage.getItem("etsf25-theme");
+    } catch {}
+    if (!saved) applyTheme(e.matches ? "dark" : "light");
+  });
+
   $("#canvasLink").href = C.canvas;
   $("#resp").textContent = `${C.responsible.name} (${C.responsible.email})`;
   $("#teachers").textContent = C.teachers;
@@ -173,6 +212,26 @@
     return el("span", "tag " + cls, track);
   }
 
+  const icon = (name, size = 14) => {
+    const NS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("class", "ico");
+    svg.setAttribute("width", size);
+    svg.setAttribute("height", size);
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("focusable", "false");
+    const use = document.createElementNS(NS, "use");
+    use.setAttribute("href", "#i-" + name);
+    svg.append(use);
+    return svg;
+  };
+
+  const sectionTitle = (txt, ic) => {
+    const h = el("h4");
+    h.append(icon(ic), document.createTextNode(txt));
+    return h;
+  };
+
   const LEVEL = { las: "Läs", skum: "Skumma", valfri: "Valfri" };
 
   function renderLecture(l) {
@@ -243,6 +302,7 @@
     const band = el("section", "band");
 
     const head = el("div", "sem-head");
+    head.append(icon("people", 16));
     head.append(el("h3", null, `${s.id} · ${s.title}`));
     head.append(trackTag(s.track));
     band.append(head);
@@ -258,7 +318,8 @@
 
     const links = el("div", "sem-links");
     if (s.file) {
-      const a = el("a", "doclink", "Seminarieuppgiften");
+      const a = el("a", "doclink");
+      a.append(icon("doc", 12), document.createTextNode("Seminarieuppgiften"));
       a.href = s.file;
       a.dataset.pdf = s.file;
       a.dataset.page = "1";
@@ -266,7 +327,8 @@
       links.append(a);
     }
     (s.links || []).forEach((l) => {
-      const a = el("a", "doclink", l.label);
+      const a = el("a", "doclink");
+      a.append(icon("doc", 12), document.createTextNode(l.label));
       a.href = l.file;
       a.dataset.pdf = l.file;
       a.dataset.page = String(l.page || 1);
@@ -336,7 +398,7 @@
 
   function renderReadings(w) {
     const band = el("section", "band");
-    band.append(el("h4", null, "Läsning"));
+    band.append(sectionTitle("Läsning", "book"));
     const table = el("div", "rtable");
 
     (w.readings || []).forEach((r) => {
@@ -403,6 +465,18 @@
       )
     );
     const peek = el("span", "week-peek");
+    const stats = el("span", "week-stats");
+    const addStat = (ic, n, label) => {
+      if (!n) return;
+      const sp = el("span", "stat");
+      sp.title = `${n} ${label}`;
+      sp.append(icon(ic, 13), el("b", null, String(n)));
+      stats.append(sp);
+    };
+    addStat("lecture", w.lectures?.length, "föreläsningar");
+    addStat("play", w.videos?.length, "videor");
+    addStat("book", w.readings?.length, "texter");
+    addStat("flag", w.deadlines?.length, "deadlines");
     if (w.seminar) peek.append(el("span", null, `${w.seminar.id} ${w.seminar.day}`));
     const nd = (w.deadlines || [])
       .map((d) => ({ ...d, due: parse(d.date) }))
@@ -415,8 +489,8 @@
       if (cd.past || !cd.bad) t.classList.add("calm");
       peek.append(t);
     }
+    peek.append(stats);
     txt.append(peek);
-    txt.append(el("span", "week-sum", w.summary));
     head.append(txt);
 
     const chev = el("span", "week-chev");
@@ -425,12 +499,13 @@
     sec.append(head);
 
     const body = el("div", "week-body");
+    if (w.summary) body.append(el("p", "week-sum", w.summary));
 
     /* band 1: schema + deadlines */
     const band1 = el("div", "band band-2");
 
     const c1 = el("div", "bcol");
-    c1.append(el("h4", null, "Schema"));
+    c1.append(sectionTitle("Schema", "lecture"));
     if (w.lectures?.length) {
       w.lectures.forEach((l) => c1.append(renderLecture(l)));
     } else {
@@ -439,7 +514,7 @@
     (w.extra || []).forEach((l) => c1.append(renderLecture(l)));
 
     if (w.videos?.length) {
-      c1.append(el("h5", null, "Video"));
+      c1.append(sectionTitle("Video", "play"));
       const vl = el("div", "vid-list");
       w.videos.forEach((v) => {
         const row = el("div", "vid");
@@ -455,7 +530,7 @@
     }
 
     const c2 = el("div", "bcol");
-    c2.append(el("h4", null, "Deadlines"));
+    c2.append(sectionTitle("Deadlines", "flag"));
     if (!w.deadlines?.length) {
       c2.append(el("p", "empty", "Inget att lämna in."));
     } else {
@@ -473,6 +548,22 @@
 
     sec.append(body);
     return sec;
+  }
+
+  function renderTermin() {
+    const host = $("#termin");
+    if (!host) return;
+    host.innerHTML = "";
+    C.weeks.forEach((w) => {
+      const st = weekState(w);
+      const a = el("a", "tw " + st);
+      a.href = "#kv" + w.n;
+      a.dataset.gotoWeek = w.n;
+      a.setAttribute("aria-label", `${w.label}: ${w.theme}`);
+      if (st === "current") a.setAttribute("aria-current", "step");
+      a.append(el("span", "tw-n", w.n <= 7 ? String(w.n) : "jan"));
+      host.append(a);
+    });
   }
 
   function renderWeeks() {
@@ -534,10 +625,41 @@
     ETH: "Kv 6 · Etik",
   };
 
-  function renderLitIndex() {
-    const host = $("#litIndex");
+  function matRow({ title, meta, iconName = "doc", file, page = 1, link, note }) {
+    const row = el("div", "lit-row");
+    const main = el("div", "lr-main");
+
+    if (file) {
+      const b = el("button", "linklike");
+      b.type = "button";
+      b.dataset.pdf = file;
+      b.dataset.page = String(page);
+      b.dataset.title = title;
+      b.append(icon(iconName, 12), el("span", null, title));
+      main.append(b);
+    } else {
+      const a = el("a");
+      a.href = link;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.append(icon(iconName, 12), el("span", null, title));
+      main.append(a);
+    }
+    if (note) main.append(el("span", "lr-note", note));
+
+    row.append(main, el("span", "lr-when", meta || ""));
+    return row;
+  }
+
+  function renderMaterial() {
+    const host = $("#materialBody");
+    if (!host) return;
     host.innerHTML = "";
     const seen = new Set();
+
+    /* 1. Litteratur, per kursvecka */
+    const lit = el("div", "mat-section");
+    lit.append(el("h3", "mat-title", "Litteratur"));
 
     Object.keys(AREA_NAMES).forEach((area) => {
       const rows = [];
@@ -551,36 +673,56 @@
       if (!rows.length) return;
 
       const g = el("div", "lit-group");
-      g.append(el("h3", null, AREA_NAMES[area]));
+      g.append(el("h4", null, AREA_NAMES[area]));
       rows.forEach(({ r, w }) => {
-        const row = el("div", "lit-row");
-        const left = el("div");
-        if (r.file) {
-          const b = el("button", "linklike", r.title);
-          b.type = "button";
-          b.dataset.pdf = r.file;
-          b.dataset.page = String(r.chunks?.[0]?.page || 1);
-          b.dataset.title = r.title;
-          left.append(b);
-        } else if (r.link) {
-          const a = el("a", null, r.title);
-          a.href = r.link;
-          a.target = "_blank";
-          a.rel = "noopener";
-          left.append(a);
-        } else {
-          left.append(document.createTextNode(r.title));
-        }
-        const right = el(
-          "span",
-          "lr-when",
-          `${w.label} · ${r.level === "las" ? "läs" : r.level === "skum" ? "skumma" : "valfri"}`
+        const level = LEVEL[r.level];
+        g.append(
+          matRow({
+            title: r.title,
+            meta: `${w.label}, ${level.toLowerCase()}`,
+            iconName: "book",
+            file: r.file || undefined,
+            page: r.chunks?.[0]?.page || 1,
+            link: r.file ? undefined : r.link,
+            note: r.why,
+          })
         );
-        row.append(left, right);
-        g.append(row);
       });
-      host.append(g);
+      lit.append(g);
     });
+    host.append(lit);
+
+    /* 2. Videor */
+    const vids = [];
+    C.weeks.forEach((w) => (w.videos || []).forEach((v) => vids.push({ ...v, week: w.label })));
+    if (vids.length) {
+      const box = el("div", "mat-section");
+      box.append(el("h3", "mat-title", `Videor (${vids.length})`));
+      vids.forEach((v) =>
+        box.append(matRow({ title: v.label, meta: `${v.week}, ${v.len}`, iconName: "play", link: v.url }))
+      );
+      host.append(box);
+    }
+
+    /* 3. Övrigt: seminarieuppgifter + dokument */
+    const misc = el("div", "mat-section");
+    misc.append(el("h3", "mat-title", "Övrigt material"));
+
+    C.weeks.forEach((w) => {
+      if (!w.seminar?.file) return;
+      misc.append(
+        matRow({
+          title: `${w.seminar.id} · ${w.seminar.title}`,
+          meta: w.label,
+          iconName: "people",
+          file: w.seminar.file,
+        })
+      );
+    });
+    (C.materials || []).forEach((m) =>
+      misc.append(matRow({ ...m, iconName: "doc", page: m.page || 1 }))
+    );
+    host.append(misc);
   }
 
   /* ------------------------------------------------------------ tracks */
@@ -748,9 +890,10 @@
   /* -------------------------------------------------------------- init */
 
   renderNow();
+  renderTermin();
   renderWeeks();
   renderDeadlineTable();
-  renderLitIndex();
+  renderMaterial();
   renderTracks();
   updateProgress();
   applyFilters();
