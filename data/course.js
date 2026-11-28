@@ -47,6 +47,7 @@ window.COURSE = {
       ],
       seminar: {
         id: "S1",
+        day: "fre 6/11",
         title: "Projekt kick-off & affärsmodellering",
         leader: "RG",
         track: "Projekt",
@@ -97,6 +98,23 @@ window.COURSE = {
           what: "Anmälan till projektgrupp",
           track: "projekt",
           detail: "Anmälan låser också din seminarieklass (C–E).",
+        },
+      ],
+      videos: [
+        {
+          label: "Projekt: att komma igång",
+          len: "8:32",
+          url: "https://canvas.education.lu.se/courses/43923/pages/video-projekt-att-komma-igang-8-32",
+        },
+        {
+          label: "Kamratgranskning: varför?",
+          len: "6:00",
+          url: "https://canvas.education.lu.se/courses/43923/pages/video-kamratgranskning-varfor-6-00",
+        },
+        {
+          label: "The Mom Test — kort intro",
+          len: "3:31",
+          url: "https://www.youtube.com/watch?v=Hla1jzhan78",
         },
       ],
       readings: [
@@ -225,6 +243,7 @@ window.COURSE = {
       ],
       seminar: {
         id: "S2",
+        day: "fre 13/11",
         title: "OSS & affärsekosystem",
         leader: "RG",
         track: "Projekt + uppsats",
@@ -352,7 +371,8 @@ window.COURSE = {
           room: "Canvas",
           title: "VF5 — SPM II: planeringstekniker",
           who: "inspelad",
-          note: "Systemanatomi, nätverksplanering, kostnadsuppskattning, risk, resursallokering.",
+          url: "https://canvas.education.lu.se/courses/43923/pages/video-vf5-spm-ii-lecture-1-01-54",
+          note: "Systemanatomi, nätverksplanering, kostnadsuppskattning, risk, resursallokering. 1:01:54.",
         },
         {
           day: "video",
@@ -360,11 +380,40 @@ window.COURSE = {
           room: "Canvas",
           title: "VF6 — Skrivande: skrivprocess & struktur",
           who: "inspelad",
+          url: "https://canvas.education.lu.se/courses/43923/pages/video-vf6-presentation-and-writing-1-09",
           note: "Förbereder S4 nästa vecka.",
+        },
+      ],
+      videos: [
+        {
+          label: "VF5a — Systemanatomi & planering",
+          len: "11:16",
+          url: "https://canvas.education.lu.se/courses/43923/pages/video-vf5a-system-anatomiplanering-11-16",
+        },
+        {
+          label: "VF5b — Nätverksplanering",
+          len: "7:05",
+          url: "https://canvas.education.lu.se/courses/43923/pages/video-vf5b-natverksplanering-7-05",
+        },
+        {
+          label: "VF5c — Metoder för kostnadsuppskattningar",
+          len: "12:50",
+          url: "https://canvas.education.lu.se/courses/43923/pages/video-vf5c-metoder-for-kostnadsuppskattningar-12-50",
+        },
+        {
+          label: "VF5d — Riskhantering",
+          len: "9:04",
+          url: "https://canvas.education.lu.se/courses/43923/pages/video-vf5d-riskhantering-9-04",
+        },
+        {
+          label: "VF5e — Resursallokering",
+          len: "6:59",
+          url: "https://canvas.education.lu.se/courses/43923/pages/video-vf5e-resursallokering-6-59",
         },
       ],
       seminar: {
         id: "S3",
+        day: "fre 20/11",
         title: "Projektplanering (SPM)",
         leader: "MW",
         track: "Projekt",
@@ -534,6 +583,7 @@ window.COURSE = {
       ],
       seminar: {
         id: "S4",
+        day: "fre 27/11",
         title: "Uppsats kick-off & skrivande",
         leader: "MW",
         track: "Projekt + uppsats",
@@ -591,6 +641,28 @@ window.COURSE = {
           what: "P · Utkast 2 (med läraråterkoppling)",
           track: "projekt",
           detail: "Andra versionen — den läraren ger återkoppling på.",
+        },
+      ],
+      videos: [
+        {
+          label: "Skrivprocessen: skapa och använda outlines",
+          len: "7:24",
+          url: "https://www.youtube.com/watch?v=_ZWe3mmLcoA",
+        },
+        {
+          label: "Strukturera texten för överskådlighet",
+          len: "8:15",
+          url: "https://www.youtube.com/watch?v=yuxPa2zgpnM",
+        },
+        {
+          label: "Skapa flyt med styckeindelning & kärnmeningar",
+          len: "1:34",
+          url: "https://www.youtube.com/watch?v=-NCDpG-pfEs",
+        },
+        {
+          label: "Integrera källor: positionering och stance",
+          len: "6:43",
+          url: "https://www.youtube.com/watch?v=yMRGXVI_hqo",
         },
       ],
       readings: [
@@ -662,6 +734,7 @@ window.COURSE = {
       lectures: [],
       seminar: {
         id: "S5",
+        day: "fre 4/12",
         title: "Juridik: patent, copyright, varumärke, GDPR",
         leader: "MW",
         track: "Uppsats",
@@ -845,6 +918,7 @@ window.COURSE = {
       ],
       seminar: {
         id: "S6",
+        day: "fre 11/12",
         title: "Etik i mjukvaruutveckling",
         leader: "MW",
         track: "Uppsats",
@@ -967,6 +1041,7 @@ window.COURSE = {
       lectures: [],
       seminar: {
         id: "S7",
+        day: "fre 18/12",
         title: "Affärspitch + diskutantroll",
         leader: "MW",
         track: "Projekt",

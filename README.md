@@ -13,6 +13,12 @@ Publicerad på **https://memagu.github.io/barabusiness/**
 - **Per kursvecka (kv 1–7 + januari):** föreläsningar med tid/rum/lärare, seminarium med
   förberedelsechecklista, entry-frågor (med "svar / var det står"), uppgifter på och efter
   seminariet, samt veckans deadlines.
+- **Läget nu** visar pågående *och* nästa vecka som två klickbara kort — klick fäller upp veckan
+  och scrollar dit.
+- **Kollapsbara veckor.** Bara aktuell vecka är öppen när sidan laddas; ihopfällda kort visar
+  seminariedatum och närmaste deadline. `Expandera alla` fäller upp allt.
+- **Video** per vecka: föreläsningar (VF5, VF6, VF5a–e) och skrivcoach-videorna, med längd.
+  Länkarna går till Canvas respektive YouTube eftersom filerna inte får ligga här.
 - **Läsning med sidnummer.** Varje källa har chunkar som `§5 Resultat · s. 12–23`. Klick öppnar
   PDF:en i en modal, hoppar till sidan och du kan bläddra med ‹ ›.
 - **Alla deadlines** i en tabell, med nedräkning ("idag", "om 3 d", "passerad").
@@ -59,6 +65,16 @@ behöver inte röras.
 
 Kopiera ett veckoobjekt i `weeks` och ändra `n`, `start`, `end` (ISO-datum, måndag–söndag).
 `start`/`end` styr vilken vecka som markeras som *pågår* och vad fokusläget visar.
+
+### Lägga till en video
+
+```js
+videos: [
+  { label: "VF5d — Riskhantering", len: "9:04", url: "https://canvas.education.lu.se/..." },
+]
+```
+
+Sätt `url` på en föreläsning i `lectures` för att göra rubriken klickbar.
 
 ## Om PDF:erna
 
