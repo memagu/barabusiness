@@ -26,6 +26,7 @@ window.COURSE = {
       start: "2026-11-02",
       end: "2026-11-08",
       theme: "Business & innovation",
+      area: "BUS",
       summary:
         "Kick-off: affärsmodeller och prototyping. Projektgrupperna bildas och S1 drar igång projektet.",
       lectures: [
@@ -220,6 +221,7 @@ window.COURSE = {
       start: "2026-11-09",
       end: "2026-11-15",
       theme: "Öppen källkod & ekosystem",
+      area: "OSS",
       summary:
         "OSS-licenser, affärsekosystem och värdet av användardata. Första riktiga inlämningen: projektutkast 1.",
       lectures: [
@@ -356,6 +358,7 @@ window.COURSE = {
       start: "2026-11-16",
       end: "2026-11-22",
       theme: "Projektledning & planering",
+      area: "SPM",
       summary:
         "Inga live-föreläsningar — två videoföreläsningar. S3 handlar om att planera implementationen: aktiviteter, effort, resurser.",
       lectures: [
@@ -552,6 +555,7 @@ window.COURSE = {
       start: "2026-11-23",
       end: "2026-11-29",
       theme: "Skrivande & juridik (intro)",
+      area: "PRE",
       summary:
         "F8 flyttades hit — juridikföreläsningen går före S5. S4 handlar om att skriva och presentera. Projektutkast 2 lämnas in.",
       lectures: [
@@ -718,6 +722,7 @@ window.COURSE = {
       start: "2026-11-30",
       end: "2026-12-06",
       theme: "Juridik",
+      area: "LEG",
       summary:
         "Ingen föreläsning — hela veckan kretsar kring S5 och uppsatsutkast 1. Läraråterkopplingen på projektutkast 2 kommer nu.",
       lectures: [],
@@ -880,6 +885,7 @@ window.COURSE = {
       start: "2026-12-07",
       end: "2026-12-13",
       theme: "Etik",
+      area: "ETH",
       summary:
         "Sista föreläsningen och sista temat. Projektet ska vara klart (slutversion) och uppsatsutkast 1 kamratgranskas.",
       lectures: [
@@ -1016,6 +1022,7 @@ window.COURSE = {
       start: "2026-12-14",
       end: "2026-12-20",
       theme: "Projektredovisning",
+      area: "PRE",
       summary:
         "Sista veckan: pitch för projekten och du är diskutant på ett annat projekt. Inga föreläsningar, ingen ny läsning.",
       lectures: [],

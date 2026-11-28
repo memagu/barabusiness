@@ -28,6 +28,10 @@ Publicerad på **https://memagu.github.io/barabusiness/**
 - **Kursmaterial** i ett enda veck i botten: litteratur per område (BUS/OSS/SPM/PRE/LEG/ETH) med
   `Läs` / `Skumma` / `Valfri`, alla videor med längd, seminarieuppgifterna S1–S7 samt
   projekt-/uppsatsbeskrivning, slides och veckans To Do.
+- **Snabblänkar** direkt under "Läget nu": projektuppgiften, uppsatsuppgiften, kursöversikt och
+  kursprogram — ett klick, ingen panel att fälla upp.
+- **Färg per ämnesområde** (business, OSS, projektledning, skrivande, juridik, etik) i veckonumren,
+  i terminometern och i materiallistan. Pågående vecka har en stämpel och en svag ton.
 - **Ljust och mörkt tema.** Knappen i huvudet växlar och valet sparas i `localStorage`; utan val
   följer sidan operativsystemets inställning. Temat sätts före första målningen så inget blinkar.
 - Fungerar offline (förutom att PDF:erna ändå ligger i repot) och i mobil.

@@ -169,6 +169,7 @@
   /* Klickbart kort för aktuell/nästa vecka — hoppar till veckan och fäller upp den. */
   function heroCard(w, kind) {
     const a = el("a", "hero-card " + kind);
+    if (w.area) a.classList.add("area-" + w.area);
     a.href = "#kv" + w.n;
     a.dataset.gotoWeek = w.n;
 
@@ -450,13 +451,18 @@
     const sec = document.createElement("details");
     sec.className = "week is-" + st;
     sec.id = "kv" + w.n;
+    if (w.area) sec.dataset.area = w.area;
+    if (w.area) sec.classList.add("area-" + w.area);
     if (st === "current") sec.open = true;
 
     const head = el("summary", "week-head");
     head.append(el("span", "week-n", w.label));
 
     const txt = el("span", "week-head-txt");
-    txt.append(el("span", "week-theme", w.theme));
+    const titleRow = el("span", "week-title-row");
+    titleRow.append(el("span", "week-theme", w.theme));
+    if (st === "current") titleRow.append(el("span", "stamp", "pågår"));
+    txt.append(titleRow);
     txt.append(
       el(
         "span",
@@ -518,7 +524,8 @@
       const vl = el("div", "vid-list");
       w.videos.forEach((v) => {
         const row = el("div", "vid");
-          const a = el("a", null, v.label);
+        row.append(icon("play", 12));
+        const a = el("a", null, v.label);
         a.href = v.url;
         a.target = "_blank";
         a.rel = "noopener";
@@ -550,6 +557,29 @@
     return sec;
   }
 
+  const QUICK = [
+    ["Projektuppgiften", "pdfs/project-assignment.pdf"],
+    ["Uppsatsuppgiften", "pdfs/essay-assignment.pdf"],
+    ["Kursöversikt", "pdfs/kursoversikt.pdf"],
+    ["Kursprogram", "pdfs/kursprogram.pdf"],
+  ];
+
+  function renderQuick() {
+    const host = $("#quick");
+    if (!host) return;
+    host.innerHTML = "";
+    host.append(el("span", "quick-label", "Uppgifter"));
+    QUICK.forEach(([label, file]) => {
+      const a = el("a", "quick-link");
+      a.href = file;
+      a.dataset.pdf = file;
+      a.dataset.page = "1";
+      a.dataset.title = label;
+      a.append(icon("doc", 12), document.createTextNode(label));
+      host.append(a);
+    });
+  }
+
   function renderTermin() {
     const host = $("#termin");
     if (!host) return;
@@ -557,6 +587,10 @@
     C.weeks.forEach((w) => {
       const st = weekState(w);
       const a = el("a", "tw " + st);
+      if (w.area) {
+        a.dataset.area = w.area;
+        a.classList.add("area-" + w.area);
+      }
       a.href = "#kv" + w.n;
       a.dataset.gotoWeek = w.n;
       a.setAttribute("aria-label", `${w.label}: ${w.theme}`);
@@ -672,8 +706,10 @@
       });
       if (!rows.length) return;
 
-      const g = el("div", "lit-group");
-      g.append(el("h4", null, AREA_NAMES[area]));
+      const g = el("div", "lit-group area-" + area);
+      const h4 = el("h4");
+      h4.append(el("span", "dot"), document.createTextNode(AREA_NAMES[area]));
+      g.append(h4);
       rows.forEach(({ r, w }) => {
         const level = LEVEL[r.level];
         g.append(
@@ -890,6 +926,7 @@
   /* -------------------------------------------------------------- init */
 
   renderNow();
+  renderQuick();
   renderTermin();
   renderWeeks();
   renderDeadlineTable();
