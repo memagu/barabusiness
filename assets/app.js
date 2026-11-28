@@ -214,6 +214,7 @@
     cb.checked = done;
     cb.dataset.task = key;
     cb.id = "w-" + key;
+    cb.setAttribute("aria-label", `Klar: ${d.what}`);
 
     const main = el("div", "dl-main");
     main.append(el("div", "dl-what", d.what));
@@ -348,6 +349,7 @@
       cb.checked = done;
       cb.dataset.task = key;
       cb.id = key;
+      cb.setAttribute("aria-label", `Läst: ${r.title}`);
 
       const main = el("div", "r-main");
       main.append(el("div", "r-title", r.title));
@@ -417,7 +419,9 @@
     txt.append(el("span", "week-sum", w.summary));
     head.append(txt);
 
-    head.append(el("span", "week-chev"));
+    const chev = el("span", "week-chev");
+    chev.setAttribute("aria-hidden", "true");
+    head.append(chev);
     sec.append(head);
 
     const body = el("div", "week-body");
@@ -439,8 +443,7 @@
       const vl = el("div", "vid-list");
       w.videos.forEach((v) => {
         const row = el("div", "vid");
-        row.append(el("span", "play", "▶"));
-        const a = el("a", null, v.label);
+          const a = el("a", null, v.label);
         a.href = v.url;
         a.target = "_blank";
         a.rel = "noopener";
@@ -503,6 +506,7 @@
       cb.checked = isDone(key);
       cb.dataset.task = key;
       cb.id = "tbl-" + key;
+      cb.setAttribute("aria-label", `Klar: ${d.what}`);
       td0.append(cb);
 
       const td1 = el("td", "d-when", `${fmtDay(d.due)} ${d.due.toLocaleTimeString("sv-SE", { hour: "2-digit", minute: "2-digit" })}`);
