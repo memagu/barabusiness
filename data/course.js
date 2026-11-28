@@ -14,7 +14,7 @@ window.COURSE = {
   responsible: { name: "Elizabeth Bjarnason", email: "elizabeth@cs.lth.se" },
   teachers:
     "EB = Elizabeth Bjarnason · JL = Johan Linåker · MW = Matthias Wagner · RG = Rushali Gupta + amanuenser",
-  seminarTimes: { C: "to 10–12", D: "fr 10–12", E: "fr 13–15" },
+  seminarTimes: { C: "tors 10–12", D: "fre 10–12", E: "fre 13–15" },
   exam:
     "Betyg = betyg på uppsatsen, förutsatt godkänt projekt, alla inlämningar och kamratgranskningar i tid samt närvaro på seminarierna.",
 
@@ -58,12 +58,9 @@ window.COURSE = {
         purpose:
           "Förstå hur man startar ett bolag kring en idé, bygga en första affärsmodell och förbereda MOM-test.",
         prep: [
-          "Gå på F1 och F2 (affärsmodeller, MOM-test, prototyping)",
-          "Läs projektspecen (Project.pdf) — särskilt task 1–4",
-          "Läs/skumma: Mullins 2010, Osterwalder (sammanfattning), Khalimonchuk (Lean Canvas)",
-          "Läs The Mom Test (boken s. 7–22 och 114–118, eller videorna)",
-          "Läs Bjarnason 2023 (§5 + §6.3)",
-          "Läs Olsen 2015 s. xvii–xxii + kap 1–2",
+          "Gå på F1 och F2 (upprop + affärsmodeller)",
+          "Skumma projektspecen, särskilt task 1–4",
+          "Ta med 2–3 idéer till en mjukvarubaserad produkt",
         ],
         questions: [
           {
@@ -254,12 +251,9 @@ window.COURSE = {
         purpose:
           "Applicera Business Model Canvas på ett företag som bygger på OSS, och analysera ekosystemet kring det.",
         prep: [
-          "Gå på F3 (ekosystem, användardata, SPM I) och F4 (OSS-utveckling + licensiering)",
-          "Läs Riehle 2009 (§1 och §3) — community vs commercial OSS",
-          "Läs Lindman m.fl. 2011 — permissiva vs restriktiva licenser",
-          "Skumma Jansen & Cusumano 2012 (§1, 3.2, 3.4, 5, 5.1) — software vs business ecosystem",
-          "Gör entry tasks: välj ett företag som använder ett OSS-projekt, och förbered task 1",
-          "Läs igenom task 3 så du vet vad som ska göras på plats",
+          "Gå på F3 och F4",
+          "Välj ett företag som använder OSS — du analyserar det i task 1",
+          "Läs igenom task 3 innan seminariet",
         ],
         questions: [
           {
@@ -421,12 +415,9 @@ window.COURSE = {
         purpose:
           "Ta fram ledtid, resurser och kostnad för att bygga produkten — dvs. en första implementationsplan.",
         prep: [
-          "Titta på VF5 (SPM II) och VF6 (skrivande)",
-          "Läs McBride 2016 (s. xiii–xiv, 1–2)",
-          "Läs Pasha m.fl. 2018, avsnitt I–III",
-          "Läs Ghazi m.fl. 2014 (tabell 1 och 2)",
-          "Läs Taxén 2011 (utdrag, särskilt kap 2)",
-          "Entry task 1a–d i projektgruppen; fråga 2–3 individuellt",
+          "Titta på VF5 och VF6",
+          "Entry task 1a–d med projektgruppen (krav och lo-fi-prototyp)",
+          "Fråga 2 och 3 svarar du på individuellt",
         ],
         questions: [
           {
@@ -596,12 +587,10 @@ window.COURSE = {
         purpose:
           "Kom igång med uppsatsen: ämne, ekosystemfigur, introduktion enligt top-down-moves och referenslista.",
         prep: [
-          "Titta på VF6 och gå på F7",
-          "Läs Tonnquist kap 6 (presentationsteknik), Höst 2006 s. 60–70, Höst 2022 s. 9–16",
-          "Läs Bjarnason 2019 (Structuring Text) och checklistan ”Att skriva på engelska”",
-          "Läs uppsatsbeskrivningen (Essay.pdf)",
+          "Gå på F8 och F7 (titta även på VF6)",
           "Gör quizet om referenser i Canvas",
-          "Kontrollera att din uppsatsgrupp är registrerad",
+          "Kontrollera att din uppsatsgrupp stämmer i Canvas",
+          "Läs igenom uppsatsbeskrivningen",
         ],
         questions: [
           {
@@ -745,12 +734,7 @@ window.COURSE = {
         purpose:
           "Förstå hur IPR och dataskydd träffar mjukvara, och hur du beskriver det i uppsatsens Section 3.",
         prep: [
-          "Läs D1 WIPO (s. 3–7, 10–11, 14–15, 22–24)",
-          "Läs D3 IPR i mjukvaruutveckling (s. 1–4, 5–7, 12)",
-          "Läs D4 GDPR – Enkla grunder (alla 4 sidor)",
-          "Läs D5 GDPR – Bättre regler för små företag (s. 1, 3–4)",
-          "Läs Gatto 2019 (s. 1–4)",
-          "Läs ”Patents and software in the EU”, avsnitt 3.3",
+          "Läs D1–D5, Gatto och OpenLearn-avsnittet — sidorna står i listan nedan",
           "Svara på de fem entry-frågorna individuellt",
         ],
         questions: [
@@ -927,11 +911,7 @@ window.COURSE = {
           "Träna på att identifiera etiska dilemman och göra en etisk bedömning av din uppsats produkt/tjänst.",
         prep: [
           "Gå på F9 (etik för ingenjörer)",
-          "Läs Berenbach & Broy 2009",
-          "Läs Hatton & van Genuchten 2016",
-          "Läs Olsen 2008 — The $100,000 keying error",
-          "Läs Rashid m.fl. 2009",
-          "Läs Spinellis 2016",
+          "Läs de fem etikartiklarna — listan nedan",
           "Svara på de tre entry-frågorna individuellt",
         ],
         questions: [
@@ -1049,10 +1029,9 @@ window.COURSE = {
         purpose:
           "Pitcha ert projekt och agera diskutant på ett annat projekts pitch.",
         prep: [
-          "Skicka rapporten till diskussionsgruppen senast 2 dagar före S7",
-          "Ladda upp presentationsmaterial senast dagen före S7",
-          "Läs det projekt du ska vara diskutant på (task 13)",
-          "Förbered frågor till det projektet",
+          "Skicka rapporten till diskussionsgruppen senast 2 dagar före",
+          "Ladda upp presentationsmaterial senast dagen före",
+          "Läs rapporten du ska vara diskutant på",
         ],
         questions: [
           {

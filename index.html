@@ -59,37 +59,45 @@
     <div id="deadlineTable"></div>
   </section>
 
-  <section id="litteratur" class="panel" aria-labelledby="lit-h">
-    <h2 id="lit-h">Litteratur per område</h2>
+  <details id="litteratur" class="panel">
+    <summary>
+      <h2>Litteratur per område</h2>
+      <span class="fold-hint">alla källor · klicka för att öppna på rätt sida</span>
+    </summary>
     <p class="lede">
-      Kursens läslista, samma uppdelning som på Canvas. Klicka på en rad för att öppna PDF:en
-      på rätt sida. <strong>Läs</strong> = kursen förväntar sig att du läser den,
-      <strong>Skumma</strong> = läs abstract, inledning och slutsats,
+      Kursens läslista, samma uppdelning som på Canvas. <strong>Läs</strong> = kursen förväntar sig
+      att du läser den, <strong>Skumma</strong> = läs abstract, inledning och slutsats,
       <strong>Valfri</strong> = fördjupning.
     </p>
     <div id="litIndex"></div>
-  </section>
+  </details>
 
-  <section class="panel two-col" aria-labelledby="om-h">
-    <div>
-      <h2 id="om-h">Om kursen</h2>
-      <ul class="facts">
-        <li><strong>Kursansvarig:</strong> <span id="resp"></span></li>
-        <li><strong>Lärare:</strong> <span id="teachers"></span></li>
-        <li><strong>Seminarietider:</strong> klass C <span id="sC"></span>, klass D <span id="sD"></span>, klass E <span id="sE"></span></li>
-        <li><strong>Betyg:</strong> <span id="exam"></span></li>
-      </ul>
-      <p class="small">
-        Seminarierna är obligatoriska. Missar du ett behöver du en skriftlig reflektion på
-        400–1000 ord inom två veckor, och du ska meddela seminarieledarna före seminariet.
-        Missar du fler än två behöver du kontakta kursansvarig.
-      </p>
+  <details class="panel">
+    <summary>
+      <h2>Om kursen</h2>
+      <span class="fold-hint">lärare, seminarietider, betyg, uppgiftstrappan</span>
+    </summary>
+    <div class="two-col">
+      <div>
+        <h3>Kursfakta</h3>
+        <ul class="facts">
+          <li><strong>Kursansvarig:</strong> <span id="resp"></span></li>
+          <li><strong>Lärare:</strong> <span id="teachers"></span></li>
+          <li><strong>Seminarietider:</strong> klass C <span id="sC"></span>, klass D <span id="sD"></span>, klass E <span id="sE"></span></li>
+          <li><strong>Betyg:</strong> <span id="exam"></span></li>
+        </ul>
+        <p class="small">
+          Seminarierna är obligatoriska. Missar du ett behöver du en skriftlig reflektion på
+          400–1000 ord inom två veckor, och du ska meddela seminarieledarna före seminariet.
+          Missar du fler än två behöver du kontakta kursansvarig.
+        </p>
+      </div>
+      <div>
+        <h3>Uppgiftstrappan</h3>
+        <div id="tracks"></div>
+      </div>
     </div>
-    <div>
-      <h2>Snabbkurs i kursen</h2>
-      <div id="tracks"></div>
-    </div>
-  </section>
+  </details>
 </main>
 
 <footer>
