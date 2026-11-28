@@ -109,9 +109,7 @@
     right.append(el("h3", null, "Närmast inlämning"));
     const pending = allDeadlines().filter((d) => !isDone("dl:" + d.date));
     const t0 = today();
-    const overdue = pending.filter((d) => d.due < t0);
-    const upcoming = pending.filter((d) => d.due >= t0);
-    const pick = [...overdue.slice(-2), ...upcoming.slice(0, 3)];
+    const pick = pending.filter((d) => d.due >= t0).slice(0, 4);
     if (!pick.length) {
       right.append(el("p", "now-sub", "Inget kvar att lämna in. 🎉"));
     }
@@ -135,16 +133,13 @@
     a.href = "#kv" + w.n;
     a.dataset.gotoWeek = w.n;
 
-    const kicker = el("span", "hero-kicker");
-    kicker.append(el("span", null, (kind === "now" ? "Pågår · " : "Nästa · ") + w.label));
-    a.append(kicker);
-
+    a.append(el("span", "hero-kicker", kind === "now" ? "Pågår" : "Nästa"));
     a.append(el("span", "hero-theme", w.theme));
     a.append(
       el(
         "span",
         "hero-dates",
-        `${fmtShort(parse(w.start + "T00:00"))} – ${fmtShort(parse(w.end + "T00:00"))}`
+        `${w.label}, ${fmtShort(parse(w.start + "T00:00"))} – ${fmtShort(parse(w.end + "T00:00"))}`
       )
     );
 
@@ -158,7 +153,9 @@
       .sort((x, y) => x.due - y.due)[0];
     if (dl) {
       const cd = countdown(dl.due);
-      tags.append(el("span", "hero-tag due", `${dl.what} · ${cd.text}`));
+      const t = el("span", "hero-tag" + (cd.bad && !cd.past ? " due" : ""));
+      t.append(document.createTextNode(dl.what), el("span", "when", cd.text));
+      tags.append(t);
     }
     if (tags.children.length) a.append(tags);
     return a;
@@ -403,11 +400,6 @@
         `${fmtShort(parse(w.start + "T00:00"))} – ${fmtShort(parse(w.end + "T00:00"))}`
       )
     );
-    txt.append(el("span", "week-sum", w.summary));
-    head.append(txt);
-
-    if (st === "current") head.append(el("span", "week-flag", "pågår"));
-
     const peek = el("span", "week-peek");
     if (w.seminar) peek.append(el("span", null, `${w.seminar.id} ${w.seminar.day}`));
     const nd = (w.deadlines || [])
@@ -416,11 +408,14 @@
       .sort((a, b) => a.due - b.due)[0];
     if (nd) {
       const cd = countdown(nd.due);
-      const t = el("span", "peek-dl", `${nd.what} · ${cd.text}`);
+      const t = el("span", "peek-dl");
+      t.append(document.createTextNode(nd.what), el("span", "peek-when", cd.text));
       if (cd.past || !cd.bad) t.classList.add("calm");
       peek.append(t);
     }
-    head.append(peek);
+    txt.append(peek);
+    txt.append(el("span", "week-sum", w.summary));
+    head.append(txt);
 
     head.append(el("span", "week-chev"));
     sec.append(head);
@@ -677,11 +672,7 @@
     const inputs = document.querySelectorAll("input[data-task]");
     const total = new Set([...inputs].map((i) => i.dataset.task)).size;
     const done = Object.keys(state).length;
-    const pct = total ? Math.round((done / total) * 100) : 0;
-    $("#progressText").textContent = pct + " %";
-    const ring = $("#ringFg");
-    const C_LEN = 97.4;
-    ring.style.strokeDashoffset = String(C_LEN - (C_LEN * pct) / 100);
+    $("#progressText").textContent = `${done} av ${total}`;
     $("#progress").title = `${done} av ${total} punkter avklarade`;
   }
 

@@ -28,6 +28,14 @@ Publicerad på **https://memagu.github.io/barabusiness/**
 - **Litteraturindex** per område (BUS/OSS/SPM/PRE/LEG/ETH) med `Läs` / `Skumma` / `Valfri`.
 - Fungerar offline (förutom att PDF:erna ändå ligger i repot) och i mobil.
 
+## Design
+
+Sidan är satt som ett kursprogram på papper, inte som en dashboard: en marginalkolumn för
+veckonummer, hårlinjer i stället för kort, och läslistan som en bibliografi. Två typsnitt
+(Spectral för rubriker, IBM Plex Sans för gränssnitt) via Google Fonts; ingen CSS-ramverk,
+inga ikoner, inga skuggor. Den enda starka markeringen är den svarta fliken vid pågående vecka,
+och rött används bara för att signalera en deadline som är nära.
+
 ## Struktur
 
 ```
