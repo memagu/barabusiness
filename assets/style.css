@@ -99,14 +99,13 @@
   background: linear-gradient(90deg, var(--accent), var(--accent-2));
 }
 [data-d="on"] .card-head { background: color-mix(in srgb, var(--accent) 7%, var(--panel)); }
-[data-d="on"] .card-head .ico { color: var(--accent-2); }
-[data-d="on"] .glance-item:nth-child(odd) .ico { color: var(--accent); }
-[data-d="on"] .glance-item:nth-child(even) .ico { color: var(--accent-2); }
+[data-d="on"] .card-head .ico { color: var(--accent); }
+[data-d="on"] .glance-item .ico { color: var(--accent); }
 [data-d="on"] .tag.projekt { color: var(--accent-ink); background: color-mix(in srgb, var(--accent) 18%, transparent); }
 [data-d="on"] .tag.uppsats { color: var(--accent-2-ink); background: color-mix(in srgb, var(--accent-2) 18%, transparent); }
 [data-d="on"] .tag.seminarium { color: var(--accent-2-ink); background: color-mix(in srgb, var(--accent-2) 10%, transparent); }
-[data-d="on"] .bg-note:nth-child(odd) { color: var(--accent); }
-[data-d="on"] .bg-note:nth-child(even) { color: var(--accent-2); }
+[data-d="on"] .bg-note { color: var(--accent); }
+[data-d="on"] .bg-note:nth-child(4n) { color: var(--accent-2); }
 
 * { box-sizing: border-box; }
 
@@ -477,7 +476,7 @@ body:not(.tracking) .progress { display: none; }
 .sem-id {
   font-size: 11px; font-weight: 600;
   padding: 2px 6px; border-radius: 4px;
-  background: var(--accent-2-soft); color: var(--accent-2-ink);
+  background: var(--accent-soft); color: var(--accent-ink);
 }
 .sem-bar h2 { font-size: 15px; font-weight: 600; }
 .sem-bar-meta { flex-basis: 100%; font-size: 12px; color: var(--muted); margin-top: 1px; }
