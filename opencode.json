@@ -1,0 +1,22 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "compaction": {
+    "auto": false
+  },
+  "mcp": {
+    "servers": {
+      "canvas-session-mcp": {
+        "type": "local",
+        "command": [
+          "pnpm",
+          "dlx",
+          "https://github.com/CorCvusRamboChen/canvas-session-mcp/archive/refs/heads/main.tar.gz"
+        ]
+      }
+    }
+  },
+  "plugin": [
+    "@dietrichgebert/ponytail@5.1.0",
+    "superpowers@git+https://github.com/obra/superpowers.git"
+  ]
+}

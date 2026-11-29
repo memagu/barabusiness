@@ -77,6 +77,53 @@ behöver inte röras.
 Kopiera ett veckoobjekt i `weeks` och ändra `n`, `start`, `end` (ISO-datum, måndag–söndag),
 `theme` och `area`. `start`/`end` styr vilken vecka som räknas som pågående.
 
+## Utvecklingsmiljö (OpenCode + Canvas-MCP)
+
+`opencode.json` i roten konfigurerar OpenCode för det här repot:
+
+- **`canvas-session-mcp`** – MCP-server som läser kursen direkt från Canvas (read-only, inga tokens:
+  den använder din vanliga inloggning).
+- **`compaction.auto: false`** – automatisk komprimering av kontexten är avstängd.
+- **`plugin`** – samma två plugins som i `~/.config/opencode/opencode.json`: `ponytail` och
+  `superpowers`. (`plugins` är den nyare nyckeln i schemat; `plugin` används här för att matcha
+  den globala konfigurationen.)
+
+### Installera Canvas-MCP:n
+
+Kräver **Node.js 20+**, **pnpm** och Chrome eller Edge.
+
+```sh
+# pnpm, om det inte redan finns
+npm install -g pnpm
+# eller: corepack enable pnpm
+
+# ett engångsupplägg: Canvas-adress, mapp för kursfiler, inloggning
+pnpm dlx https://github.com/CorCvusRamboChen/canvas-session-mcp/archive/refs/heads/main.tar.gz setup
+```
+
+`setup` frågar efter:
+
+1. **Canvas-adress** – `https://canvas.education.lu.se`
+2. **Mapp för kursfiler** – t.ex. `~/Documents/canvas`
+3. **Inloggning** – ett Chrome-fönster öppnas, du loggar in som vanligt och det stänger sig själv.
+
+Sessionen sparas i `~/.canvas-session-mcp/session.json`. Behandla filen som ett lösenord.
+
+Sedan startar `opencode.json` servern med `pnpm dlx` när du öppnar repot i OpenCode.
+
+### Underhåll
+
+```sh
+# är inloggningen fortfarande giltig, och var sparas filerna?
+pnpm dlx https://github.com/CorCvusRamboChen/canvas-session-mcp/archive/refs/heads/main.tar.gz status
+
+# logga in igen när sessionen gått ut
+pnpm dlx https://github.com/CorCvusRamboChen/canvas-session-mcp/archive/refs/heads/main.tar.gz login --url https://canvas.education.lu.se
+```
+
+Miljövariabler: `CANVAS_URL`, `CANVAS_MCP_DOWNLOADS`, `CANVAS_MCP_HOME`, `CANVAS_MCP_RENEW=hidden`
+(öppna aldrig inloggningsfönster), `CANVAS_MCP_BROWSER`.
+
 ## Om PDF:erna
 
 Filerna i `pdfs/` är hämtade från kursens Canvas-sida och är till för kursens deltagare.
