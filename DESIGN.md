@@ -144,7 +144,7 @@ siffror linjerar.
 
 ## Layout
 
-Två kolumner: en fast sidomeny på 268 px och innehållet till höger, max 1560 px. Innehållet ska
+Två kolumner: en fast sidomeny på 268 px och innehållet till höger, max 1320 px, centrerat. Innehållet ska
 använda bredden — inte centreras i en smal spalt.
 
 Sidomenyn, uppifrån: varumärke, Material, Uppgifter, avdelare, veckolista (nummer, titel, punkt för
@@ -166,7 +166,7 @@ rubrik att skanna efter.
 
 Deadlines ligger överst över hela bredden — det är det man först vill se — med raderna i två
 kolumner (`auto-fit, minmax(340px, 1fr)`). Under dem två lika breda kolumner: seminariet och Kursen
-till vänster, läsning och undervisning till höger. Innehållet tar hela bredden upp till 1560 px.
+till vänster, läsning och undervisning till höger. Innehållet fyller bredden upp till 1320 px och centreras däröver.
 
 Under 900 px blir det en kolumn i läsordning: deadlines, seminarium, läsning, undervisning, Kursen
 (styrt med `order` och `display: contents`).
