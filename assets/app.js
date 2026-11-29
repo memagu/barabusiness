@@ -1271,12 +1271,15 @@
     for (let i = 0; i < 20; i++) {
       const wrap = document.createElement("span");
       wrap.className = "bg-note";
-      wrap.style.left = 2 + Math.random() * 94 + "vw";
-      wrap.style.top = Math.random() * 100 + "vh";
-      wrap.dataset.depth = (0.03 + Math.random() * 0.07).toFixed(3);
+      /* jämnt utspridda i 5×4 rutor med slump, så de inte klumpar sig */
+      const cx = ((i % 5) + 0.5) / 5;
+      const cy = (Math.floor(i / 5) + 0.5) / 4;
+      wrap.style.left = (cx * 100 + (Math.random() * 14 - 7)).toFixed(1) + "vw";
+      wrap.style.top = (cy * 100 + (Math.random() * 14 - 7)).toFixed(1) + "vh";
+      wrap.dataset.depth = (0.015 + Math.random() * 0.035).toFixed(3);
       const note = document.createElement("i");
-      note.style.setProperty("--s", (0.8 + Math.random() * 1.5).toFixed(2));
-      note.style.setProperty("--dur", Math.round(26 + Math.random() * 26) + "s");
+      note.style.setProperty("--s", (0.6 + Math.random() * 0.8).toFixed(1));
+      note.style.setProperty("--dur", Math.round(52 + Math.random() * 52) + "s");
       note.style.setProperty("--dx", Math.round((Math.random() * 70 + 40) * (Math.random() < 0.5 ? -1 : 1)) + "px");
       note.style.setProperty("--dy", Math.round((Math.random() * 70 + 40) * (Math.random() < 0.5 ? -1 : 1)) + "px");
       note.style.setProperty("--rot", Math.round(Math.random() * 16 - 8) + "deg");

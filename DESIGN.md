@@ -190,9 +190,10 @@ passerade/avklarade hopfällda längst ner.
 ## Elevation & Depth
 
 Bakom innehållet ligger ett lager sedlar (`.bg-notes`, `position: fixed`, `z-index: 0`): 20
-konturritade banknoter i `ink` på 9 % opacitet. Varje sedel vandrar i en sluten slinga
-(`note-float`, 26–52 s, `--dx`/`--dy` ±40–110 px) och lagret förskjuts dessutom med
-`scrollY × 0.03–0.10` — parallax på scroll ovanpå drift. Lagret är `aria-hidden` och `pointer-events: none`,
+konturritade banknoter i `ink` på 7 % opacitet, utspridda i ett 5×4-raster med slump så de aldrig
+klumpar sig. Varje sedel vandrar i en sluten slinga (`note-float`, 52–104 s, `--dx`/`--dy`
+±40–110 px) och lagret förskjuts dessutom med `scrollY × 0.015–0.05` — en svag parallax på scroll
+ovanpå driften. Lagret är `aria-hidden` och `pointer-events: none`,
 korten ligger ovanpå (`#view` `z-index: 1`) och sidomenyn över allt (`z-index: 2`). Högst 10 %
 förskjutning håller dem kvar på skärmen även längst ner på sidan. Avstängt vid
 `prefers-reduced-motion`.
