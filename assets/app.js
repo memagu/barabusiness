@@ -277,8 +277,8 @@
 
     const meta = el("div", "row-meta");
     meta.append(el("span", "meta-strong", `${l.day}${l.time !== "—" ? " " + l.time : ""}`));
-    const extra = [l.room, l.who].filter(Boolean).join(" · ");
-    if (extra) meta.append(el("span", null, extra));
+    if (l.room) meta.append(el("span", "meta-strong", l.room));
+    if (l.who) meta.append(el("span", null, (l.room ? "· " : "") + l.who));
     main.append(meta);
     if (l.note) main.append(el("div", "row-note", l.note));
 
