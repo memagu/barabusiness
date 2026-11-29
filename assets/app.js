@@ -216,11 +216,17 @@
     return { card, head, body };
   }
 
-  function subHead(title, count) {
-    const h = el("h3", "sub-head");
-    h.append(document.createTextNode(title));
-    if (count != null) h.append(el("span", "count", String(count)));
-    return h;
+  /* avsnitt som går att fälla ihop, men som startar öppna */
+  function secFold(title, count) {
+    const det = el("details", "fold-sec");
+    det.open = true;
+    const sum = el("summary");
+    sum.append(document.createTextNode(title));
+    if (count != null) sum.append(el("span", "count", String(count)));
+    det.append(sum);
+    const body = el("div");
+    det.append(body);
+    return { det, body };
   }
 
   function section(title, iconName, count) {
@@ -524,15 +530,16 @@
 
     /* 1. förberedelse – det man gör först */
     if (s.prep?.length) {
-      body.append(subHead("Förberedelse", s.prep.length));
+      const prep = secFold("Förberedelse", s.prep.length);
       const rows = el("div", "rows");
       s.prep.forEach((p, i) => rows.append(prepRow(w, p, i)));
-      body.append(rows);
+      prep.body.append(rows);
+      body.append(prep.det);
     }
 
     /* 2. vad som ska läsas */
     if (w.readings?.length) {
-      body.append(subHead("Läsning inför", w.readings.length));
+      const read = secFold("Läsning inför", w.readings.length);
       const rows = el("div", "rows");
       w.readings.forEach((r) => {
         const a = el("a", "row");
@@ -547,29 +554,13 @@
         a.append(main, el("div", "row-right", "↗"));
         rows.append(a);
       });
-      body.append(rows);
+      read.body.append(rows);
+      body.append(read.det);
     }
 
-    /* 3. på seminariet */
-    if (s.atSeminar?.length) {
-      body.append(subHead("På seminariet", s.atSeminar.length));
-      const rows = el("div", "rows");
-      s.atSeminar.forEach((item, i) => rows.append(linkRow(item, i + 1)));
-      body.append(rows);
-    }
-
-    /* 4. efter seminariet */
-    if (s.after?.length) {
-      body.append(subHead("Efter seminariet", s.after.length));
-      const rows = el("div", "rows");
-      s.after.forEach((item) => rows.append(linkRow(item)));
-      body.append(rows);
-    }
-
-    /* 5. frågor */
+    /* 3. frågor att förbereda */
     if (s.questions?.length) {
-      const det = el("details", "fold");
-      det.append(el("summary", null, `Frågor att förbereda (${s.questions.length})`));
+      const qs = secFold("Frågor att förbereda", s.questions.length);
       const ol = el("ol", "qs");
       s.questions.forEach((q) => {
         const li = el("li", null, q.q);
@@ -581,8 +572,26 @@
         }
         ol.append(li);
       });
-      det.append(ol);
-      body.append(det);
+      qs.body.append(ol);
+      body.append(qs.det);
+    }
+
+    /* 4. på seminariet */
+    if (s.atSeminar?.length) {
+      const at = secFold("På seminariet", s.atSeminar.length);
+      const rows = el("div", "rows");
+      s.atSeminar.forEach((item, i) => rows.append(linkRow(item, i + 1)));
+      at.body.append(rows);
+      body.append(at.det);
+    }
+
+    /* 5. efter seminariet */
+    if (s.after?.length) {
+      const after = secFold("Efter seminariet", s.after.length);
+      const rows = el("div", "rows");
+      s.after.forEach((item) => rows.append(linkRow(item)));
+      after.body.append(rows);
+      body.append(after.det);
     }
 
     card.append(body);

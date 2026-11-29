@@ -234,8 +234,10 @@ klickbara i sig — titeln är länken.
 antal, och en tunn avgränsare mot innehållet. Raderna blöder ut till kortets kanter så hover och
 avgränsare går hela vägen.
 
-**Underrubrik (`.sub-head`)** — 12 px / 600 i `ink-2`, med valfritt antal. Används inuti kort för
-Förberedelse, Läsning inför, På seminariet, Efter seminariet.
+**Hopfällbart avsnitt (`.fold-sec`)** — 12 px / 600 i `ink-2`, med valfritt antal och en liten
+chevron. Används inuti seminariekortet för Förberedelse, Läsning inför, Frågor, På seminariet och
+Efter seminariet. Alla startar **öppna** — hopfällningen är för att kunna rensa bort det man redan
+läst, inte för att gömma något. Riktig `<details>` + `<summary>`, så den går att tabba till.
 
 **Sektionsrubrik (`.sec-head`)** — används bara i Deadlines-vyn, där grupperna inte är kort.
 
