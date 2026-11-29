@@ -7,6 +7,7 @@ window.COURSE = {
   title: "Affärsdriven programvaruutveckling",
   subtitle: "The Business of Software · HT 2026 (HT2)",
   canvas: "https://canvas.education.lu.se/courses/43923",
+  canvasAssignments: "https://canvas.education.lu.se/courses/43923/assignments",
   timeedit:
     "https://cloud.timeedit.net/lu/web/lth1/ri11566560500YQQ26Z5507007y8Y5973gQ0g5X6Y65ZQ276.html",
   overview: "pdfs/kursoversikt.pdf",
@@ -35,6 +36,10 @@ window.COURSE = {
           time: "15–17",
           room: "M:A",
           title: "F1 – Intro & upprop + affärsprototyping",
+        slides: [
+          { label: "F1a Introduktion", file: "pdfs/slides-f1a-introduction.pdf" },
+          { label: "F1b Affärsprototyping", file: "pdfs/slides-f1b-business-prototyping.pdf" },
+        ],
           who: "EB",
           note: "Obligatorisk närvaro på uppropet.",
         },
@@ -43,6 +48,10 @@ window.COURSE = {
           time: "13.15–15",
           room: "E:B",
           title: "F2 – Affärsmodeller + startup IRL",
+        slides: [
+          { label: "F2a Affärsmodeller", file: "pdfs/slides-f2a-business-models.pdf" },
+          { label: "F2b Parkster IRL", file: "pdfs/slides-f2b-business-models-irl.pdf" },
+        ],
           who: "JL + Henrik Hallgren (Parkster)",
         },
       ],
@@ -94,6 +103,7 @@ window.COURSE = {
         {
           date: "2026-11-02T23:59",
           what: "Anmälan till projektgrupp",
+          canvas: 314513,
           track: "projekt",
           detail: "Anmälan låser också din seminarieklass (C–E).",
         },
@@ -230,6 +240,10 @@ window.COURSE = {
           time: "15–17",
           room: "E:1406",
           title: "F3 – Affärsekosystem & användardata + SPM I",
+        slides: [
+          { label: "F3a Ekosystem", file: "pdfs/slides-f3a-ecosystem.pdf" },
+          { label: "F3b SPM I", file: "pdfs/slides-f3b-spm-1.pdf" },
+        ],
           who: "JL",
         },
         {
@@ -237,6 +251,10 @@ window.COURSE = {
           time: "13–15",
           room: "E:B",
           title: "F4 – Open source: utveckling & licensiering",
+        slides: [
+          { label: "F4a OSS & data", file: "pdfs/slides-f4a-oss-data.pdf" },
+          { label: "F4b OSS-licenser", file: "pdfs/slides-f4b-oss-md.pdf" },
+        ],
           who: "JL + Mateo Davis (Volvo Cars)",
         },
       ],
@@ -289,6 +307,7 @@ window.COURSE = {
         {
           date: "2026-11-13T23:59",
           what: "P · Utkast 1",
+          canvas: 314518,
           track: "projekt",
           detail: "Första kompletta versionen av projektrapporten.",
         },
@@ -453,12 +472,14 @@ window.COURSE = {
         {
           date: "2026-11-18T23:59",
           what: "Kamratgranskning av P · Utkast 1",
+          canvas: 314514,
           track: "projekt",
           detail: "Görs individuellt, på en annan grupps rapport.",
         },
         {
           date: "2026-11-20T23:59",
           what: "Anmälan av uppsatsgrupp",
+          canvas: 314535,
           track: "uppsats",
           detail: "Grupperna fryses efter detta. Kontrollera i Canvas → People → Uppsatsgrupp.",
         },
@@ -564,6 +585,9 @@ window.COURSE = {
           time: "15–17",
           room: "E:1406",
           title: "F8 (flyttad) – Patent, copyright & GDPR",
+        slides: [
+          { label: "F8 Juridik", file: "pdfs/f8-legal-patent-gdpr.pdf" },
+        ],
           who: "Fredrik Edman (LU Innovation)",
           note: "De juridiska aspekterna ska beskrivas i uppsatsen – ta anteckningar du kan återanvända.",
         },
@@ -572,6 +596,9 @@ window.COURSE = {
           time: "13–15",
           room: "E:B",
           title: "F7 – SPM IRL + efterläsning: projektplanering & skrivande",
+        slides: [
+          { label: "F7 Planering & skrivande", file: "pdfs/f7b-planering-skrivande.pdf" },
+        ],
           who: "Marie Grönlund & Martin Billgren (Axis) + EB",
           note: "Del 2: konkreta tips på projektplanen och betygskriterierna för uppsatsen.",
         },
@@ -626,12 +653,14 @@ window.COURSE = {
         {
           date: "2026-11-26T23:59",
           what: "S4-förberedelse + quiz om referenser",
+          canvas: 314531,
           track: "seminarium",
           detail: "Quizet är poängsatt (4 p) och ska göras före seminariet.",
         },
         {
           date: "2026-11-29T23:59",
           what: "P · Utkast 2 (med läraråterkoppling)",
+          canvas: 314519,
           track: "projekt",
           detail: "Andra versionen – den läraren ger återkoppling på.",
         },
@@ -779,12 +808,14 @@ window.COURSE = {
         {
           date: "2026-12-02T23:59",
           what: "U · Utkast 1",
+          canvas: 314539,
           track: "uppsats",
           detail: "Första kompletta uppsatsversionen – grunden för kamratgranskningen i kv 6.",
         },
         {
           date: "2026-12-03T23:59",
           what: "S5-förberedelse",
+          canvas: 314533,
           track: "seminarium",
           detail: "Seminariet är fredag 4/12.",
         },
@@ -950,18 +981,21 @@ window.COURSE = {
         {
           date: "2026-12-07T23:59",
           what: "Kamratgranskning av U · Utkast 1",
+          canvas: 314536,
           track: "uppsats",
           detail: "Individuell granskning av en annan grupps uppsats.",
         },
         {
           date: "2026-12-10T23:59",
           what: "S6-förberedelse",
+          canvas: 314532,
           track: "seminarium",
           detail: "Seminariet är fredag 11/12.",
         },
         {
           date: "2026-12-13T23:59",
           what: "P · Slutversion",
+          canvas: 314517,
           track: "projekt",
           detail: "Projektrapporten ska vara klar. Detta är projektets sista inlämning (pitch återstår).",
         },
@@ -1060,24 +1094,28 @@ window.COURSE = {
         {
           date: "2026-12-14T23:59",
           what: "U · Utkast 2",
+          canvas: 314540,
           track: "uppsats",
           detail: "Andra uppsatsversionen, med kamratgranskning.",
         },
         {
           date: "2026-12-15T10:00",
           what: "P · Rapport till diskutanterna",
+          canvas: 314516,
           track: "projekt",
           detail: "2 dagar före S7 – mejla/skicka rapporten.",
         },
         {
           date: "2026-12-16T10:00",
           what: "P · Presentationsmaterial",
+          canvas: 314515,
           track: "projekt",
           detail: "1 dag före S7.",
         },
         {
           date: "2026-12-18T23:59",
           what: "Kamratgranskning av U · Utkast 2",
+          canvas: 314537,
           track: "uppsats",
           detail: "Görs individuellt.",
         },
@@ -1099,6 +1137,7 @@ window.COURSE = {
         {
           date: "2027-01-07T23:59",
           what: "U · Slutversion",
+          canvas: 314538,
           track: "uppsats",
           detail: "Sista inlämningen i kursen.",
         },

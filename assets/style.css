@@ -236,6 +236,42 @@ main:focus { outline: none; }
 .pill.hot { background: color-mix(in srgb, var(--signal) 14%, transparent); color: var(--signal); font-weight: 600; }
 .pill.now { background: var(--accent-soft); color: var(--accent-ink); font-weight: 600; }
 
+/* snabböverblick i veckohuvudet */
+.glance { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; }
+.glance-item {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 12px; color: var(--muted);
+}
+.glance-item .ico { stroke-width: 1.9; }
+
+/* två regioner i veckovyn */
+.week-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
+  grid-template-areas: "main rail";
+  gap: 0 40px;
+  align-items: start;
+}
+.week-main { grid-area: main; min-width: 0; }
+.week-rail { grid-area: rail; min-width: 0; }
+@media (max-width: 1000px) {
+  .week-grid { grid-template-columns: 1fr; grid-template-areas: "rail" "main"; gap: 0; }
+}
+
+/* veckogrupper i deadlines-vyn */
+.group-h {
+  display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.group-h a { font-size: 13px; font-weight: 600; }
+.group-h a:hover { color: var(--accent); }
+.group-h .muted { font-size: 12px; }
+
+.row-ext {
+  font-size: 10px; color: var(--muted);
+  margin-left: 5px; vertical-align: 1px;
+}
+
 /* -------------------------------------------------------------- sektion */
 
 .sec { margin-bottom: 26px; }

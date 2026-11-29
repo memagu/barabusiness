@@ -164,18 +164,31 @@ Sidomenyn, uppifrån: varumärke, Material, Uppgifter, avdelare, veckolista (num
 pågående vecka), och längst ner framsteg + ikonknappar. Vald vecka är vit panel med 1 px kant;
 pågående vecka har en accentpunkt.
 
-Innehållet läses uppifrån och ner i fast ordning:
+Veckovyn är delad i två regioner i stället för en lång kolumn: materialet till vänster och det som
+ska göras till höger.
 
-1. Rubrik — vecka, datum, tema, en mening om vad veckan handlar om.
-2. `Nästa inlämning` — en rad, bara om nästa deadline ligger i en annan vecka.
-3. **Deadlines** den här veckan.
-4. **Seminariet** — rubrikrad, dokumentlänkar, förberedelse (checkboxar), hopfällda frågor.
-5. **Läsning** — en rad per källa med sidhänvisningar.
-6. **Undervisning** — föreläsningar och videor.
-7. Bläddra till föregående/nästa vecka.
+```
+┌──────────────────────────────────┬─────────────────────────┐
+│ Läsning                          │ Deadlines               │
+│ Undervisning                     │ Seminarium + förberedelse│
+└──────────────────────────────────┴─────────────────────────┘
+```
 
-Under 860 px blir sidomenyn en toppmeny i tre rader (varumärke + framsteg, meny, veckonummer som
-horisontell remsa). Veckotitlarna döljs där och bara numren visas.
+Regionerna är `minmax(0,1fr) / 340px` med 40 px mellanrum. Under 1000 px staplas de, och då kommer
+högerspalten (deadlines och seminarium) först — det är det man öppnar sidan för.
+
+Sidan läses uppifrån och ner:
+
+1. **Rubrik** — vecka, datum, tema, en mening om veckan, och en **snabböverblick** på en rad:
+   `2 deadlines · 5 texter · 2 föreläsningar · 4 videor · S4 fre 27/11` med ikoner.
+2. **Nästa inlämning** — en rad, bara om nästa deadline ligger i en annan vecka.
+3. **Region höger** — Deadlines den här veckan, sedan seminariet med dokumentlänkar, förberedelse
+   och hopfällda frågor.
+4. **Region vänster** — Läsning med sidhänvisningar, sedan Undervisning (föreläsningar och videor).
+5. **Bläddra** till föregående eller nästa vecka.
+
+Deadlines-vyn grupperar alla kommande inlämningar per vecka, med veckans namn som rubrik och
+passerade/avklarade hopfällda längst ner.
 
 ## Elevation & Depth
 
@@ -209,12 +222,24 @@ och bilagor.
 
 **Sökfält + chips** i Material: sök till vänster, typfilter som chips till höger.
 
+**Snabböverblick (`.glance`)** — en rad med ikon + antal under veckorubriken: deadlines, texter,
+föreläsningar, videor, seminarium. Ger översikt utan att man scrollar.
+
+**Veckogrupp (`.group-h`)** — i Deadlines-vyn: veckans namn som länk, plus datumintervall i `muted`.
+
+**Extern markör (`.row-ext`)** — litet `↗` efter en radtitel som leder ut ur sidan (Canvas).
+
 **Inställningar**: `seg` (två eller tre val) för dokumentbeteende och tema.
+
+**Radtitel som länk** — en deadline-titel länkar till sin Canvas-inlämning; en läsningstitel till
+PDF:en på första sidan. Raden i sig är bara en länk när den inte innehåller andra länkar.
 
 ## Do's and Don'ts
 
 Do:
 - Använd en ikon per radtyp: föreläsning, video, text, deadline, seminarie, dokument.
+- Länka till Canvas för inlämningar och till PDF:er för slides — en rad som ser klickbar ut ska
+  leda någonstans.
 - Låt allt som leder någonstans vara en `<a>` med hover och, för hela rader, en chevron.
 - Håll `muted` till metadata. Brödtext är `ink`.
 - Använd `signal` bara för tidsnöd.

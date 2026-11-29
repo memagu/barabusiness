@@ -6,6 +6,37 @@ som ersätter det och markera det gamla som `Ersatt av 00X`.
 
 ---
 
+## 012 – Två regioner i veckovyn, deadlines som egen vy
+
+**Status:** gäller
+
+**Kontext:** Veckosidan var en enda vertikal lista: deadlines, seminarium, läsning, undervisning i
+följd. Det gick långsamt att få överblick, särskilt på bred skärm där halva ytan stod tom.
+
+**Beslut:** Veckan delas i två regioner — vänster: Läsning och Undervisning; höger: Deadlines och
+Seminarium. Under 1000 px staplas de med högerspalten först. En snabböverblick på en rad
+(antal deadlines, texter, föreläsningar, videor) ligger under rubriken. Alla kommande deadlines får
+en egen vy, grupperade per vecka.
+
+**Konsekvens:** Man ser vad som ska göras utan att scrolla. Regionerna måste hållas åtskilda i
+innehåll — hamnar något i fel spalt blir sidan rörig igen.
+
+---
+
+## 013 – Inlämningar länkar till Canvas, slides ligger i repot
+
+**Status:** gäller
+
+**Kontext:** Uppgifterna på sidan gick inte att agera på: föreläsningsraderna var döda och
+deadline-raderna saknade länk till själva inlämningen.
+
+**Beslut:** Varje deadline har ett Canvas-assignment-id och titeln länkar dit (ny flik). Föreläsningarna
+har sina slide-PDF:er i `pdfs/slides-*.pdf` och länkar dit. Uppgiftsvyn länkar till Canvas
+inlämningslista.
+
+**Konsekvens:** Allt som ser klickbart ut gör något. Nackdelen är att Canvas-id:n är hårdkodade —
+ändras en uppgift i Canvas måste `data/course.js` uppdateras, annars går länken till en 404.
+
 ## 011 – Veckan är startsidan, ingen separat översikt
 
 **Status:** gäller

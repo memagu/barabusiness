@@ -10,8 +10,8 @@ En liten app med sidebar och fyra vyer, i stället för en lång textsida:
 
 | Vy | Innehåll |
 |---|---|
-| **Nu** | Pågående vecka med dess seminarium och deadlines. Sedan "Senare i kursen" – allt som återstår att lämna in, med nedräkning. |
-| **Vecka** | En vecka i taget: schema, videor, deadlines, seminariets förberedelse och frågor, läslistan med sidhänvisningar. Bläddra med föregående/nästa. |
+| **Vecka** (start) | Den pågående veckan: snabböverblick, deadlines, seminariets förberedelse till höger; läsning och undervisning till vänster. |
+| **Deadlines** | Alla kommande inlämningar per vecka, med nedräkning och länk till Canvas. Passerade hopfällda. |
 | **Material** | Allt kursmaterial på ett ställe: litteratur, videor och dokument. Sök på titel, filtrera på typ. |
 | **Uppgifter** | Projekt- och uppsatsbeskrivningen, kursdokumenten och det viktigaste att veta. |
 
