@@ -1198,6 +1198,11 @@ window.COURSE = {
     { label: "IEEE Conference Template", link: "https://www.overleaf.com/latex/templates/ieee-conference-template/grfzhhncsfqn", note: "Mallen uppsatsen ska sättas i" },
     { label: "Att skriva på engelska", link: "https://canvas.education.lu.se/courses/12628/pages/checklista-for-engelska-spraket", note: "LTH:s checklista" },
     { label: "Referenshantering & litteratursökning", link: "https://canvas.education.lu.se/courses/12628/pages/referenshantering-o-literatursokning", note: "LTH:s guide" },
+    { label: "Att (skum)läsa artiklar", link: "https://studentportal.gu.se/service-och-stod/akademiskt-sprak-och-studiestrategier/guide-till-att-soka-lasa-och-skriva/planera-las-och-anteckna", note: "Lässtrategier" },
+    { label: "Använda genAI på LU", link: "https://www.campusonline.lu.se/en/learning-strategies/how-use-generative-ai-responsibly", note: "LUs riktlinjer" },
+    { label: "Presentationsteknik på LTH", link: "https://canvas.education.lu.se/courses/12628", note: "LTH:s Canvas-yta" },
+    { label: "Kriterier: kamratgranskning projektutkast 1", file: "pdfs/review-project-draft1.txt", note: "Textfilen som fylls i vid granskningen" },
+    { label: "Kriterier: kamratgranskning uppsatsutkast 1", file: "pdfs/review-essay-draft1.txt", note: "Textfilen som fylls i vid granskningen" },
   ],
 
   /* Projektets och uppsatsens uppgiftstrappa, för referens. */

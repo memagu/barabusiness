@@ -928,13 +928,13 @@
       mk(
         "Projekt · 4 hp",
         "Projektrapporten",
-        "Affärsplan för en egen mjukvaruprodukt: affärsmodell, marknad, implementationsplan, riskanalys och pitch. 13 deluppgifter, tre inlämningar och en kamratgranskning.",
+        "Affärsplan för en egen mjukvaruprodukt: affärsmodell, marknad, implementationsplan, riskanalys och pitch. 13 deluppgifter, tre inlämningar och en kamratgranskning. Grupper om 4–6, bedöms G/IG på pitch, slutrapport, kamratgranskning och aktivt seminariedeltagande.",
         "pdfs/project-assignment.pdf"
       ),
       mk(
         "Uppsats · 3,5 hp",
         "Uppsatsen",
-        "Analys av en befintlig produkt eller tjänst ur affärs-, ekosystem-, juridik- och etikperspektiv. Max fyra sidor i IEEE-mall, två utkast och två kamratgranskningar.",
+        "Analys av en befintlig produkt eller tjänst ur affärs-, ekosystem-, juridik- och etikperspektiv. Max fyra sidor i IEEE-mall, två utkast och två kamratgranskningar. Skrivs på engelska i par inom projektgruppen; betyg IG–5 sätts på slutrapporten.",
         "pdfs/essay-assignment.pdf"
       )
     );

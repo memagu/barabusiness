@@ -77,6 +77,12 @@ behöver inte röras.
 Kopiera ett veckoobjekt i `weeks` och ändra `n`, `start`, `end` (ISO-datum, måndag–söndag),
 `theme` och `area`. `start`/`end` styr vilken vecka som räknas som pågående.
 
+## Skills
+
+`.agents/skills/canvas-sync/` beskriver hur sidan synkas mot Canvas: vilka anrop som hämtar läget,
+hur `data/course.js` mappas mot moduler och uppgifter, regler för datum och PDF-sidor, och hur du
+verifierar innan du committar. Läs den när kursen ändras eller inför en ny termin.
+
 ## Utvecklingsmiljö (OpenCode + Canvas-MCP)
 
 `opencode.json` i roten konfigurerar OpenCode för det här repot:
