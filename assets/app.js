@@ -1276,8 +1276,9 @@
       wrap.dataset.depth = (0.03 + Math.random() * 0.07).toFixed(3);
       const note = document.createElement("i");
       note.style.setProperty("--s", (0.8 + Math.random() * 1.5).toFixed(2));
-      note.style.setProperty("--dur", Math.round(14 + Math.random() * 12) + "s");
-      note.style.setProperty("--dy", Math.round(Math.random() * 24 - 12) + "px");
+      note.style.setProperty("--dur", Math.round(26 + Math.random() * 26) + "s");
+      note.style.setProperty("--dx", Math.round((Math.random() * 70 + 40) * (Math.random() < 0.5 ? -1 : 1)) + "px");
+      note.style.setProperty("--dy", Math.round((Math.random() * 70 + 40) * (Math.random() < 0.5 ? -1 : 1)) + "px");
       note.style.setProperty("--rot", Math.round(Math.random() * 16 - 8) + "deg");
       wrap.append(note);
       layer.append(wrap);

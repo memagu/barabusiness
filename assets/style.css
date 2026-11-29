@@ -197,11 +197,14 @@ main:focus { outline: none; }
   -webkit-mask: url("money.svg") center / contain no-repeat;
   mask: url("money.svg") center / contain no-repeat;
   transform: rotate(var(--rot, 0deg)) scale(var(--s, 1));
-  animation: note-float var(--dur, 18s) ease-in-out infinite alternate;
+  animation: note-float var(--dur, 30s) ease-in-out infinite;
 }
 @keyframes note-float {
-  from { transform: translateY(0) rotate(var(--rot, 0deg)) scale(var(--s, 1)); }
-  to { transform: translateY(var(--dy, 14px)) rotate(calc(var(--rot, 0deg) + 7deg)) scale(var(--s, 1)); }
+  0% { transform: translate(0, 0) rotate(var(--rot, 0deg)) scale(var(--s, 1)); }
+  25% { transform: translate(var(--dx, 40px), calc(var(--dy, 40px) * -1)) rotate(calc(var(--rot, 0deg) + 7deg)) scale(var(--s, 1)); }
+  50% { transform: translate(calc(var(--dx, 40px) * 1.5), var(--dy, 40px)) rotate(calc(var(--rot, 0deg) - 5deg)) scale(var(--s, 1)); }
+  75% { transform: translate(calc(var(--dx, 40px) * 0.4), calc(var(--dy, 40px) * 1.7)) rotate(calc(var(--rot, 0deg) + 3deg)) scale(var(--s, 1)); }
+  100% { transform: translate(0, 0) rotate(var(--rot, 0deg)) scale(var(--s, 1)); }
 }
 @media (prefers-reduced-motion: reduce) {
   .bg-notes { display: none; }
