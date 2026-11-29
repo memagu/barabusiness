@@ -15,20 +15,7 @@
   --accent-ink: #4f58bd;
   --accent-soft: #eef0fc;
   --signal: #c2452f;
-  --ok: #3f7a52;
 
-  --a-BUS: #9a6b2f;
-  --a-OSS: #2f6b62;
-  --a-SPM: #3d5a8a;
-  --a-PRE: #7a4b6b;
-  --a-LEG: #9c4436;
-  --a-ETH: #4c6b3c;
-  --a-BUS-ink: #7a5322;
-  --a-OSS-ink: #255650;
-  --a-SPM-ink: #31496f;
-  --a-PRE-ink: #633c57;
-  --a-LEG-ink: #7d362b;
-  --a-ETH-ink: #3d5730;
 
   --sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --side-w: 268px;
@@ -51,14 +38,7 @@
   --accent-ink: #b3b9ff;
   --accent-soft: #1c1e33;
   --signal: #e28673;
-  --ok: #6fbf8f;
 
-  --a-BUS: #d8a75e;
-  --a-OSS: #7fc0b4;
-  --a-SPM: #93aede;
-  --a-PRE: #c99cbb;
-  --a-LEG: #e0927f;
-  --a-ETH: #9cc384;
 }
 
 * { box-sizing: border-box; }
@@ -361,8 +341,6 @@ label.row-title { cursor: pointer; }
 .muted.hot { color: var(--signal); font-weight: 600; }
 .row-note { font-size: 12px; color: var(--muted); margin-top: 2px; max-width: 74ch; }
 .row-right { display: flex; align-items: center; gap: 8px; padding-top: 2px; }
-.row-chev { color: var(--muted); opacity: 0; transition: opacity .12s; }
-.row:hover .row-chev { opacity: 1; }
 
 /* checkbox-varianter */
 /* utan bockar: två kolumner, ingen ledarkolumn */
@@ -391,9 +369,6 @@ body:not(.tracking) .progress { display: none; }
   background: var(--line-soft);
   color: var(--ink-2);
 }
-.tag.projekt { color: var(--a-BUS-ink); background: color-mix(in srgb, var(--a-BUS) 12%, transparent); }
-.tag.uppsats { color: var(--a-PRE-ink); background: color-mix(in srgb, var(--a-PRE) 12%, transparent); }
-.tag.seminarium { color: var(--a-OSS-ink); background: color-mix(in srgb, var(--a-OSS) 12%, transparent); }
 
 /* seminariets rubrik */
 .sem-bar {

@@ -10,7 +10,7 @@ En liten app med sidebar och fyra vyer, i stället för en lång textsida:
 
 | Vy | Innehåll |
 |---|---|
-| **Vecka** (start) | Den pågående veckan: snabböverblick, deadlines, seminariets förberedelse till höger; läsning och undervisning till vänster. |
+| **Vecka** (start) | Den pågående veckan: snabböverblick, deadlines överst, seminariet med förberedelse till vänster, läsning och undervisning till höger. |
 | **Deadlines** | Alla kommande inlämningar per vecka, med nedräkning och länk till Canvas. Passerade hopfällda. |
 | **Material** | Allt kursmaterial på ett ställe: litteratur, videor och dokument. Sök på titel, filtrera på typ. |
 | **Uppgifter** | Projekt- och uppsatsbeskrivningen, kursdokumenten och det viktigaste att veta. |
@@ -26,8 +26,6 @@ Plus **Inställningar** (kugghjulet nere till vänster): var dokument öppnas, t
   på det i Inställningar — då syns kryssrutor och räknaren "12 av 75" i sidomenyn. Sparas i
   `localStorage`, inget konto, ingen server.
 - **Ljust och mörkt tema**, eller följ systemet. Sätts före första målningen, så inget blinkar.
-- **Färg per ämnesområde** (business, OSS, projektledning, skrivande, juridik, etik) i
-  veckoknapparna och i materiallistan.
 - Fungerar i mobil: sidomenyn blir en kompakt toppmeny.
 
 ## Design och beslut
@@ -74,8 +72,8 @@ behöver inte röras.
 
 ### Lägga till en vecka
 
-Kopiera ett veckoobjekt i `weeks` och ändra `n`, `start`, `end` (ISO-datum, måndag–söndag),
-`theme` och `area`. `start`/`end` styr vilken vecka som räknas som pågående.
+Kopiera ett veckoobjekt i `weeks` och ändra `n`, `start`, `end` (ISO-datum, måndag–söndag) och
+`theme`. `start`/`end` styr vilken vecka som räknas som pågående.
 
 ## Skills
 

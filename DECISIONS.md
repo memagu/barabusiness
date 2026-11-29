@@ -6,20 +6,35 @@ som ersätter det och markera det gamla som `Ersatt av 00X`.
 
 ---
 
-## 012 – Två regioner i veckovyn, deadlines som egen vy
+## 021 – Geist i stället för Inter
+
+**Status:** gäller (kompletterar 010)
+
+**Kontext:** 010 slog fast en sans, neutrala grå och Linear-formspråket. Första valet var Inter, som
+detektorn flaggar som `overused-font` — men den flaggar även Geist, eftersom regeln gäller att en
+familj bär 100 % av texten.
+
+**Beslut:** Geist (400/500/600) via Google Fonts. En familj är ett aktivt val för det här
+formspråket, inte en default. Undantaget ligger i `.impeccable/config.json` med motivet i `DESIGN.md`.
+
+**Konsekvens:** Ett webbfont-beroende. Fallback är systemets sans, så sidan fungerar offline.
+
+---
+
+## 020 – Repot bär sin egen utvecklingsmiljö
 
 **Status:** gäller
 
-**Kontext:** Veckosidan var en enda vertikal lista: deadlines, seminarium, läsning, undervisning i
-följd. Det gick långsamt att få överblick, särskilt på bred skärm där halva ytan stod tom.
+**Kontext:** Innehållet kommer från Canvas och uppdateras av en student, inte av en utvecklare. Utan
+en beskriven arbetsgång blir varje synk en gissning.
 
-**Beslut:** Veckan delas i två regioner — vänster: Läsning och Undervisning; höger: Deadlines och
-Seminarium. Under 1000 px staplas de med högerspalten först. En snabböverblick på en rad
-(antal deadlines, texter, föreläsningar, videor) ligger under rubriken. Alla kommande deadlines får
-en egen vy, grupperade per vecka.
+**Beslut:** `opencode.json` i roten anger MCP-servern `canvas-session-mcp` (körd med `pnpm dlx`),
+stänger av automatisk compaction och tar med samma plugins som den globala konfigurationen.
+`.agents/skills/canvas-sync/` beskriver synken: kursöversikten och kursprogrammet först, Canvas
+sedan, med regler för datum, PDF-sidor och verifiering.
 
-**Konsekvens:** Man ser vad som ska göras utan att scrolla. Regionerna måste hållas åtskilda i
-innehåll — hamnar något i fel spalt blir sidan rörig igen.
+**Konsekvens:** En ny session kan synka kursen utan att läsa hela repot först. Skillen måste hållas
+uppdaterad när `data/course.js` byter form.
 
 ---
 
@@ -135,6 +150,23 @@ inlämningslista.
 
 **Konsekvens:** Allt som ser klickbart ut gör något. Nackdelen är att Canvas-id:n är hårdkodade —
 ändras en uppgift i Canvas måste `data/course.js` uppdateras, annars går länken till en 404.
+
+## 012 – Två regioner i veckovyn, deadlines som egen vy
+
+**Status:** gäller (layouten ersatt av 016; deadlines-vyn står kvar)
+
+**Kontext:** Veckosidan var en enda vertikal lista: deadlines, seminarium, läsning, undervisning i
+följd. Det gick långsamt att få överblick, särskilt på bred skärm där halva ytan stod tom.
+
+**Beslut:** Veckan delas i två regioner — vänster: Läsning och Undervisning; höger: Deadlines och
+Seminarium. Under 1000 px staplas de med högerspalten först. En snabböverblick på en rad
+(antal deadlines, texter, föreläsningar, videor) ligger under rubriken. Alla kommande deadlines får
+en egen vy, grupperade per vecka.
+
+**Konsekvens:** Man ser vad som ska göras utan att scrolla. Regionerna måste hållas åtskilda i
+innehåll — hamnar något i fel spalt blir sidan rörig igen.
+
+---
 
 ## 011 – Veckan är startsidan, ingen separat översikt
 

@@ -15,19 +15,6 @@ colors:
   accent-ink: "#4f58bd"
   accent-soft: "#eef0fc"
   signal: "#c2452f"
-  ok: "#3f7a52"
-  area-business: "#9a6b2f"
-  area-oss: "#2f6b62"
-  area-spm: "#3d5a8a"
-  area-writing: "#7a4b6b"
-  area-legal: "#9c4436"
-  area-ethics: "#4c6b3c"
-  area-business-ink: "#7a5322"
-  area-oss-ink: "#255650"
-  area-spm-ink: "#31496f"
-  area-writing-ink: "#633c57"
-  area-legal-ink: "#7d362b"
-  area-ethics-ink: "#3d5730"
 typography:
   page-title:
     fontFamily: "Geist, system-ui, sans-serif"
@@ -122,7 +109,9 @@ kännas som ett redskap (Linear, Notion) och inte som en genererad textsida.
 
 ## Colors
 
-Neutrala grå bär all struktur. Färg används bara där den betyder något.
+Neutrala grå bär all struktur. Färg används bara där den betyder något: `accent` för det aktiva,
+`signal` för tidsnöd. Ämnesområdena (business, OSS, projektledning, skrivande, juridik, etik) hade
+egna färger i ett tidigare formspråk; de togs bort när sidan blev monokrom i Linear-riktningen.
 
 | Token | Roll |
 |---|---|
@@ -133,8 +122,6 @@ Neutrala grå bär all struktur. Färg används bara där den betyder något.
 | `accent` | Länkar, aktiva menyposter, checkboxar, sidhänvisningar. |
 | `accent-ink` | Accentfärgad text på `accent-soft`, t.ex. piller och seminariekoden — mörkare för kontrast. |
 | `signal` | Bara deadlines som är idag/imorgon eller passerade. Aldrig dekoration. |
-| `ok` | Avbockat. |
-| `area-*`, `area-*-ink` | Ett streck per ämnesområde. `-ink` är den mörkare varianten för text på tonad bakgrund. Används som punkt eller etikett — inte som bakgrund. |
 
 Mörkt läge är en egen uppsättning värden på `[data-theme="dark"]`, inte en invertering. Accent och
 signal ljusas upp för att behålla kontrast.
@@ -146,7 +133,7 @@ aktivt val — Linear-formspråket vilar på en familj, inte på kontrast mellan
 det som `overused-font`; det är undantaget i `.impeccable/config.json` med motivet dokumenterat här.
 
 - 22 px / 600 — sidtitel. Sänks till 19 px under 860 px.
-- 15 px / 600 — seminariets rubrik.
+- 14 px / 600 — seminariets rubrik.
 - 13,5 px / 400 — brödtext; 13,5 px / 500 för radtitlar.
 - 13 px / 600 — sektionsrubriker, alltid med en ikon före.
 - 12 px — metadata (datum, vecka, nivå), alltid `muted`.
@@ -157,15 +144,16 @@ siffror linjerar.
 
 ## Layout
 
-Två kolumner: en fast sidomeny på 268 px och innehållet till höger, max 1120 px. Innehållet ska
+Två kolumner: en fast sidomeny på 268 px och innehållet till höger, max 1560 px. Innehållet ska
 använda bredden — inte centreras i en smal spalt.
 
 Sidomenyn, uppifrån: varumärke, Material, Uppgifter, avdelare, veckolista (nummer, titel, punkt för
 pågående vecka), och längst ner framsteg + ikonknappar. Vald vecka är vit panel med 1 px kant;
 pågående vecka har en accentpunkt.
 
-Veckovyn är fyra **kort** i två kolumner. Korten är regionerna — de ger ögat en ram att stanna på
-och en rubrik att skanna efter.
+Veckovyn är fem **kort**: Deadlines över hela bredden, sedan Seminarium och Kursen till vänster och
+Läsning och Undervisning till höger. Korten är regionerna — de ger ögat en ram att stanna på och en
+rubrik att skanna efter.
 
 ```
 ┌────────────────────────────────────────────────────────────┐
@@ -188,12 +176,13 @@ Sidan läses uppifrån och ner:
 1. **Rubrik** — vecka, datum, tema, en mening om veckan, och en **snabböverblick** på en rad:
    `2 deadlines · 5 texter · 2 föreläsningar · 4 videor · S4 fre 27/11` med ikoner.
 2. **Nästa inlämning** — en rad, bara om nästa deadline ligger i en annan vecka.
-3. **Seminarium** (bredast, först) — i den ordning man gör sakerna: **Förberedelse**, **Läsning
-   inför** (kort lista med länkar), **På seminariet** (numrerade rader), **Efter seminariet** och
-   Frågor. Bara Frågor är hopfällt.
-4. **Läsning** och **Undervisning** — under seminariet i samma kolumn.
-5. **Deadlines** i högerspalten, plus **Kursen** som ett kort över hela bredden längst ner.
-6. **Bläddra** till föregående eller nästa vecka.
+3. **Deadlines** — överst över hela bredden. Det är det man först vill se.
+4. **Seminarium** (vänster) — i den ordning man gör sakerna: **Förberedelse**, **Läsning inför**
+   (kort lista med länkar), **På seminariet** (numrerade rader), **Efter seminariet** och Frågor.
+   Bara Frågor är hopfällt.
+5. **Kursen** (vänster, under seminariet) — översikt, projektuppgift, uppsatsuppgift, Canvas.
+6. **Läsning** och **Undervisning** (höger).
+7. **Bläddra** till föregående eller nästa vecka.
 
 Deadlines-vyn grupperar alla kommande inlämningar per vecka, med veckans namn som rubrik och
 passerade/avklarade hopfällda längst ner.
@@ -208,6 +197,9 @@ Inga skuggor i normalläget. Djup uttrycks med ytor och linjer:
 
 ## Shapes
 
+Favikonen (`assets/favicon.svg`) är en man i cylinderhatt med sedlar som sprutar ur fickorna: samma
+två färger som ikonerna, ritad som en enkel pictogram så den läses från 32 px. Inga emoji.
+
 Rundade hörn är små och konsekventa: 6 px för rader, knappar och fält, 8 px för kort och paneler,
 10 px för dialogen, 999 px för piller och etiketter. Inga stora radier, inga cirklar som dekoration.
 
@@ -215,17 +207,20 @@ Rundade hörn är små och konsekventa: 6 px för rader, knappar och fält, 8 px
 
 **Rad (`.row`)** — basen för allt som listas: deadline, förberedelse, läsning, föreläsning, video,
 material. Grid med tre kolumner: 16 px ledare (ikon eller checkbox), innehåll, högermetadata.
-Hela raden är en `<a>` när raden leder någonstans; då syns hover-bakgrund och en chevron till höger.
-Rader med checkbox är inte klickbara i sig — titeln är länken.
+Rader som leder någonstans har hover-bakgrund och en pil längst ut. Rader med checkbox är inte
+klickbara i sig — titeln är länken.
 
 **Kort (`.card`)** — panel, 1 px kant, 8 px radie. Rubrikrad (`.card-head`) med ikon, titel och
 antal, och en tunn avgränsare mot innehållet. Raderna blöder ut till kortets kanter så hover och
 avgränsare går hela vägen.
 
 **Underrubrik (`.sub-head`)** — 12 px / 600 i `ink-2`, med valfritt antal. Används inuti kort för
-Förberedelse, På seminariet, Efter seminariet.
+Förberedelse, Läsning inför, På seminariet, Efter seminariet.
 
 **Sektionsrubrik (`.sec-head`)** — används bara i Deadlines-vyn, där grupperna inte är kort.
+
+**Tagg (`.tag`)** — `projekt`, `uppsats` och `seminarium` i neutral grå. De skiljs på texten, inte på
+färg; den monokroma paletten har ingen plats för fler nyanser.
 
 **Piller (`.pill`)** — status: `now` (pågår, accent) och `hot` (idag/imorgon, signal). Används sparsamt.
 
@@ -266,7 +261,7 @@ Do:
 - Använd en ikon per radtyp: föreläsning, video, text, deadline, seminarie, dokument.
 - Länka till Canvas för inlämningar och till PDF:er för slides — en rad som ser klickbar ut ska
   leda någonstans.
-- Låt allt som leder någonstans vara en `<a>` med hover och, för hela rader, en chevron.
+- Låt allt som leder någonstans vara en `<a>` med hover och en pil (`↗` externt, `↓` internt).
 - Håll `muted` till metadata. Brödtext är `ink`.
 - Använd `signal` bara för tidsnöd.
 - Låt innehållet fylla bredden; en smal centrerad spalt är fel.
@@ -275,6 +270,7 @@ Do:
 Don't:
 - Inga skuggor, gradienter, glasmorphism eller dekorativa bakgrunder.
 - Ingen serif, ingen kursiv, inga versala etiketter — det var det förra formspråket och togs bort.
-- Inga kort runt varje rad. Kort används bara för inställningar och de två uppgiftsbeskrivningarna.
+- Inga kort runt varje *rad*. Korten är regioner (Seminarium, Läsning, Undervisning, Deadlines,
+  Kursen) — en rad ska aldrig bli ett eget kort.
 - Ingen färg som inte bär information.
 - Inga emoji eller unicode-glyfer som ikoner; alla ikoner är SVG i `index.html`.
