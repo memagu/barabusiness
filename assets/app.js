@@ -1275,6 +1275,106 @@
     fireworks(r.left + r.width / 2, r.top + r.height / 2);
   });
 
+  /* penningljudet: assets/money.mp3 (10 s) */
+  const moneyAudio = new Audio("assets/money.mp3");
+  moneyAudio.preload = "metadata";
+
+  function moneySound() {
+    try {
+      moneyAudio.currentTime = 0;
+      moneyAudio.play().catch(() => {});
+    } catch {}
+  }
+
+  function spawnMoney(count) {
+    for (let i = 0; i < count; i++) {
+      const b = document.createElement("span");
+      b.className = "money";
+      b.style.left = Math.random() * 100 + "vw";
+      b.style.animationDelay = Math.random() * 0.5 + "s";
+      b.style.animationDuration = 1.7 + Math.random() * 1.4 + "s";
+      b.style.setProperty("--spin", Math.round(Math.random() * 720 - 360) + "deg");
+      b.style.setProperty("--s", (0.7 + Math.random() * 0.8).toFixed(2));
+      document.body.append(b);
+      b.addEventListener("animationend", () => b.remove());
+    }
+  }
+
+  /* regnet varar lika länge som ljudklippet */
+  function moneyRain() {
+    moneySound();
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    spawnMoney(6);
+    const ms =
+      Number.isFinite(moneyAudio.duration) && moneyAudio.duration > 0
+        ? Math.min(moneyAudio.duration * 1000, 25000)
+        : 6000;
+    const timer = setInterval(() => spawnMoney(2), 260);
+    setTimeout(() => clearInterval(timer), ms);
+  }
+
+  let typed = "";
+  const EGG = "pengar";
+
+  document.addEventListener("keydown", (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey || e.key.length !== 1) return;
+    const t = e.target;
+    if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+    typed = (typed + e.key.toLowerCase()).slice(-EGG.length);
+    if (typed === EGG) {
+      typed = "";
+      moneyRain();
+    }
+  });
+
+  /* fyrverkeri när man klickar på logotypen – över hela skärmen */
+  const SPARK_COLORS = ["#5e6ad2", "#c2452f", "#3f7a52", "#e0b64a"];
+
+  function burst(x, y, n = 22) {
+    for (let i = 0; i < n; i++) {
+      const p = document.createElement("span");
+      p.className = "spark";
+      const angle = (Math.PI * 2 * i) / n + Math.random() * 0.3;
+      const dist = 60 + Math.random() * 110;
+      p.style.left = x + "px";
+      p.style.top = y + "px";
+      p.style.setProperty("--tx", Math.cos(angle) * dist + "px");
+      p.style.setProperty("--ty", Math.sin(angle) * dist + "px");
+      p.style.background = SPARK_COLORS[i % SPARK_COLORS.length];
+      p.style.animationDelay = Math.random() * 120 + "ms";
+      p.style.animationDuration = 950 + Math.random() * 450 + "ms";
+      document.body.append(p);
+      p.addEventListener("animationend", () => p.remove());
+    }
+  }
+
+  function fireworks(x, y) {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const W = window.innerWidth;
+    const H = window.innerHeight;
+    const r = (a, b) => a + Math.random() * (b - a);
+
+    burst(x, y, 20);
+    const spots = [
+      [W * 0.22, H * 0.28],
+      [W * 0.62, H * 0.2],
+      [W * 0.82, H * 0.42],
+      [W * 0.38, H * 0.52],
+      [W * 0.15, H * 0.55],
+      [W * 0.7, H * 0.6],
+    ];
+    spots.forEach(([bx, by], i) => {
+      setTimeout(() => burst(bx + r(-50, 50), by + r(-40, 40), 22), 150 * (i + 1));
+    });
+  }
+
+  document.addEventListener("click", (e) => {
+    const mark = e.target.closest(".brand-mark");
+    if (!mark) return;
+    const r = mark.getBoundingClientRect();
+    fireworks(r.left + r.width / 2, r.top + r.height / 2);
+  });
+
   /* penningljudet: assets/money.mp3, laddas först när påskägget används */
   let moneyAudio = null;
 
