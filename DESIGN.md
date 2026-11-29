@@ -229,7 +229,11 @@ föreläsningar, videor, seminarium. Ger översikt utan att man scrollar.
 
 **Extern markör (`.row-ext`)** — litet `↗` efter en radtitel som leder ut ur sidan (Canvas).
 
-**Inställningar**: `seg` (två eller tre val) för dokumentbeteende och tema.
+**Inställningar**: `seg` (två eller tre val) för dokumentbeteende, tema och bockar.
+
+**Bockar är avstängt som standard.** Sidan är en informationssida, inte en att-göra-app. Kryssrutor,
+överstrykningar och räknaren i sidomenyn renderas bara när `prefs.track` är påslaget i
+Inställningar; raderna får då en ledarkolumn för kryssrutan, annars inte (`body.tracking`).
 
 **Radtitel som länk** — en deadline-titel länkar till sin Canvas-inlämning; en läsningstitel till
 PDF:en på första sidan. Raden i sig är bara en länk när den inte innehåller andra länkar.
@@ -244,6 +248,7 @@ Do:
 - Håll `muted` till metadata. Brödtext är `ink`.
 - Använd `signal` bara för tidsnöd.
 - Låt innehållet fylla bredden; en smal centrerad spalt är fel.
+- Håll progressfunktioner bakom inställningen — de ska inte synas för den som bara vill läsa.
 
 Don't:
 - Inga skuggor, gradienter, glasmorphism eller dekorativa bakgrunder.

@@ -317,6 +317,10 @@ label.row-title { cursor: pointer; }
 .row:hover .row-chev { opacity: 1; }
 
 /* checkbox-varianter */
+/* utan bockar: två kolumner, ingen ledarkolumn */
+.row.no-check { grid-template-columns: minmax(0, 1fr) auto; }
+body:not(.tracking) .progress { display: none; }
+
 .row input[type="checkbox"] {
   width: 15px; height: 15px;
   margin: 1px 0 0;

@@ -23,6 +23,22 @@ innehåll — hamnar något i fel spalt blir sidan rörig igen.
 
 ---
 
+## 014 – Bockar är en inställning, inte standard
+
+**Status:** gäller
+
+**Kontext:** Varje rad hade en kryssruta och sidomenyn en räknare. Det gjorde sidan till en
+att-göra-app, men den ska vara en samlad informationssida.
+
+**Beslut:** `prefs.track` är `false` som standard. Då renderas inga kryssrutor, ingen överstrykning
+och ingen räknare. Slås det på i Inställningar återkommer alla tre, och de sparade bockarna finns
+kvar sedan tidigare.
+
+**Konsekvens:** Sidan är lugnare som förval. Två renderingstillstånd att hålla reda på: rader med
+och utan ledarkolumn (`.row.no-check`), styrt av `body.tracking`.
+
+---
+
 ## 013 – Inlämningar länkar till Canvas, slides ligger i repot
 
 **Status:** gäller

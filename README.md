@@ -22,8 +22,9 @@ Plus **Inställningar** (kugghjulet nere till vänster): var dokument öppnas, t
 - **Dokument öppnas i ny flik som förval** – webbläsarens egen PDF-visare, på rätt sida (`#page=N`).
   Vill du hellre ha den inbyggda vyn (med sidhopp och bläddring) byter du i Inställningar.
 - **Sidhänvisningar** är klickbara: `§5 Resultat · s. 12–23` öppnar PDF:en på den sidan.
-- **Progress** – bocka av förberedelse, läsning och deadlines. Räknaren i sidomenyn visar
-  "12 av 75". Sparas i `localStorage`, inget konto, ingen server.
+- **Bockar är avstängt som standard.** Vill du bocka av förberedelse, läsning och deadlines slår du
+  på det i Inställningar — då syns kryssrutor och räknaren "12 av 75" i sidomenyn. Sparas i
+  `localStorage`, inget konto, ingen server.
 - **Ljust och mörkt tema**, eller följ systemet. Sätts före första målningen, så inget blinkar.
 - **Färg per ämnesområde** (business, OSS, projektledning, skrivande, juridik, etik) i
   veckoknapparna och i materiallistan.

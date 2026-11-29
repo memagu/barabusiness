@@ -39,9 +39,9 @@
     state = {};
   }
 
-  let prefs = { pdf: "tab" };
+  let prefs = { pdf: "tab", track: false };
   try {
-    prefs = { pdf: "tab", ...JSON.parse(localStorage.getItem(PREF_KEY) || "{}") };
+    prefs = { pdf: "tab", track: false, ...JSON.parse(localStorage.getItem(PREF_KEY) || "{}") };
   } catch {}
 
   const isDone = (k) => !!state[k];
@@ -145,10 +145,21 @@
     return keys;
   }
 
+  function applyTracking() {
+    document.body.classList.toggle("tracking", !!prefs.track);
+    updateProgress();
+  }
+
   function updateProgress() {
+    const t = $("#progressText");
+    if (!prefs.track) {
+      t.textContent = "";
+      t.hidden = true;
+      return;
+    }
+    t.hidden = false;
     const keys = allTaskKeys();
     const done = keys.filter((k) => isDone(k)).length;
-    const t = $("#progressText");
     t.textContent = `${done} av ${keys.length}`;
     t.title = `${done} av ${keys.length} punkter avklarade`;
   }
@@ -200,8 +211,8 @@
     const done = isDone(key);
     const cd = countdown(due);
 
-    const row = el("div", "row" + (done ? " done" : ""));
-    row.append(checkbox(key, `Klar: ${d.what}`));
+    const row = el("div", "row" + (prefs.track ? "" : " no-check") + (done && prefs.track ? " done" : ""));
+    if (prefs.track) row.append(checkbox(key, `Klar: ${d.what}`));
 
     const main = el("div", "grow");
     if (d.canvas) {
@@ -290,13 +301,17 @@
   function prepRow(w, text, i) {
     const key = `prep:${w.n}:${i}`;
     const done = isDone(key);
-    const row = el("div", "row" + (done ? " done" : ""));
-    const cb = checkbox(key);
-    row.append(cb);
+    const row = el("div", "row" + (prefs.track ? "" : " no-check") + (done && prefs.track ? " done" : ""));
     const main = el("div", "grow");
-    const lab = el("label", "row-title", text);
-    lab.htmlFor = cb.id;
-    main.append(lab);
+    if (prefs.track) {
+      const cb = checkbox(key);
+      row.append(cb);
+      const lab = el("label", "row-title", text);
+      lab.htmlFor = cb.id;
+      main.append(lab);
+    } else {
+      main.append(el("div", "row-title", text));
+    }
     row.append(main);
     return row;
   }
@@ -304,8 +319,8 @@
   function readingRow(w, r) {
     const key = `read:${w.n}:${r.id}`;
     const done = isDone(key);
-    const row = el("div", "row" + (done ? " done" : ""));
-    row.append(checkbox(key, `Läst: ${r.title}`));
+    const row = el("div", "row" + (prefs.track ? "" : " no-check") + (done && prefs.track ? " done" : ""));
+    if (prefs.track) row.append(checkbox(key, `Läst: ${r.title}`));
 
     const main = el("div", "grow");
     const title = el("a", "row-title", r.title);
@@ -843,24 +858,46 @@
     );
     host.append(theme);
 
-    const keys = allTaskKeys();
-    const done = keys.filter((k) => isDone(k)).length;
-    const prog = el("section", "card");
-    prog.append(el("h2", null, "Framsteg"));
-    prog.append(el("p", "muted", `${done} av ${keys.length} punkter avklarade.`));
-    const reset = el("button", "btn-quiet", "Nollställ alla bockar");
-    reset.type = "button";
-    reset.addEventListener("click", () => {
-      if (!confirm("Nollställa alla bockar?")) return;
-      state = {};
-      try {
-        localStorage.removeItem(STORE);
-      } catch {}
-      updateProgress();
-      route();
-    });
-    prog.append(reset);
-    host.append(prog);
+    const track = el("section", "card");
+    track.append(el("h2", null, "Bockar"));
+    track.append(
+      el("p", "muted", "Kryssrutor för förberedelse, läsning och deadlines, med räknare i sidomenyn.")
+    );
+    track.append(
+      segmented(
+        [
+          ["off", "Av"],
+          ["on", "På"],
+        ],
+        prefs.track ? "on" : "off",
+        (v) => {
+          prefs.track = v === "on";
+          savePrefs();
+          applyTracking();
+          route();
+        }
+      )
+    );
+
+    if (prefs.track) {
+      const keys = allTaskKeys();
+      const done = keys.filter((k) => isDone(k)).length;
+      track.append(el("p", "muted", `${done} av ${keys.length} punkter avklarade.`));
+      const reset = el("button", "btn-quiet", "Nollställ alla bockar");
+      reset.type = "button";
+      reset.addEventListener("click", () => {
+        if (!confirm("Nollställa alla bockar?")) return;
+        state = {};
+        try {
+          localStorage.removeItem(STORE);
+        } catch {}
+        updateProgress();
+        route();
+      });
+      track.append(reset);
+    }
+
+    host.append(track);
   }
 
   /* ------------------------------------------------------------ router */
@@ -992,7 +1029,7 @@
 
   buildSide();
   applyTheme(document.documentElement.dataset.pref || "auto");
-  updateProgress();
+  applyTracking();
   route();
   window.addEventListener("hashchange", route);
 })();
