@@ -1110,12 +1110,12 @@
     gh.href = "https://github.com/memagu/barabusiness";
     gh.target = "_blank";
     gh.rel = "noopener";
-    gh.append(icon("doc", 13), document.createTextNode("memagu/barabusiness"));
+    gh.append(icon("github", 14), document.createTextNode("memagu/barabusiness"));
     const cv = el("a", "link");
     cv.href = C.canvas;
     cv.target = "_blank";
     cv.rel = "noopener";
-    cv.append(icon("flag", 13), document.createTextNode("Kursen i Canvas"));
+    cv.append(icon("school", 14), document.createTextNode("Kursen i Canvas"));
     aboutLinks.append(gh, cv);
     about.append(aboutLinks);
     about.append(
