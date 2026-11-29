@@ -189,6 +189,13 @@ passerade/avklarade hopfällda längst ner.
 
 ## Elevation & Depth
 
+Bakom innehållet ligger ett lager sedlar (`.bg-notes`, `position: fixed`, `z-index: 0`): 20
+konturritade banknoter i `ink` på 9 % opacitet som driver långsamt och förskjuts med
+`scrollY × 0.03–0.10` — parallax, inte animation. Lagret är `aria-hidden` och `pointer-events: none`,
+korten ligger ovanpå (`#view` `z-index: 1`) och sidomenyn över allt (`z-index: 2`). Högst 10 %
+förskjutning håller dem kvar på skärmen även längst ner på sidan. Avstängt vid
+`prefers-reduced-motion`.
+
 Inga skuggor i normalläget. Djup uttrycks med ytor och linjer:
 
 - Sidomenyn ligger på `side`, korten på `panel`, sidan på `bg`.

@@ -1263,6 +1263,47 @@
     }
   }
 
+  /* --------------------------------------------------- bakgrundssedlar */
+
+  function buildBgNotes() {
+    const layer = $("#bgNotes");
+    if (!layer || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    for (let i = 0; i < 20; i++) {
+      const wrap = document.createElement("span");
+      wrap.className = "bg-note";
+      wrap.style.left = 2 + Math.random() * 94 + "vw";
+      wrap.style.top = Math.random() * 100 + "vh";
+      wrap.dataset.depth = (0.03 + Math.random() * 0.07).toFixed(3);
+      const note = document.createElement("i");
+      note.style.setProperty("--s", (0.8 + Math.random() * 1.5).toFixed(2));
+      note.style.setProperty("--dur", Math.round(14 + Math.random() * 12) + "s");
+      note.style.setProperty("--dy", Math.round(Math.random() * 24 - 12) + "px");
+      note.style.setProperty("--rot", Math.round(Math.random() * 16 - 8) + "deg");
+      wrap.append(note);
+      layer.append(wrap);
+    }
+  }
+
+  let parallaxQueued = false;
+
+  function parallax() {
+    parallaxQueued = false;
+    const y = window.scrollY;
+    document.querySelectorAll(".bg-note").forEach((n) => {
+      n.style.transform = `translate3d(0, ${(y * Number(n.dataset.depth)).toFixed(1)}px, 0)`;
+    });
+  }
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (parallaxQueued) return;
+      parallaxQueued = true;
+      requestAnimationFrame(parallax);
+    },
+    { passive: true }
+  );
+
   /* ------------------------------------------------------------- init */
 
   function buildSide() {
@@ -1292,6 +1333,7 @@
   });
 
   buildSide();
+  buildBgNotes();
   applyTheme(document.documentElement.dataset.pref || "auto");
   applyTracking();
   route();

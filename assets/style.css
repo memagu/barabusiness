@@ -79,6 +79,7 @@ h1, h2, h3, p, ul, ol { margin: 0; }
 
 .side {
   position: sticky; top: 0;
+  z-index: 2;
   height: 100vh;
   display: flex; flex-direction: column;
   padding: 14px 10px 12px;
@@ -170,9 +171,49 @@ h1, h2, h3, p, ul, ol { margin: 0; }
 
 /* ----------------------------------------------------------------- vy */
 
-main { min-width: 0; padding: 26px clamp(20px, 3.4vw, 44px) 80px; }
+main { position: relative; min-width: 0; padding: 26px clamp(20px, 3.4vw, 44px) 80px; }
 main:focus { outline: none; }
-#view { max-width: 1560px; }
+#view { position: relative; z-index: 1; max-width: 1560px; }
+
+/* sedlar som driver förbi i bakgrunden, med parallax */
+.bg-notes {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.bg-note {
+  position: absolute;
+  color: var(--ink);
+  opacity: .09;
+  will-change: transform;
+}
+.bg-note i {
+  display: block;
+  width: 36px;
+  height: 23px;
+  border: 1.6px solid currentColor;
+  border-radius: 3px;
+  position: relative;
+  transform: rotate(var(--rot, 0deg)) scale(var(--s, 1));
+  animation: note-float var(--dur, 18s) ease-in-out infinite alternate;
+}
+.bg-note i::after {
+  content: "";
+  position: absolute;
+  inset: 5px 8px;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  opacity: .55;
+}
+@keyframes note-float {
+  from { transform: translateY(0) rotate(var(--rot, 0deg)) scale(var(--s, 1)); }
+  to { transform: translateY(var(--dy, 14px)) rotate(calc(var(--rot, 0deg) + 7deg)) scale(var(--s, 1)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bg-notes { display: none; }
+}
 
 .page-head { margin-bottom: 18px; }
 .eyebrow {
