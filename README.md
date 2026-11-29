@@ -28,6 +28,10 @@ Plus **Inställningar** (kugghjulet nere till vänster): var dokument öppnas, t
 - **Ljust och mörkt tema**, eller följ systemet. Sätts före första målningen, så inget blinkar.
 - Fungerar i mobil: sidomenyn blir en kompakt toppmeny.
 
+## Påskägg
+
+Skriv `pengar` någonstans på sidan (utanför ett inmatningsfält).
+
 ## Design och beslut
 
 - **`DESIGN.md`** – designspråket: färger, typografi, layout, komponenter och vad man inte får göra.

@@ -1181,6 +1181,37 @@
     if (row) row.classList.toggle("done", cb.checked);
   });
 
+  /* ---------------------------------------------------------- påskägg */
+
+  let typed = "";
+  const EGG = "pengar";
+
+  document.addEventListener("keydown", (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey || e.key.length !== 1) return;
+    const t = e.target;
+    if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+    typed = (typed + e.key.toLowerCase()).slice(-EGG.length);
+    if (typed === EGG) {
+      typed = "";
+      moneyRain();
+    }
+  });
+
+  function moneyRain() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    for (let i = 0; i < 18; i++) {
+      const b = document.createElement("span");
+      b.className = "money";
+      b.style.left = Math.random() * 100 + "vw";
+      b.style.animationDelay = Math.random() * 0.7 + "s";
+      b.style.animationDuration = 1.7 + Math.random() * 1.4 + "s";
+      b.style.setProperty("--spin", Math.round(Math.random() * 720 - 360) + "deg");
+      b.style.setProperty("--s", (0.7 + Math.random() * 0.8).toFixed(2));
+      document.body.append(b);
+      b.addEventListener("animationend", () => b.remove());
+    }
+  }
+
   /* ------------------------------------------------------------- init */
 
   function buildSide() {
@@ -1214,4 +1245,5 @@
   applyTracking();
   route();
   window.addEventListener("hashchange", route);
+  console.log("%cETSF25", "font-weight:600;font-size:12px", "\nPS: skriv pengar.");
 })();

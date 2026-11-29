@@ -199,6 +199,7 @@ Inga skuggor i normalläget. Djup uttrycks med ytor och linjer:
 
 Favikonen (`assets/favicon.svg`) är en man i cylinderhatt med sedlar som sprutar ur fickorna: samma
 två färger som ikonerna, ritad som en enkel pictogram så den läses från 32 px. Inga emoji.
+Samma fil används som varumärke i sidomenyn (`.brand-mark`, 22 px) — en källa, inte två.
 
 Rundade hörn är små och konsekventa: 6 px för rader, knappar och fält, 8 px för kort och paneler,
 10 px för dialogen, 999 px för piller och etiketter. Inga stora radier, inga cirklar som dekoration.
@@ -246,6 +247,11 @@ som är klickbart ska se ut som text: rader med länk har pil, rader utan har in
 
 **Inställningar**: `seg` (två eller tre val) för dokumentbeteende, tema och bockar.
 
+**Påskägg (`.money`)** — skriv `pengar` var som helst på sidan och arton sedlar regnar över
+skärmen i knappt två sekunder. Det är den enda platsen där färg inte bär information: sedlarna är
+gröna och färgen ligger därför lokalt i CSS:en, utanför paletten. Avstängt vid
+`prefers-reduced-motion`.
+
 **Bockar är avstängt som standard.** Sidan är en informationssida, inte en att-göra-app. Kryssrutor,
 överstrykningar och räknaren i sidomenyn renderas bara när `prefs.track` är påslaget i
 Inställningar; raderna får då en ledarkolumn för kryssrutan, annars inte (`body.tracking`).
@@ -272,5 +278,5 @@ Don't:
 - Ingen serif, ingen kursiv, inga versala etiketter — det var det förra formspråket och togs bort.
 - Inga kort runt varje *rad*. Korten är regioner (Seminarium, Läsning, Undervisning, Deadlines,
   Kursen) — en rad ska aldrig bli ett eget kort.
-- Ingen färg som inte bär information.
+- Ingen färg som inte bär information. Enda undantaget är påskäggets sedlar.
 - Inga emoji eller unicode-glyfer som ikoner; alla ikoner är SVG i `index.html`.
