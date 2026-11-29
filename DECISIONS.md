@@ -1,0 +1,154 @@
+# Beslut
+
+Korta beslutsprotokoll i ADR-format (Architecture Decision Record): vad vi valde, varför, och vad
+det kostar. Lägg nya beslut överst med nästa nummer. Ändra inte ett gammalt beslut — skriv ett nytt
+som ersätter det och markera det gamla som `Ersatt av 00X`.
+
+---
+
+## 011 – Veckan är startsidan, ingen separat översikt
+
+**Status:** gäller
+
+**Kontext:** Första försöket hade en "Nu"-vy med en checklista över allt som var öppet. Det blev en
+att-göra-app, men sidan ska vara en samlad informationssida för kursen.
+
+**Beslut:** `#/` renderar den pågående veckan. Sidomenyn listar alla veckor. Ingen global
+checklista, ingen separat dashboard. Nästa inlämning visas som en rad överst när den ligger i en
+annan vecka.
+
+**Konsekvens:** En vy mindre att underhålla. Man navigerar till det man undrar över i stället för
+att bocka av en lista. Om en riktig att-göra-vy behövs senare är den ett tillägg, inte en ersättning.
+
+---
+
+## 010 – Formspråk: Linear, inte papper
+
+**Status:** gäller (ersätter 007)
+
+**Kontext:** Den första designen var en "kursprogram på papper"-estetik: varm pappersfärg, serif
+(Spectral), kursiva småetiketter och en röd gummistämpel. Den lästes som en genererad LLM-sida.
+
+**Beslut:** En sans (Inter), neutrala grå, 1 px linjer, 6–8 px radier, en accentfärg. Ingen serif,
+inga skuggor, inga versala etiketter, ingen stämpel. Se `DESIGN.md` för tokens.
+
+**Konsekvens:** Sidan ser ut som ett verktyg. Den personliga tonen är borta — det är avsiktligt.
+
+---
+
+## 009 – Dokument öppnas i ny flik som förval
+
+**Status:** gäller
+
+**Kontext:** PDF:er öppnades i en inbäddad `iframe` med sidhopp. Fungerar, men många föredrar
+webbläsarens egen PDF-visare (zoom, sök, utskrift, tangentbord).
+
+**Beslut:** Alla dokumentlänkar är vanliga `<a target="_blank">` mot `fil.pdf#page=N`. Den inbäddade
+vyn finns kvar som tillval i Inställningar (`prefs.pdf = "embed"`, sparas i `localStorage`).
+
+**Konsekvens:** Enklare kod i normalfallet. Den inbäddade vyn måste underhållas parallellt; den
+kräver också att sidan serveras över http (inte `file://`).
+
+---
+
+## 008 – Allt innehåll i `data/course.js`
+
+**Status:** gäller
+
+**Kontext:** Kursinnehållet ändras varje termin och av en student, inte av en utvecklare.
+
+**Beslut:** Veckor, seminarier, deadlines, läsning och dokument ligger i en enda JS-fil som ett
+objekt. `app.js` renderar det och innehåller inga kursfakta.
+
+**Konsekvens:** Man kan uppdatera kursen utan att röra logiken. Filen saknar validering — ett
+stavfel i en nyckel ger tomma fält, inte ett fel.
+
+---
+
+## 007 – Startpunkt: ett dokument, inte en app
+
+**Status:** ersatt av 010 och 011
+
+**Beslut:** Sidan byggdes som ett kursprogram på papper med en lång textkolumn.
+
+**Konsekvens:** Lätt att skriva, svårt att navigera. Ersatt.
+
+---
+
+## 006 – Tema sätts före första målningen
+
+**Status:** gäller
+
+**Kontext:** Ett tema som appliceras efter att JS kört ger en vit blinkning i mörkt läge.
+
+**Beslut:** En liten inline-skript i `<head>` läser `localStorage` (eller `prefers-color-scheme` när
+valet är `auto`) och sätter `data-theme` på `<html>` innan CSS:en målar. `theme-color` uppdateras
+samtidigt.
+
+**Konsekvens:** Ingen blinkning. Priset är en inline-skript som måste hållas i takt med `applyTheme`.
+
+---
+
+## 005 – Framsteg i `localStorage`, nycklar per innehåll
+
+**Status:** gäller
+
+**Kontext:** Ingen backend, inget konto. Men en student vill inte tappa sina bockar.
+
+**Beslut:** Nycklar som `dl:<datum>`, `read:<vecka>:<id>`, `prep:<vecka>:<index>`. Totalt antal
+räknas från datan, inte från DOM:en, så siffran är stabil mellan vyer.
+
+**Konsekvens:** Bockar följer innehållet, inte layouten. Byter man id på en läsning nollställs den.
+Ingen synk mellan enheter.
+
+---
+
+## 004 – Hash-routing i stället för flera sidor
+
+**Status:** gäller
+
+**Kontext:** GitHub Pages serverar statiska filer; vi vill inte ha en build-step eller
+serverregler för rena URL:er.
+
+**Beslut:** `#/vecka/4`, `#/material`, `#/uppgifter`, `#/installningar`. En router på ~30 rader.
+
+**Konsekvens:** Fungerar överallt, även via `file://`. Delbara länkar, men fulare URL:er och ingen
+riktig 404-sida.
+
+---
+
+## 003 – PDF:erna ligger i repot
+
+**Status:** gäller (med förbehåll)
+
+**Kontext:** Sidan ska vara användbar utan Canvas-inloggning, och sidhänvisningarna kräver att
+filerna finns på samma origin.
+
+**Beslut:** Kursens PDF:er (ca 78 MB) committas i `pdfs/`.
+
+**Konsekvens:** Repot blir tungt och innehållet blir publikt läsbart när Pages är publik. Det är
+kursmaterial med oklar rättighetsstatus — `README.md` beskriver hur man tar bort det.
+
+---
+
+## 002 – Ingen build, inga beroenden
+
+**Status:** gäller
+
+**Beslut:** Ren HTML, CSS och JS. Inga npm-paket, ingen bundler, inga ramverk. Typsnitt från Google
+Fonts, ikoner som inline-SVG i `index.html`.
+
+**Konsekvens:** `git push` är deploy. Inget att uppgradera eller patcha, men ingen JSX, ingen
+komponentmodell och ingen typskontroll.
+
+---
+
+## 001 – Statisk sida på GitHub Pages
+
+**Status:** gäller
+
+**Kontext:** En student behöver en översikt som fungerar på mobilen, utan inloggning och utan drift.
+
+**Beslut:** Statisk sida i `memagu/barabusiness`, publicerad via GitHub Pages från `main`.
+
+**Konsekvens:** Noll driftkostnad. Allt som kräver en backend (inloggning, synk, notiser) är uteslutet.

@@ -29,6 +29,15 @@ Plus **Inställningar** (kugghjulet nere till vänster): var dokument öppnas, t
   veckoknapparna och i materiallistan.
 - Fungerar i mobil: sidomenyn blir en kompakt toppmeny.
 
+## Design och beslut
+
+- **`DESIGN.md`** – designspråket: färger, typografi, layout, komponenter och vad man inte får göra.
+  Följer DESIGN.md-specen (YAML-tokens + fasta avsnitt), så verktyg kan läsa tokens maskinellt.
+- **`DECISIONS.md`** – beslutsprotokoll i ADR-format: varför sidan ser ut och fungerar som den gör,
+  vad varje val kostar, och vilka beslut som ersatt andra.
+
+Läs `DESIGN.md` innan du ändrar utseendet och `DECISIONS.md` innan du ändrar struktur.
+
 ## Struktur
 
 ```

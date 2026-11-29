@@ -1,12 +1,12 @@
 /* ETSF25 – kursöversikt.
-   Fyra vyer (Nu, Vecka, Material, Uppgifter) bakom en sidebar.
-   Ingen server: allt renderas ur data/course.js. */
+   Veckan är startsidan. Sidomenyn har alla veckor, material och uppgifter. */
 
 (() => {
   "use strict";
 
   const C = window.COURSE;
   const STORE = "etsf25-progress-v1";
+  const PREF_KEY = "etsf25-prefs";
 
   const $ = (sel, root = document) => root.querySelector(sel);
   const el = (tag, cls, txt) => {
@@ -16,7 +16,7 @@
     return n;
   };
 
-  const icon = (name, size = 14) => {
+  const icon = (name, size = 15) => {
     const NS = "http://www.w3.org/2000/svg";
     const svg = document.createElementNS(NS, "svg");
     svg.setAttribute("class", "ico");
@@ -39,6 +39,11 @@
     state = {};
   }
 
+  let prefs = { pdf: "tab" };
+  try {
+    prefs = { pdf: "tab", ...JSON.parse(localStorage.getItem(PREF_KEY) || "{}") };
+  } catch {}
+
   const isDone = (k) => !!state[k];
 
   function setDone(key, val) {
@@ -48,6 +53,12 @@
       localStorage.setItem(STORE, JSON.stringify(state));
     } catch {}
     updateProgress();
+  }
+
+  function savePrefs() {
+    try {
+      localStorage.setItem(PREF_KEY, JSON.stringify(prefs));
+    } catch {}
   }
 
   /* ------------------------------------------------------------- datum */
@@ -68,7 +79,7 @@
     d0.setHours(0, 0, 0, 0);
     const days = Math.round((d0 - today()) / DAY);
     if (days < 0) return { text: days === -1 ? "igår" : `${-days} d sedan`, bad: true, past: true };
-    if (days === 0) return { text: "idag", bad: true, today: true };
+    if (days === 0) return { text: "idag", bad: true };
     if (days === 1) return { text: "imorgon", bad: true };
     return { text: `om ${days} d`, bad: days <= 3 };
   }
@@ -80,6 +91,9 @@
     return "future";
   }
 
+  const weekRange = (w) =>
+    `${fmtShort(parse(w.start + "T00:00"))} – ${fmtShort(parse(w.end + "T00:00"))}`;
+
   const allDeadlines = () =>
     C.weeks
       .flatMap((w) =>
@@ -87,42 +101,9 @@
       )
       .sort((a, b) => a.due - b.due);
 
-  const PREF_KEY = "etsf25-prefs";
-  let prefs = { pdf: "tab" };
-  try {
-    prefs = { pdf: "tab", ...JSON.parse(localStorage.getItem(PREF_KEY) || "{}") };
-  } catch {}
-
-  function savePrefs() {
-    try {
-      localStorage.setItem(PREF_KEY, JSON.stringify(prefs));
-    } catch {}
-  }
-
-  /* Dokument öppnas i ny flik som förval; inbäddad vy är ett tillval. */
-  function docLink(a, file, page, title) {
-    const p = Number(page) || 1;
-    a.href = `${file}#page=${p}`;
-    if (prefs.pdf === "embed") {
-      a.dataset.pdf = file;
-      a.dataset.page = String(p);
-      a.dataset.title = title || a.textContent.trim();
-    } else {
-      a.target = "_blank";
-      a.rel = "noopener";
-    }
-    return a;
-  }
-
   const LEVEL = { las: "Läs", skum: "Skumma", valfri: "Valfri" };
-  const AREA_NAMES = {
-    BUS: "Business & innovation",
-    OSS: "Open source & ekosystem",
-    SPM: "Projektledning",
-    PRE: "Skrivande & presentation",
-    LEG: "Juridik",
-    ETH: "Etik",
-  };
+
+  const tag = (t) => el("span", "tag " + (t || "").toLowerCase().split(" ")[0], t);
 
   /* -------------------------------------------------------------- tema */
 
@@ -138,7 +119,7 @@
     const mode = resolveTheme(pref);
     document.documentElement.dataset.theme = mode;
     document.documentElement.dataset.pref = pref;
-    if (themeMeta) themeMeta.content = mode === "dark" ? "#141513" : "#f4f3ef";
+    if (themeMeta) themeMeta.content = mode === "dark" ? "#0e0e10" : "#fbfbfa";
     if (themeBtn) {
       themeBtn.innerHTML = `<svg class="ico" width="15" height="15" aria-hidden="true" focusable="false"><use href="#i-${
         mode === "dark" ? "sun" : "moon"
@@ -167,421 +148,333 @@
   function updateProgress() {
     const keys = allTaskKeys();
     const done = keys.filter((k) => isDone(k)).length;
-    $("#progressText").textContent = `${done} av ${keys.length}`;
-    $("#progressText").title = `${done} av ${keys.length} punkter avklarade`;
+    const t = $("#progressText");
+    t.textContent = `${done} av ${keys.length}`;
+    t.title = `${done} av ${keys.length} punkter avklarade`;
   }
 
-  /* --------------------------------------------------------- smådelar */
-
-  const trackTag = (t) => el("span", "tag " + (t || "").toLowerCase().split(" ")[0], t);
+  /* ------------------------------------------------------------ bygg */
 
   function checkbox(key, label) {
     const cb = el("input");
     cb.type = "checkbox";
     cb.checked = isDone(key);
     cb.dataset.task = key;
-    cb.id = "chk-" + key.replace(/[^\w-]/g, "");
+    cb.id = "c-" + key.replace(/[^\w-]/g, "");
     if (label) cb.setAttribute("aria-label", label);
     return cb;
   }
 
-  function deadlineRow(d, opts = {}) {
+  function applyDoc(node, file, page, title) {
+    const p = Number(page) || 1;
+    node.href = `${file}#page=${p}`;
+    if (prefs.pdf === "embed") {
+      node.dataset.pdf = file;
+      node.dataset.page = String(p);
+      node.dataset.title = title || node.textContent.trim();
+    } else {
+      node.target = "_blank";
+      node.rel = "noopener";
+    }
+    return node;
+  }
+
+  function secHead(title, iconName, count) {
+    const h = el("div", "sec-head");
+    h.append(icon(iconName, 14), el("h2", null, title));
+    if (count != null) h.append(el("span", "count", String(count)));
+    return h;
+  }
+
+  function section(title, iconName, count) {
+    const s = el("section", "sec");
+    s.append(secHead(title, iconName, count));
+    return s;
+  }
+
+  /* ------------------------------------------------------------- rader */
+
+  function deadlineRow(d) {
     const due = d.due || parse(d.date);
     const key = "dl:" + d.date;
     const done = isDone(key);
     const cd = countdown(due);
 
-    const row = el("li", "deadline" + (done ? " done" : "") + (cd.past && !done ? " overdue" : ""));
-
+    const row = el("div", "row" + (done ? " done" : ""));
     row.append(checkbox(key, `Klar: ${d.what}`));
 
-    const main = el("div", "dl-main");
-    const title = el("div", "dl-title");
-    if (opts.linkWeek !== false && d.week) {
-      const a = el("a", null, d.what);
-      a.href = "#/vecka/" + d.week;
-      title.append(a);
-    } else {
-      title.append(document.createTextNode(d.what));
-    }
-    main.append(title);
-
-    const meta = el("div", "dl-meta");
+    const main = el("div", "grow");
+    main.append(el("div", "row-title", d.what));
+    const meta = el("div", "row-meta");
     meta.append(el("span", null, `${fmtDay(due)} ${fmtTime(due)}`));
-    if (d.track) meta.append(trackTag(d.track));
+    if (d.track) meta.append(tag(d.track));
     main.append(meta);
-    if (d.detail && opts.detail !== false) main.append(el("p", "dl-note", d.detail));
+    if (d.detail) main.append(el("div", "row-note", d.detail));
+    row.append(main);
 
-    row.append(main, el("span", "dl-count" + (cd.bad && !cd.past ? " hot" : ""), cd.past ? "passerad" : cd.text));
+    const right = el("div", "row-right");
+    right.append(el("span", "muted" + (cd.bad && !cd.past && !done ? " hot" : ""), cd.past ? "passerad" : cd.text));
+    row.append(right);
     return row;
   }
 
   function lectureRow(l) {
-    const row = el("div", "row-lec");
-    const when = el("div", "when");
-    when.append(el("b", null, l.day), document.createTextNode(l.time !== "–" ? l.time : ""));
-    const txt = el("div", "grow");
-    const strong = el("strong", null, l.title);
+    const row = document.createElement(l.url ? "a" : "div");
+    row.className = "row";
     if (l.url) {
-      const a = el("a", null);
-      a.href = l.url;
-      a.target = "_blank";
-      a.rel = "noopener";
-      a.append(strong);
-      txt.append(a);
-    } else txt.append(strong);
-    const meta = [l.room, l.who].filter(Boolean).join(", ");
-    if (meta) txt.append(el("p", "muted", meta));
-    if (l.note) txt.append(el("p", "muted", l.note));
-    row.append(when, txt);
+      row.href = l.url;
+      row.target = "_blank";
+      row.rel = "noopener";
+    }
+    row.append(icon("lecture", 15));
+
+    const main = el("div", "grow");
+    main.append(el("div", "row-title", l.title));
+    const meta = el("div", "row-meta");
+    meta.append(el("span", null, `${l.day}${l.time !== "—" ? " " + l.time : ""}`));
+    const extra = [l.room, l.who].filter(Boolean).join(" · ");
+    if (extra) meta.append(el("span", null, extra));
+    main.append(meta);
+    if (l.note) main.append(el("div", "row-note", l.note));
+    row.append(main);
+
+    if (l.url) row.append(el("div", "row-right", "↗"));
     return row;
   }
 
   function videoRow(v) {
-    const row = el("div", "row-lec vid");
-    row.append(icon("play", 13));
-    const a = el("a", null, v.label);
-    a.href = v.url;
-    a.target = "_blank";
-    a.rel = "noopener";
-    row.append(a, el("span", "len", v.len || ""));
+    const row = el("a", "row");
+    row.href = v.url;
+    row.target = "_blank";
+    row.rel = "noopener";
+    row.append(icon("play", 15));
+    const main = el("div", "grow");
+    main.append(el("div", "row-title", v.label));
+    row.append(main);
+    row.append(el("div", "row-right muted", v.len || ""));
     return row;
   }
 
-  function blockTitle(txt, ic) {
-    const h = el("h2", "block-h");
-    if (ic) h.append(icon(ic, 14), document.createTextNode(txt));
-    else h.append(document.createTextNode(txt));
-    return h;
+  function prepRow(w, text, i) {
+    const key = `prep:${w.n}:${i}`;
+    const done = isDone(key);
+    const row = el("div", "row" + (done ? " done" : ""));
+    const cb = checkbox(key);
+    row.append(cb);
+    const main = el("div", "grow");
+    const lab = el("label", "row-title", text);
+    lab.htmlFor = cb.id;
+    main.append(lab);
+    row.append(main);
+    return row;
   }
-
-  /* ------------------------------------------------------- seminarie */
-
-  function seminarBlock(w) {
-    const s = w.seminar;
-    const box = el("section", "card");
-
-    const head = el("div", "sem-head");
-    head.append(el("span", "sem-id", s.id));
-    head.append(el("h2", null, s.title));
-    head.append(trackTag(s.track));
-    box.append(head);
-    box.append(el("p", "muted", `${s.day} · C ${C.seminarTimes.C} · D ${C.seminarTimes.D} · E ${C.seminarTimes.E}`));
-
-    const links = el("div", "links");
-    if (s.file) links.append(pdfLink("Seminarieuppgiften", s.file, `${s.id} – ${s.title}`));
-    (s.links || []).forEach((l) => links.append(pdfLink(l.label, l.file, l.label, l.page)));
-    if (links.children.length) box.append(links);
-
-    if (s.prep?.length) {
-      box.append(el("h3", "sub-h", "Förberedelse"));
-      const ul = el("ul", "check");
-      s.prep.forEach((p, i) => {
-        const key = `prep:${w.n}:${i}`;
-        const li = el("li", isDone(key) ? "done" : "");
-        const cb = checkbox(key);
-        const lab = el("label", null, p);
-        lab.htmlFor = cb.id;
-        li.append(cb, lab);
-        ul.append(li);
-      });
-      box.append(ul);
-    }
-
-    if (s.questions?.length) {
-      const det = el("details", "fold");
-      det.append(el("summary", null, `Frågor att kunna svara på (${s.questions.length})`));
-      const ol = el("ol", "qs");
-      s.questions.forEach((q) => {
-        const li = el("li", null, q.q);
-        if (q.a) {
-          const d2 = el("details");
-          d2.append(el("summary", null, "svar"));
-          d2.append(el("p", null, q.a));
-          li.append(d2);
-        }
-        ol.append(li);
-      });
-      det.append(ol);
-      box.append(det);
-    }
-
-    if (s.atSeminar?.length || s.after?.length) {
-      const det = el("details", "fold");
-      det.append(el("summary", null, "På och efter seminariet"));
-      if (s.atSeminar?.length) {
-        det.append(el("h3", "sub-h", "På seminariet"));
-        const ul = el("ul", "plain");
-        s.atSeminar.forEach((x) => ul.append(el("li", null, x)));
-        det.append(ul);
-      }
-      if (s.after?.length) {
-        det.append(el("h3", "sub-h", "Efter seminariet"));
-        const ul = el("ul", "plain");
-        s.after.forEach((x) => ul.append(el("li", null, x)));
-        det.append(ul);
-      }
-      box.append(det);
-    }
-
-    return box;
-  }
-
-  /* -------------------------------------------------------- läsning */
 
   function readingRow(w, r) {
     const key = `read:${w.n}:${r.id}`;
     const done = isDone(key);
-    const row = el("li", "reading" + (done ? " done" : ""));
-
+    const row = el("div", "row" + (done ? " done" : ""));
     row.append(checkbox(key, `Läst: ${r.title}`));
 
     const main = el("div", "grow");
-    const title = el("div", "r-title", r.title);
-    main.append(title);
-    const sub = el("div", "r-sub");
-    sub.append(el("b", "lv-" + r.level, LEVEL[r.level]));
-    sub.append(document.createTextNode(" · " + (r.why || "")));
-    main.append(sub);
+    const title = el("a", "row-title", r.title);
+    if (r.file) applyDoc(title, r.file, r.chunks?.[0]?.page || 1, r.title);
+    else if (r.link) {
+      title.href = r.link;
+      title.target = "_blank";
+      title.rel = "noopener";
+    } else {
+      main.append(el("div", "row-title", r.title));
+    }
+    if (title.href) main.append(title);
 
-    const pages = el("div", "r-pages");
-    const list = r.chunks?.length ? r.chunks : r.file ? [{ label: "Öppna", page: 1 }] : [];
-    list.forEach((c) => {
-      if (r.file) {
-        pages.append(docLink(el("a", "pg", c.label), r.file, c.page, r.title));
-      } else if (r.link) {
+    const meta = el("div", "row-meta");
+    meta.append(el("b", null, LEVEL[r.level]), el("span", null, r.why || ""));
+    main.append(meta);
+
+    const chunks = r.chunks || [];
+    if (chunks.length > 1 || (chunks.length === 1 && !r.file)) {
+      const links = el("div", "row-links");
+      chunks.forEach((c) => {
         const a = el("a", "pg", c.label);
-        a.href = r.link;
-        a.target = "_blank";
-        a.rel = "noopener";
-        pages.append(a);
-      }
-    });
+        if (r.file) applyDoc(a, r.file, c.page, r.title);
+        else if (r.link) {
+          a.href = r.link;
+          a.target = "_blank";
+          a.rel = "noopener";
+        }
+        links.append(a);
+      });
+      main.append(links);
+    }
 
-    row.append(main, pages);
+    row.append(main);
     return row;
   }
 
-  function pdfLink(label, file, title, page = 1, iconName = "doc") {
-    const a = el("a", "link");
-    a.append(icon(iconName, 13), document.createTextNode(label));
-    return docLink(a, file, page, title || label);
-  }
+  /* -------------------------------------------------------------- vyer */
 
-  /* ------------------------------------------------------------ vyer */
-
-  function viewHead(title, sub) {
-    const h = el("header", "view-head");
-    h.append(el("h1", null, title));
-    if (sub) h.append(el("p", "view-sub", sub));
-    return h;
-  }
-
-  function renderNu(host) {
-    const current = C.weeks.find((w) => weekState(w) === "current");
+  function defaultWeek() {
+    const cur = C.weeks.find((w) => weekState(w) === "current");
+    if (cur) return cur.n;
     const next = C.weeks.find((w) => weekState(w) === "future");
-
-    host.append(viewHead("Nu", "Det som gäller just nu."));
-
-    if (current) {
-      const card = el("article", "card card-now");
-      const kicker = el("div", "kicker");
-      kicker.append(el("span", null, "Pågår · " + current.label));
-      kicker.append(el("span", "kicker-date", `${fmtShort(parse(current.start + "T00:00"))} – ${fmtShort(parse(current.end + "T00:00"))}`));
-      card.append(kicker);
-      card.append(el("h2", "now-title", current.theme));
-
-      const facts = el("div", "now-facts");
-      if (current.seminar) {
-        const f = el("a", "fact");
-        f.href = "#/vecka/" + current.n;
-        f.append(icon("people", 14), document.createTextNode(`${current.seminar.id} · ${current.seminar.day}`));
-        facts.append(f);
-      }
-      (current.deadlines || [])
-        .map((d) => ({ ...d, due: parse(d.date) }))
-        .filter((d) => d.due >= today())
-        .forEach((d) => {
-          const cd = countdown(d.due);
-          const f = el("span", "fact" + (cd.bad ? " hot" : ""));
-          f.append(icon("flag", 14), document.createTextNode(`${d.what} · ${cd.text}`));
-          facts.append(f);
-        });
-      if (!facts.children.length) facts.append(el("span", "muted", "Inget inlämnat den här veckan."));
-      card.append(facts);
-
-      card.append(actionLink("Öppna vecka " + current.n, "#/vecka/" + current.n));
-      host.append(card);
-    } else if (next) {
-      host.append(el("p", "muted", `Kursen startar ${fmtShort(parse(next.start + "T00:00"))}.`));
-    }
-
-    /* kvar att göra – den här veckan ligger redan i kortet ovan */
-    const pending = allDeadlines().filter((d) => !isDone("dl:" + d.date) && d.due >= today());
-    const later = current ? pending.filter((d) => d.week !== current.n) : pending;
-
-    if (later.length) {
-      const box = el("section", "block");
-      box.append(blockTitle("Senare i kursen", "flag"));
-      const ul = el("ul", "deadline-list");
-      later.slice(0, 6).forEach((d) => ul.append(deadlineRow(d, { detail: false })));
-      box.append(ul);
-
-      if (later.length > 6) {
-        const det = el("details", "fold");
-        det.append(el("summary", null, `Visa resterande ${later.length - 6}`));
-        const ul2 = el("ul", "deadline-list");
-        later.slice(6).forEach((d) => ul2.append(deadlineRow(d, { detail: false })));
-        det.append(ul2);
-        box.append(det);
-      }
-      host.append(box);
-    } else if (!pending.length) {
-      host.append(el("p", "empty-note", "Inget kvar att lämna in."));
-    }
-
-    /* nästa vecka */
-    if (next && current) {
-      const box = el("section", "block");
-      box.append(blockTitle("Nästa vecka"));
-      const a = el("a", "row-link");
-      a.href = "#/vecka/" + next.n;
-      const txt = el("div", "grow");
-      txt.append(el("strong", null, `${next.label} · ${next.theme}`));
-      txt.append(el("p", "muted", `${fmtShort(parse(next.start + "T00:00"))} – ${fmtShort(parse(next.end + "T00:00"))}`));
-      a.append(txt, icon("arrow", 15));
-      box.append(a);
-      host.append(box);
-    }
-
-    /* uppgifter */
-    const up = el("section", "block");
-    up.append(blockTitle("Uppgifter"));
-    const links = el("div", "links");
-    QUICK.forEach(([label, file, note]) => {
-      links.append(pdfLink(label, file, label));
-    });
-    up.append(links);
-    up.append(actionLink("Allt kursmaterial", "#/material"));
-    host.append(up);
-  }
-
-  const QUICK = [
-    ["Projektuppgiften", "pdfs/project-assignment.pdf"],
-    ["Uppsatsuppgiften", "pdfs/essay-assignment.pdf"],
-    ["Kursöversikt", "pdfs/kursoversikt.pdf"],
-    ["Kursprogram", "pdfs/kursprogram.pdf"],
-  ];
-
-  function actionLink(label, href) {
-    const a = el("a", "action");
-    a.href = href;
-    a.append(document.createTextNode(label), icon("arrow", 14));
-    return a;
-  }
-
-  function renderVeckor(host) {
-    host.append(viewHead("Veckor", "Hela terminen. Välj en vecka."));
-    const list = el("div", "week-list");
-    C.weeks.forEach((w) => {
-      const st = weekState(w);
-      const a = el("a", "week-row " + st);
-      if (w.area) a.classList.add("area-" + w.area);
-      a.href = "#/vecka/" + w.n;
-
-      const num = el("span", "week-num", w.n <= 7 ? String(w.n) : "jan");
-      const txt = el("span", "grow");
-      txt.append(el("strong", null, w.theme));
-      txt.append(
-        el("span", "muted", `${fmtShort(parse(w.start + "T00:00"))} – ${fmtShort(parse(w.end + "T00:00"))}`)
-      );
-      a.append(num, txt);
-      if (st === "current") a.append(el("span", "badge", "pågår"));
-      list.append(a);
-    });
-    host.append(list);
+    return (next || C.weeks[C.weeks.length - 1]).n;
   }
 
   function renderVecka(host, n) {
-    const w = C.weeks.find((x) => x.n === n) || C.weeks[0];
-    if (w.area) host.classList.add("area-" + w.area);
-    else host.classList.remove(...[...host.classList].filter((c) => c.startsWith("area-")));
-
+    const w = C.weeks.find((x) => x.n === n) || C.weeks.find((x) => x.n === defaultWeek());
     const st = weekState(w);
-    const head = el("header", "view-head");
-    const crumb = el("div", "crumbs");
-    crumb.append(el("span", null, "Vecka " + w.label.replace("Kv ", "")));
-    if (st === "current") crumb.append(el("span", "badge", "pågår"));
-    head.append(crumb);
-    head.append(el("h1", null, w.theme));
-    head.append(
-      el("p", "view-sub", `${fmtShort(parse(w.start + "T00:00"))} – ${fmtShort(parse(w.end + "T00:00"))}`)
-    );
+
+    /* 1. kort om veckan */
+    const head = el("header", "page-head");
+    const eyebrow = el("div", "eyebrow");
+    eyebrow.append(el("span", null, w.label), el("span", null, "·"), el("span", null, weekRange(w)));
+    if (st === "current") eyebrow.append(el("span", "pill now", "pågår"));
+    head.append(eyebrow, el("h1", null, w.theme));
     if (w.summary) head.append(el("p", "lede", w.summary));
     host.append(head);
 
-    /* schema + deadlines */
-    const grid = el("div", "week-grid");
-    let cards = 0;
-
-    if (w.lectures?.length || w.extra?.length || w.videos?.length) {
-      const sched = el("section", "card");
-      sched.append(blockTitle("Schema", "lecture"));
-      (w.lectures || []).forEach((l) => sched.append(lectureRow(l)));
-      (w.extra || []).forEach((l) => sched.append(lectureRow(l)));
-      if (w.videos?.length) {
-        sched.append(el("h3", "sub-h", "Video"));
-        w.videos.forEach((v) => sched.append(videoRow(v)));
-      }
-      grid.append(sched);
-      cards++;
+    /* nästa inlämning oavsett vecka */
+    const next = allDeadlines().find((d) => d.due >= today() && !isDone("dl:" + d.date));
+    if (next && next.week !== w.n) {
+      const cd = countdown(next.due);
+      const a = el("a", "strip");
+      a.href = "#/vecka/" + next.week;
+      a.append(icon("flag", 14), el("span", "strip-label", "Nästa inlämning"), el("strong", null, next.what));
+      const right = el("span", "right");
+      right.append(el("span", "muted", `${fmtDay(next.due)} ${fmtTime(next.due)}`));
+      right.append(el("span", "pill" + (cd.bad ? " hot" : ""), cd.text));
+      a.append(right);
+      host.append(a);
     }
 
+    /* 2. deadlines */
     if (w.deadlines?.length) {
-      const dl = el("section", "card");
-      dl.append(blockTitle("Deadlines", "flag"));
-      const ul = el("ul", "deadline-list");
+      const s = section("Deadlines", "flag", w.deadlines.length);
+      const rows = el("div", "rows");
       w.deadlines
         .slice()
         .sort((a, b) => parse(a.date) - parse(b.date))
-        .forEach((d) => ul.append(deadlineRow({ ...d, week: w.n }, { linkWeek: false })));
-      dl.append(ul);
-      grid.append(dl);
-      cards++;
+        .forEach((d) => rows.append(deadlineRow({ ...d, due: parse(d.date) })));
+      s.append(rows);
+      host.append(s);
     }
 
-    if (cards === 1) grid.classList.add("single");
-    if (cards) host.append(grid);
+    /* 3. vad som ska göras – seminariet */
+    if (w.seminar) {
+      const s = w.seminar;
+      const sec = el("section", "sec");
+      const bar = el("div", "sem-bar");
+      bar.append(el("span", "sem-id", s.id), el("h2", null, s.title), tag(s.track));
+      bar.append(
+        el("span", "sem-bar-meta", `${s.day} · C ${C.seminarTimes.C} · D ${C.seminarTimes.D} · E ${C.seminarTimes.E}`)
+      );
+      sec.append(bar);
 
-    if (w.seminar) host.append(seminarBlock(w));
+      if (s.file || s.links?.length) {
+        const links = el("div", "links");
+        if (s.file) {
+          const a = el("a", "link");
+          a.append(icon("doc", 13), document.createTextNode("Seminarieuppgiften"));
+          links.append(applyDoc(a, s.file, 1, `${s.id} – ${s.title}`));
+        }
+        (s.links || []).forEach((l) => {
+          const a = el("a", "link");
+          a.append(icon("doc", 13), document.createTextNode(l.label));
+          links.append(applyDoc(a, l.file, l.page || 1, l.label));
+        });
+        sec.append(links);
+      }
 
+      if (s.prep?.length) {
+        sec.append(secHead("Förberedelse", "list", s.prep.length));
+        const rows = el("div", "rows");
+        s.prep.forEach((p, i) => rows.append(prepRow(w, p, i)));
+        sec.append(rows);
+      }
+
+      if (s.questions?.length) {
+        const det = el("details", "fold");
+        det.append(el("summary", null, `Frågor att kunna svara på (${s.questions.length})`));
+        const ol = el("ol", "qs");
+        s.questions.forEach((q) => {
+          const li = el("li", null, q.q);
+          if (q.a) {
+            const d2 = el("details");
+            d2.append(el("summary", null, "svar"));
+            d2.append(el("p", null, q.a));
+            li.append(d2);
+          }
+          ol.append(li);
+        });
+        det.append(ol);
+        sec.append(det);
+      }
+
+      if (s.atSeminar?.length || s.after?.length) {
+        const det = el("details", "fold");
+        det.append(el("summary", null, "På och efter seminariet"));
+        if (s.atSeminar?.length) {
+          det.append(el("div", "row-meta", "På seminariet"));
+          const ul = el("ul", "plain");
+          s.atSeminar.forEach((x) => ul.append(el("li", null, x)));
+          det.append(ul);
+        }
+        if (s.after?.length) {
+          det.append(el("div", "row-meta", "Efter seminariet"));
+          const ul = el("ul", "plain");
+          s.after.forEach((x) => ul.append(el("li", null, x)));
+          det.append(ul);
+        }
+        sec.append(det);
+      }
+
+      host.append(sec);
+    }
+
+    /* 4. läsning */
     if (w.readings?.length) {
-      const box = el("section", "card");
-      box.append(blockTitle("Läsning", "book"));
-      const ul = el("ul", "reading-list");
-      w.readings.forEach((r) => ul.append(readingRow(w, r)));
-      box.append(ul);
-      host.append(box);
+      const s = section("Läsning", "book", w.readings.length);
+      const rows = el("div", "rows");
+      w.readings.forEach((r) => rows.append(readingRow(w, r)));
+      s.append(rows);
+      host.append(s);
+    }
+
+    /* 5. undervisning */
+    if (w.lectures?.length || w.videos?.length || w.extra?.length) {
+      const s = section("Undervisning", "lecture");
+      const rows = el("div", "rows");
+      (w.lectures || []).forEach((l) => rows.append(lectureRow(l)));
+      (w.extra || []).forEach((l) => rows.append(lectureRow(l)));
+      (w.videos || []).forEach((v) => rows.append(videoRow(v)));
+      s.append(rows);
+      host.append(s);
     }
 
     /* bläddra */
     const idx = C.weeks.findIndex((x) => x.n === w.n);
     const prev = C.weeks[idx - 1];
-    const next = C.weeks[idx + 1];
-    const pager = el("nav", "pager");
-    if (prev) {
-      const a = el("a", "pager-link prev");
-      a.href = "#/vecka/" + prev.n;
-      a.append(el("span", "muted", "Föregående"), el("strong", null, prev.label + " · " + prev.theme));
-      pager.append(a);
+    const nextW = C.weeks[idx + 1];
+    if (prev || nextW) {
+      const pager = el("nav", "pager");
+      if (prev) {
+        const a = el("a");
+        a.href = "#/vecka/" + prev.n;
+        const g = el("span", "grow");
+        g.append(el("span", null, "Föregående"), el("strong", null, prev.theme));
+        a.append(el("span", "muted", "‹"), g);
+        pager.append(a);
+      }
+      if (nextW) {
+        const a = el("a", "next");
+        a.href = "#/vecka/" + nextW.n;
+        const g = el("span", "grow");
+        g.append(el("span", null, "Nästa"), el("strong", null, nextW.theme));
+        a.append(g, el("span", "muted", "›"));
+        pager.append(a);
+      }
+      host.append(pager);
     }
-    if (next) {
-      const a = el("a", "pager-link next");
-      a.href = "#/vecka/" + next.n;
-      a.append(el("span", "muted", "Nästa"), el("strong", null, next.label + " · " + next.theme));
-      pager.append(a);
-    }
-    host.append(pager);
   }
 
   /* -------------------------------------------------------- material */
@@ -597,11 +490,10 @@
         if (seen.has(r.id)) return;
         seen.add(r.id);
         items.push({
-          type: "litteratur",
-          area: r.area,
+          kind: "litteratur",
           title: r.title,
-          meta: `${w.label}, ${LEVEL[r.level].toLowerCase()}`,
           note: r.why,
+          meta: `${w.label} · ${LEVEL[r.level].toLowerCase()}`,
           file: r.file || undefined,
           page: r.chunks?.[0]?.page || 1,
           link: r.file ? undefined : r.link,
@@ -610,42 +502,30 @@
     });
     C.weeks.forEach((w) =>
       (w.videos || []).forEach((v) =>
-        items.push({
-          type: "videor",
-          area: w.area,
-          title: v.label,
-          meta: `${w.label}, ${v.len}`,
-          link: v.url,
-        })
+        items.push({ kind: "videor", title: v.label, meta: `${w.label} · ${v.len}`, link: v.url })
       )
     );
     C.weeks.forEach((w) => {
       if (!w.seminar?.file) return;
       items.push({
-        type: "dokument",
-        area: w.area,
+        kind: "dokument",
         title: `${w.seminar.id} · ${w.seminar.title}`,
         meta: w.label,
         file: w.seminar.file,
-        page: 1,
       });
     });
     (C.materials || []).forEach((m) =>
-      items.push({
-        type: "dokument",
-        title: m.label,
-        meta: m.note || "Dokument",
-        file: m.file,
-        page: 1,
-      })
+      items.push({ kind: "dokument", title: m.label, meta: m.note || "Dokument", file: m.file })
     );
     return items;
   }
 
   function renderMaterial(host) {
-    host.append(viewHead("Material", "Litteratur, videor och dokument."));
+    const head = el("header", "page-head");
+    head.append(el("h1", null, "Material"), el("p", "lede", "Litteratur, videor och dokument för hela kursen."));
+    host.append(head);
 
-    const bar = el("div", "mat-bar");
+    const bar = el("div", "toolbar");
     const search = el("input");
     search.type = "search";
     search.className = "search";
@@ -654,7 +534,7 @@
     search.setAttribute("aria-label", "Sök i materialet");
     search.addEventListener("input", () => {
       matQuery = search.value;
-      drawList();
+      draw();
     });
 
     const chips = el("div", "chips");
@@ -669,7 +549,7 @@
       b.addEventListener("click", () => {
         matFilter = key;
         [...chips.children].forEach((c) => c.classList.toggle("on", c === b));
-        drawList();
+        draw();
       });
       chips.append(b);
     });
@@ -677,97 +557,98 @@
     bar.append(search, chips);
     host.append(bar);
 
-    const list = el("div", "mat-list");
+    const list = el("div", "rows");
     host.append(list);
 
-    function drawList() {
+    function draw() {
       list.innerHTML = "";
       const q = matQuery.trim().toLowerCase();
       const rows = materialItems().filter(
         (i) =>
-          (matFilter === "alla" || i.type === matFilter) &&
+          (matFilter === "alla" || i.kind === matFilter) &&
           (!q || i.title.toLowerCase().includes(q) || (i.note || "").toLowerCase().includes(q))
       );
-
       if (!rows.length) {
-        list.append(el("p", "empty-note", "Inget matchar sökningen."));
+        list.append(el("p", "muted", "Inget matchar sökningen."));
         return;
       }
-
       rows.forEach((i) => {
-        const row = el("div", "mat-row");
-        if (i.area) row.classList.add("area-" + i.area);
-
-        const main = el("div", "grow");
-        let node;
-        if (i.file) {
-          node = docLink(el("a", "mat-title"), i.file, i.page || 1, i.title);
-        } else {
-          node = el("a", "mat-title");
-          node.href = i.link;
-          node.target = "_blank";
-          node.rel = "noopener";
+        const row = el("a", "row");
+        if (i.file) applyDoc(row, i.file, 1, i.title);
+        else {
+          row.href = i.link;
+          row.target = "_blank";
+          row.rel = "noopener";
         }
-        node.append(
-          icon(i.type === "videor" ? "play" : i.type === "litteratur" ? "book" : "doc", 13),
-          document.createTextNode(i.title)
-        );
-        main.append(node);
-        if (i.note) main.append(el("p", "muted", i.note));
-
-        const meta = el("span", "mat-meta", i.meta || "");
-        row.append(main, meta);
+        row.append(icon(i.kind === "videor" ? "play" : i.kind === "litteratur" ? "book" : "doc", 15));
+        const main = el("div", "grow");
+        main.append(el("div", "row-title", i.title));
+        if (i.note) main.append(el("div", "row-note", i.note));
+        row.append(main, el("div", "row-right muted", i.meta || ""));
         list.append(row);
       });
     }
 
-    drawList();
+    draw();
   }
 
   /* ------------------------------------------------------- uppgifter */
 
   function renderUppgifter(host) {
-    host.append(viewHead("Uppgifter", "De två stora inlämningarna och kursens dokument."));
+    const head = el("header", "page-head");
+    head.append(el("h1", null, "Uppgifter"), el("p", "lede", "De två inlämningarna och kursens dokument."));
+    host.append(head);
 
-    const grid = el("div", "task-grid");
+    const grid = el("div", "card");
+    grid.style.display = "grid";
+    grid.style.gap = "18px";
+    grid.style.gridTemplateColumns = "repeat(auto-fit, minmax(280px, 1fr))";
 
-    const projekt = el("section", "card");
-    projekt.append(el("div", "kicker", "Projekt · 4 hp"));
-    projekt.append(el("h2", "now-title", "Projektrapporten"));
-    projekt.append(
-      el(
-        "p",
-        "muted",
-        "Affärsplan för en egen mjukvaruprodukt: affärsmodell, marknad, implementationsplan, riskanalys och pitch. 13 deluppgifter, tre inlämningar och en kamratgranskning."
+    const mk = (kicker, title, text, file) => {
+      const box = el("div");
+      box.append(el("div", "row-meta", kicker));
+      box.append(el("div", "row-title", title));
+      box.style.marginTop = "2px";
+      const p = el("p", "muted", text);
+      p.style.margin = "6px 0 10px";
+      box.append(p);
+      const a = el("a", "link");
+      a.append(icon("doc", 13), document.createTextNode("Öppna " + title.toLowerCase()));
+      box.append(applyDoc(a, file, 1, title));
+      return box;
+    };
+
+    grid.append(
+      mk(
+        "Projekt · 4 hp",
+        "Projektrapporten",
+        "Affärsplan för en egen mjukvaruprodukt: affärsmodell, marknad, implementationsplan, riskanalys och pitch. 13 deluppgifter, tre inlämningar och en kamratgranskning.",
+        "pdfs/project-assignment.pdf"
+      ),
+      mk(
+        "Uppsats · 3,5 hp",
+        "Uppsatsen",
+        "Analys av en befintlig produkt eller tjänst ur affärs-, ekosystem-, juridik- och etikperspektiv. Max fyra sidor i IEEE-mall, två utkast och två kamratgranskningar.",
+        "pdfs/essay-assignment.pdf"
       )
     );
-    projekt.append(pdfLink("Öppna projektuppgiften", "pdfs/project-assignment.pdf", "Projektuppgiften"));
-    grid.append(projekt);
-
-    const uppsats = el("section", "card");
-    uppsats.append(el("div", "kicker", "Uppsats · 3,5 hp"));
-    uppsats.append(el("h2", "now-title", "Uppsatsen"));
-    uppsats.append(
-      el(
-        "p",
-        "muted",
-        "Analys av en befintlig produkt eller tjänst ur affärs-, ekosystem-, juridik- och etikperspektiv. Max fyra sidor i IEEE-mall, två utkast och två kamratgranskningar."
-      )
-    );
-    uppsats.append(pdfLink("Öppna uppsatsuppgiften", "pdfs/essay-assignment.pdf", "Uppsatsuppgiften"));
-    grid.append(uppsats);
-
     host.append(grid);
 
-    const docs = el("section", "block");
-    docs.append(blockTitle("Kursdokument", "doc"));
-    const links = el("div", "links");
-    (C.materials || []).forEach((m) => links.append(pdfLink(m.label, m.file, m.label, 1)));
-    docs.append(links);
+    const docs = section("Kursdokument", "doc", (C.materials || []).length);
+    const rows = el("div", "rows");
+    (C.materials || []).forEach((m) => {
+      const a = el("a", "row");
+      a.append(icon("doc", 15));
+      const main = el("div", "grow");
+      main.append(el("div", "row-title", m.label));
+      if (m.note) main.append(el("div", "row-note", m.note));
+      a.append(main, el("div", "row-right muted", "PDF"));
+      rows.append(applyDoc(a, m.file, 1, m.label));
+    });
+    docs.append(rows);
     host.append(docs);
 
-    const rules = el("section", "block");
-    rules.append(blockTitle("Bra att veta"));
+    const rules = section("Bra att veta", "list");
     const ul = el("ul", "plain");
     [
       `Kursansvarig: ${C.responsible.name} (${C.responsible.email})`,
@@ -801,11 +682,13 @@
   }
 
   function renderInstallningar(host) {
-    host.append(viewHead("Inställningar", "Gäller bara dig och sparas i webbläsaren."));
+    const head = el("header", "page-head");
+    head.append(el("h1", null, "Inställningar"), el("p", "lede", "Gäller bara dig och sparas i webbläsaren."));
+    host.append(head);
 
     const doc = el("section", "card");
-    doc.append(el("h2", "block-h", "Dokument"));
-    doc.append(el("p", "muted", "Var PDF:er och andra dokument öppnas när du klickar på dem."));
+    doc.append(el("h2", null, "Dokument"));
+    doc.append(el("p", "muted", "Var PDF:er öppnas när du klickar på dem."));
     doc.append(
       segmented(
         [
@@ -820,17 +703,12 @@
       )
     );
     doc.append(
-      el(
-        "p",
-        "note",
-        "Inbäddad öppnar dokumentet i en ruta ovanpå sidan, med sidhopp och bläddring. Ny flik öppnar filen i webbläsarens egen PDF-visare."
-      )
+      el("p", "muted", "Inbäddad öppnar dokumentet i en ruta ovanpå sidan, med sidhopp och bläddring.")
     );
     host.append(doc);
 
     const theme = el("section", "card");
-    theme.append(el("h2", "block-h", "Tema"));
-    const pref = document.documentElement.dataset.pref || "auto";
+    theme.append(el("h2", null, "Tema"));
     theme.append(
       segmented(
         [
@@ -838,7 +716,7 @@
           ["light", "Ljust"],
           ["dark", "Mörkt"],
         ],
-        pref,
+        document.documentElement.dataset.pref || "auto",
         (v) => applyTheme(v, true)
       )
     );
@@ -847,8 +725,8 @@
     const keys = allTaskKeys();
     const done = keys.filter((k) => isDone(k)).length;
     const prog = el("section", "card");
-    prog.append(el("h2", "block-h", "Framsteg"));
-    prog.append(el("p", "muted", `${done} av ${keys.length} punkter avklarade. Bockarna sparas i den här webbläsaren.`));
+    prog.append(el("h2", null, "Framsteg"));
+    prog.append(el("p", "muted", `${done} av ${keys.length} punkter avklarade.`));
     const reset = el("button", "btn-quiet", "Nollställ alla bockar");
     reset.type = "button";
     reset.addEventListener("click", () => {
@@ -866,53 +744,47 @@
 
   /* ------------------------------------------------------------ router */
 
-  function setActiveNav(active, weekArg) {
+  function setActiveNav(view, weekArg) {
     document.querySelectorAll("[data-nav]").forEach((a) => {
-      const on = a.dataset.nav === active;
+      const on = a.dataset.nav === view;
       a.classList.toggle("on", on);
       if (on) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     });
     document.querySelectorAll(".wk").forEach((a) => {
-      a.classList.toggle("on", active === "veckor" && a.dataset.week === String(weekArg));
+      a.classList.toggle("on", view === "vecka" && a.dataset.week === String(weekArg));
     });
   }
 
   function route() {
     const raw = (location.hash || "").replace(/^#\/?/, "");
     const parts = raw.split("/");
-    const view = parts[0] || "nu";
-    const arg = parts[1];
+    const view = parts[0] || "vecka";
+    const arg = parts[1] || String(defaultWeek());
+
     const host = $("#view");
     host.innerHTML = "";
-    [...host.classList].filter((c) => c.startsWith("area-")).forEach((c) => host.classList.remove(c));
 
-    switch (view) {
-      case "vecka":
-        renderVecka(host, Number(arg) || 1);
-        break;
-      case "veckor":
-        renderVeckor(host);
-        break;
-      case "material":
-        renderMaterial(host);
-        break;
-      case "uppgifter":
-        renderUppgifter(host);
-        break;
-      case "installningar":
-        renderInstallningar(host);
-        break;
-      default:
-        renderNu(host);
+    if (view === "material") {
+      renderMaterial(host);
+      setActiveNav("material");
+      document.title = "Material · ETSF25";
+    } else if (view === "uppgifter") {
+      renderUppgifter(host);
+      setActiveNav("uppgifter");
+      document.title = "Uppgifter · ETSF25";
+    } else if (view === "installningar") {
+      renderInstallningar(host);
+      setActiveNav("installningar");
+      document.title = "Inställningar · ETSF25";
+    } else {
+      renderVecka(host, Number(arg) || defaultWeek());
+      setActiveNav("vecka", arg);
+      const w = C.weeks.find((x) => x.n === Number(arg));
+      document.title = w ? `${w.label} · ${w.theme} · ETSF25` : "ETSF25";
     }
 
-    setActiveNav(view === "vecka" ? "veckor" : view, arg);
     window.scrollTo(0, 0);
-
-    const names = { nu: "Nu", veckor: "Veckor", material: "Material", uppgifter: "Uppgifter", installningar: "Inställningar" };
-    const w = view === "vecka" ? C.weeks.find((x) => x.n === Number(arg)) : null;
-    document.title = w ? `${w.label} · ${w.theme} · ETSF25` : `ETSF25 · ${names[view] || "Nu"}`;
   }
 
   /* ------------------------------------------------------------- pdf */
@@ -941,26 +813,11 @@
     openPdf(cur.file, cur.page, cur.title);
   }
 
-  /* ------------------------------------------------------------- init */
-
-  function buildSide() {
-    const nav = $("#weekNav");
-    C.weeks.forEach((w) => {
-      const a = el("a", "wk");
-      if (w.area) a.classList.add("area-" + w.area);
-      a.href = "#/vecka/" + w.n;
-      a.dataset.week = String(w.n);
-      a.title = w.theme;
-      a.append(el("span", "wk-n", w.n <= 7 ? String(w.n) : "jan"));
-      nav.append(a);
-    });
-  }
-
   document.addEventListener("click", (e) => {
     const trigger = e.target.closest("[data-pdf]");
     if (trigger) {
       e.preventDefault();
-      openPdf(trigger.dataset.pdf, trigger.dataset.page || 1, trigger.dataset.title || trigger.textContent.trim());
+      openPdf(trigger.dataset.pdf, trigger.dataset.page || 1, trigger.dataset.title || "");
       return;
     }
     if (e.target.closest("#pdfPrev")) return stepPage(-1);
@@ -976,17 +833,32 @@
     const cb = e.target.closest("input[data-task]");
     if (!cb) return;
     setDone(cb.dataset.task, cb.checked);
-    document.querySelectorAll(`input[data-task="${CSS.escape(cb.dataset.task)}"]`).forEach((o) => {
-      o.checked = cb.checked;
-      const host = o.closest(".deadline, .reading, .check li");
-      if (host) host.classList.toggle("done", cb.checked);
-    });
+    const row = cb.closest(".row");
+    if (row) row.classList.toggle("done", cb.checked);
   });
+
+  /* ------------------------------------------------------------- init */
+
+  function buildSide() {
+    const nav = $("#weekNav");
+    C.weeks.forEach((w) => {
+      const st = weekState(w);
+      const a = el("a", "wk");
+      a.href = "#/vecka/" + w.n;
+      a.dataset.week = String(w.n);
+      if (w.area) a.style.setProperty("--area", `var(--a-${w.area})`);
+      a.append(
+        el("span", "wk-n", w.n <= 7 ? String(w.n) : "jan"),
+        el("span", "wk-t", w.theme),
+        el("span", "wk-dot" + (st === "current" ? "" : " empty"))
+      );
+      nav.append(a);
+    });
+  }
 
   themeBtn.addEventListener("click", () => {
     const cur = document.documentElement.dataset.pref || "auto";
-    const next = resolveTheme(cur) === "dark" ? "light" : "dark";
-    applyTheme(next, true);
+    applyTheme(resolveTheme(cur) === "dark" ? "light" : "dark", true);
   });
 
   matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", () => {

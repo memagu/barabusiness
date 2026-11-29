@@ -1,0 +1,228 @@
+---
+name: ETSF25 kursöversikt
+description: Kursöversikt för ETSF25 – veckans uppgifter, deadlines och allt kursmaterial.
+colors:
+  bg: "#fbfbfa"
+  panel: "#ffffff"
+  side: "#f5f5f3"
+  ink: "#17171a"
+  ink-2: "#44444c"
+  muted: "#6b6b74"
+  line: "#e5e5e2"
+  line-soft: "#eeedea"
+  hover: "#f0efec"
+  accent: "#5e6ad2"
+  accent-ink: "#4f58bd"
+  accent-soft: "#eef0fc"
+  signal: "#c2452f"
+  ok: "#3f7a52"
+  area-business: "#9a6b2f"
+  area-oss: "#2f6b62"
+  area-spm: "#3d5a8a"
+  area-writing: "#7a4b6b"
+  area-legal: "#9c4436"
+  area-ethics: "#4c6b3c"
+  area-business-ink: "#7a5322"
+  area-oss-ink: "#255650"
+  area-spm-ink: "#31496f"
+  area-writing-ink: "#633c57"
+  area-legal-ink: "#7d362b"
+  area-ethics-ink: "#3d5730"
+typography:
+  page-title:
+    fontFamily: "Geist, system-ui, sans-serif"
+    fontSize: "22px"
+    fontWeight: 600
+    lineHeight: 1.25
+    letterSpacing: "-0.015em"
+  section-title:
+    fontFamily: "Geist, system-ui, sans-serif"
+    fontSize: "13px"
+    fontWeight: 600
+    lineHeight: 1.4
+    letterSpacing: "0em"
+  body:
+    fontFamily: "Geist, system-ui, sans-serif"
+    fontSize: "13.5px"
+    fontWeight: 400
+    lineHeight: 1.55
+    letterSpacing: "0em"
+  row-title:
+    fontFamily: "Geist, system-ui, sans-serif"
+    fontSize: "13.5px"
+    fontWeight: 500
+    lineHeight: 1.45
+    letterSpacing: "0em"
+  meta:
+    fontFamily: "Geist, system-ui, sans-serif"
+    fontSize: "12px"
+    fontWeight: 400
+    lineHeight: 1.5
+    letterSpacing: "0em"
+rounded:
+  row: "6px"
+  control: "6px"
+  card: "8px"
+  dialog: "10px"
+  pill: "999px"
+spacing:
+  xxs: "2px"
+  xs: "4px"
+  sm: "8px"
+  md: "12px"
+  lg: "18px"
+  xl: "26px"
+components:
+  row:
+    textColor: "{colors.ink}"
+    backgroundColor: "transparent"
+    rounded: "{rounded.row}"
+    padding: "9px 8px"
+  row-hover:
+    backgroundColor: "{colors.hover}"
+  page-link:
+    textColor: "{colors.accent}"
+    rounded: "{rounded.row}"
+    padding: "0"
+  pill-now:
+    backgroundColor: "{colors.accent-soft}"
+    textColor: "{colors.accent}"
+    rounded: "{rounded.pill}"
+    padding: "2px 7px"
+  pill-hot:
+    backgroundColor: "{colors.accent-soft}"
+    textColor: "{colors.signal}"
+    rounded: "{rounded.pill}"
+    padding: "2px 7px"
+  sidebar-item:
+    textColor: "{colors.ink-2}"
+    rounded: "{rounded.row}"
+    padding: "6px 8px"
+  sidebar-item-active:
+    backgroundColor: "{colors.panel}"
+    textColor: "{colors.ink}"
+  search-field:
+    backgroundColor: "{colors.panel}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.control}"
+    padding: "7px 10px"
+---
+
+# ETSF25 kursöversikt
+
+## Overview
+
+En statisk kursöversikt för en student på ETSF25 (LTH, HT 2026). Sidan ska svara på tre saker i
+den ordningen: **vad gäller den här veckan**, **vad ska göras**, **var finns materialet**. Det är
+ett uppslagsverk man öppnar ofta, inte en kampanjsida.
+
+Formspråket är medvetet vardagligt och verktygsmässigt: en sans, neutrala grå, tunna linjer och en
+accentfärg. Inga kort med skuggor, inga dekorativa rubriker, ingen serif. Målet är att det ska
+kännas som ett redskap (Linear, Notion) och inte som en genererad textsida.
+
+## Colors
+
+Neutrala grå bär all struktur. Färg används bara där den betyder något.
+
+| Token | Roll |
+|---|---|
+| `bg`, `side`, `panel` | Tre ytor: sidan, sidomenyn, innehållskort. |
+| `ink`, `ink-2`, `muted` | Tre textnivåer. `muted` för metadata, aldrig för brödtext. |
+| `line`, `line-soft` | 1 px avgränsare. `line` för sektioner, `line-soft` mellan rader. |
+| `hover` | Rad- och menymarkering. Enda "ytan" som inte är en panel. |
+| `accent` | Länkar, aktiva menyposter, checkboxar, sidhänvisningar. |
+| `accent-ink` | Accentfärgad text på `accent-soft`, t.ex. piller och seminariekoden — mörkare för kontrast. |
+| `signal` | Bara deadlines som är idag/imorgon eller passerade. Aldrig dekoration. |
+| `ok` | Avbockat. |
+| `area-*`, `area-*-ink` | Ett streck per ämnesområde. `-ink` är den mörkare varianten för text på tonad bakgrund. Används som punkt eller etikett — inte som bakgrund. |
+
+Mörkt läge är en egen uppsättning värden på `[data-theme="dark"]`, inte en invertering. Accent och
+signal ljusas upp för att behålla kontrast.
+
+## Typography
+
+Ett typsnitt: **Geist** (400/500/600), med systemets sans som fallback. Ett enda typsnitt är ett
+aktivt val — Linear-formspråket vilar på en familj, inte på kontrast mellan två. Detektorn flaggar
+det som `overused-font`; det är undantaget i `.impeccable/config.json` med motivet dokumenterat här.
+
+- 22 px / 600 — sidtitel. Sänks till 19 px under 860 px.
+- 15 px / 600 — seminariets rubrik.
+- 13,5 px / 400 — brödtext; 13,5 px / 500 för radtitlar.
+- 13 px / 600 — sektionsrubriker, alltid med en ikon före.
+- 12 px — metadata (datum, vecka, nivå), alltid `muted`.
+- 11–11,5 px — etiketter, piller, sidhänvisningar. Aldrig mindre.
+
+Versala etiketter används inte. Kursiv används inte. `tabular-nums` på hela sidan så datum och
+siffror linjerar.
+
+## Layout
+
+Två kolumner: en fast sidomeny på 268 px och innehållet till höger, max 1120 px. Innehållet ska
+använda bredden — inte centreras i en smal spalt.
+
+Sidomenyn, uppifrån: varumärke, Material, Uppgifter, avdelare, veckolista (nummer, titel, punkt för
+pågående vecka), och längst ner framsteg + ikonknappar. Vald vecka är vit panel med 1 px kant;
+pågående vecka har en accentpunkt.
+
+Innehållet läses uppifrån och ner i fast ordning:
+
+1. Rubrik — vecka, datum, tema, en mening om vad veckan handlar om.
+2. `Nästa inlämning` — en rad, bara om nästa deadline ligger i en annan vecka.
+3. **Deadlines** den här veckan.
+4. **Seminariet** — rubrikrad, dokumentlänkar, förberedelse (checkboxar), hopfällda frågor.
+5. **Läsning** — en rad per källa med sidhänvisningar.
+6. **Undervisning** — föreläsningar och videor.
+7. Bläddra till föregående/nästa vecka.
+
+Under 860 px blir sidomenyn en toppmeny i tre rader (varumärke + framsteg, meny, veckonummer som
+horisontell remsa). Veckotitlarna döljs där och bara numren visas.
+
+## Elevation & Depth
+
+Inga skuggor i normalläget. Djup uttrycks med ytor och linjer:
+
+- Sidomenyn ligger på `side`, korten på `panel`, sidan på `bg`.
+- Aktiv menypost: vit panel + `0 0 0 1px var(--line)`.
+- Enda riktiga elevation: dialogen (PDF-vyn) med backdrop.
+
+## Shapes
+
+Rundade hörn är små och konsekventa: 6 px för rader, knappar och fält, 8 px för kort och paneler,
+10 px för dialogen, 999 px för piller och etiketter. Inga stora radier, inga cirklar som dekoration.
+
+## Components
+
+**Rad (`.row`)** — basen för allt som listas: deadline, förberedelse, läsning, föreläsning, video,
+material. Grid med tre kolumner: 16 px ledare (ikon eller checkbox), innehåll, högermetadata.
+Hela raden är en `<a>` när raden leder någonstans; då syns hover-bakgrund och en chevron till höger.
+Rader med checkbox är inte klickbara i sig — titeln är länken.
+
+**Sektionsrubrik (`.sec-head`)** — ikon + 13 px rubrik + antal i `muted`. Ingen versal, ingen linje.
+
+**Piller (`.pill`)** — status: `now` (pågår, accent) och `hot` (idag/imorgon, signal). Används sparsamt.
+
+**Sidhänvisning (`.pg`)** — accentfärgad textlänk med understrykning, t.ex. `§5 Resultat (s. 12–23)`.
+Ligger under radtiteln när en källa har flera läspunkter.
+
+**Länkknapp (`.link`)** — dokumentlänk med ikon, 1 px kant, vit panel. Används för seminarieuppgifter
+och bilagor.
+
+**Sökfält + chips** i Material: sök till vänster, typfilter som chips till höger.
+
+**Inställningar**: `seg` (två eller tre val) för dokumentbeteende och tema.
+
+## Do's and Don'ts
+
+Do:
+- Använd en ikon per radtyp: föreläsning, video, text, deadline, seminarie, dokument.
+- Låt allt som leder någonstans vara en `<a>` med hover och, för hela rader, en chevron.
+- Håll `muted` till metadata. Brödtext är `ink`.
+- Använd `signal` bara för tidsnöd.
+- Låt innehållet fylla bredden; en smal centrerad spalt är fel.
+
+Don't:
+- Inga skuggor, gradienter, glasmorphism eller dekorativa bakgrunder.
+- Ingen serif, ingen kursiv, inga versala etiketter — det var det förra formspråket och togs bort.
+- Inga kort runt varje rad. Kort används bara för inställningar och de två uppgiftsbeskrivningarna.
+- Ingen färg som inte bär information.
+- Inga emoji eller unicode-glyfer som ikoner; alla ikoner är SVG i `index.html`.
