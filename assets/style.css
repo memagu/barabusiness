@@ -173,7 +173,7 @@ h1, h2, h3, p, ul, ol { margin: 0; }
 
 main { position: relative; min-width: 0; padding: 26px clamp(20px, 3.4vw, 44px) 80px; }
 main:focus { outline: none; }
-#view { position: relative; z-index: 1; max-width: 1560px; }
+#view { position: relative; z-index: 1; max-width: 1560px; margin: 0 auto; }
 
 /* sedlar som driver förbi i bakgrunden, med parallax */
 .bg-notes {
