@@ -263,9 +263,10 @@ utspridda över skärmen, 20–22 prickar vardera, i accent, signal, en grön oc
 därför lokal i CSS:en. Avstängt vid `prefers-reduced-motion`.
 
 **Påskägg (`.money`)** — skriv `pengar` var som helst på sidan och arton sedlar regnar över
-skärmen i knappt två sekunder. Det är den enda platsen där färg inte bär information: sedlarna är
-gröna och färgen ligger därför lokalt i CSS:en, utanför paletten. Avstängt vid
-`prefers-reduced-motion`.
+skärmen i knappt två sekunder, med en fyrtonsfanfar (C5–E5–G5–C6) syntad via Web Audio — inget
+ljudlager i repot. Det är den enda platsen där färg inte bär information: sedlarna är gröna och
+färgen ligger därför lokalt i CSS:en, utanför paletten. Sedlarna stängs av vid
+`prefers-reduced-motion`; ljudet spelas ändå, eftersom det kräver en tangettryckning.
 
 **Bockar är avstängt som standard.** Sidan är en informationssida, inte en att-göra-app. Kryssrutor,
 överstrykningar och räknaren i sidomenyn renderas bara när `prefs.track` är påslaget i

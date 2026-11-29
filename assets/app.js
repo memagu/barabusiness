@@ -1248,7 +1248,34 @@
     fireworks(r.left + r.width / 2, r.top + r.height / 2);
   });
 
+  /* kort penningfanfar, syntad så att den inte kräver en ljudfil */
+  let audioCtx = null;
+
+  function moneySound() {
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      const ctx = audioCtx;
+      if (ctx.state === "suspended") ctx.resume();
+      const now = ctx.currentTime;
+      // C5–E5–G5–C6, som ett mynt som studsar
+      [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.value = freq;
+        const t = now + i * 0.085;
+        gain.gain.setValueAtTime(0, t);
+        gain.gain.linearRampToValueAtTime(0.1, t + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.32);
+        osc.connect(gain).connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.34);
+      });
+    } catch {}
+  }
+
   function moneyRain() {
+    moneySound();
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     for (let i = 0; i < 18; i++) {
       const b = document.createElement("span");

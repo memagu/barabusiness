@@ -32,7 +32,8 @@ Plus **Inställningar** (kugghjulet nere till vänster): var dokument öppnas, t
 
 ## Påskägg
 
-- **Skriv `pengar`** någonstans på sidan (utanför ett inmatningsfält) — det regnar sedlar.
+- **Skriv `pengar`** någonstans på sidan (utanför ett inmatningsfält) — det regnar sedlar och en kort
+  penningfanfar spelas (syntad med Web Audio, ingen ljudfil).
 - **Klicka på logotypen** — fyrverkeri över hela skärmen (sex krevader utöver den vid ikonen).
 
 ## Design och beslut
