@@ -1200,21 +1200,22 @@
     }
   });
 
-  /* fyrverkeri när man klickar på logotypen */
+  /* fyrverkeri när man klickar på logotypen – över hela skärmen */
   const SPARK_COLORS = ["#5e6ad2", "#c2452f", "#3f7a52", "#e0b64a"];
 
-  function burst(x, y) {
-    for (let i = 0; i < 22; i++) {
+  function burst(x, y, n = 22) {
+    for (let i = 0; i < n; i++) {
       const p = document.createElement("span");
       p.className = "spark";
-      const angle = (Math.PI * 2 * i) / 22 + Math.random() * 0.25;
-      const dist = 55 + Math.random() * 85;
+      const angle = (Math.PI * 2 * i) / n + Math.random() * 0.3;
+      const dist = 60 + Math.random() * 110;
       p.style.left = x + "px";
       p.style.top = y + "px";
       p.style.setProperty("--tx", Math.cos(angle) * dist + "px");
       p.style.setProperty("--ty", Math.sin(angle) * dist + "px");
       p.style.background = SPARK_COLORS[i % SPARK_COLORS.length];
-      p.style.animationDelay = Math.random() * 90 + "ms";
+      p.style.animationDelay = Math.random() * 120 + "ms";
+      p.style.animationDuration = 950 + Math.random() * 450 + "ms";
       document.body.append(p);
       p.addEventListener("animationend", () => p.remove());
     }
@@ -1222,10 +1223,22 @@
 
   function fireworks(x, y) {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const W = window.innerWidth;
+    const H = window.innerHeight;
     const r = (a, b) => a + Math.random() * (b - a);
-    burst(x, y);
-    setTimeout(() => burst(x + r(-130, 130), y - r(50, 130)), 150);
-    setTimeout(() => burst(x + r(-170, 170), y - r(110, 210)), 310);
+
+    burst(x, y, 20);
+    const spots = [
+      [W * 0.22, H * 0.28],
+      [W * 0.62, H * 0.2],
+      [W * 0.82, H * 0.42],
+      [W * 0.38, H * 0.52],
+      [W * 0.15, H * 0.55],
+      [W * 0.7, H * 0.6],
+    ];
+    spots.forEach(([bx, by], i) => {
+      setTimeout(() => burst(bx + r(-50, 50), by + r(-40, 40), 22), 150 * (i + 1));
+    });
   }
 
   document.addEventListener("click", (e) => {

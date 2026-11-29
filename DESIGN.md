@@ -249,8 +249,8 @@ som är klickbart ska se ut som text: rader med länk har pil, rader utan har in
 
 **Inställningar**: `seg` (två eller tre val) för dokumentbeteende, tema och bockar.
 
-**Fyrverkeri (`.spark`)** — klick på logotypen skickar ut tre krevader om 22 prickar vardera, i
-accent, signal, en grön och en gul. Samma undantag som sedlarna: färg som inte bär information,
+**Fyrverkeri (`.spark`)** — klick på logotypen skickar ut sju krevader: en vid ikonen och sex
+utspridda över skärmen, 20–22 prickar vardera, i accent, signal, en grön och en gul. Samma undantag som sedlarna: färg som inte bär information,
 därför lokal i CSS:en. Avstängt vid `prefers-reduced-motion`.
 
 **Påskägg (`.money`)** — skriv `pengar` var som helst på sidan och arton sedlar regnar över

@@ -31,7 +31,7 @@ Plus **Inställningar** (kugghjulet nere till vänster): var dokument öppnas, t
 ## Påskägg
 
 - **Skriv `pengar`** någonstans på sidan (utanför ett inmatningsfält) — det regnar sedlar.
-- **Klicka på logotypen** — fyrverkeri över skärmen.
+- **Klicka på logotypen** — fyrverkeri över hela skärmen (sex krevader utöver den vid ikonen).
 
 ## Design och beslut
 
@@ -154,6 +154,9 @@ python3 -m http.server 8000
 ```
 
 Öppna inte `index.html` via `file://` – webbläsaren blockerar då PDF:erna i den inbyggda vyn.
+
+Efter en deploy: `assets/style.css` och `assets/app.js` har en versionssträng i `index.html`
+(`?v=…`). Bumpa den när du ändrar dem, annars kan webbläsaren visa en cachad version.
 
 ## Licens
 

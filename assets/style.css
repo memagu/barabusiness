@@ -614,13 +614,13 @@ dialog::backdrop { background: rgba(10, 10, 12, .5); }
 .spark {
   position: fixed;
   z-index: 70;
-  width: 7px;
-  height: 7px;
-  margin: -3.5px 0 0 -3.5px;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
   border-radius: 50%;
   pointer-events: none;
   opacity: 0;
-  animation: spark 900ms cubic-bezier(.16, .8, .35, 1) forwards;
+  animation: spark 1100ms cubic-bezier(.16, .8, .35, 1) forwards;
 }
 @keyframes spark {
   0% { transform: translate(0, 0) scale(.55); opacity: 1; }
