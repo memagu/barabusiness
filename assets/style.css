@@ -47,26 +47,62 @@
 
 }
 
-/* D: ljust tema med D-sektionens färger som accenter — inte som ytor. */
-:root[data-theme="d"] {
-  color-scheme: light;
-  --bg: #fcf7f9;
+/* D-läget: samma ljus/mörk-bas, men D-sektionens rosa och lila tar över
+   accenter, taggar, kortrubriker och bakgrundssedlarna. */
+:root[data-d="on"] {
+  --bg: #fdf4f7;
   --panel: #ffffff;
-  --side: #faf1f5;
-  --ink: #17171a;
-  --ink-2: #44444c;
-  --muted: #6b6b74;
-  --line: #eddfe6;
-  --line-soft: #f6e9ef;
-  --hover: #fbeef3;
+  --side: #fbeef4;
+  --line: #f2dbe6;
+  --line-soft: #fae9f1;
+  --hover: #fce8f0;
   --accent: #f280a1;
   --accent-ink: #b02a5b;
-  --accent-soft: #fdf0f4;
+  --accent-soft: #fde9f1;
   --accent-2: #9966cc;
   --accent-2-ink: #6b3fa0;
-  --accent-2-soft: #f3edf9;
+  --accent-2-soft: #f1e7fb;
   --signal: #b3261e;
 }
+
+:root[data-d="on"][data-theme="dark"] {
+  --bg: #15101c;
+  --panel: #1c1525;
+  --side: #170f1e;
+  --ink: #f0e9f3;
+  --ink-2: #cbbfd6;
+  --muted: #a094ac;
+  --line: #362a44;
+  --line-soft: #261d31;
+  --hover: #241a2f;
+  --accent: #f280a1;
+  --accent-ink: #ffb6c9;
+  --accent-soft: #3b1f2c;
+  --accent-2: #b98ce8;
+  --accent-2-ink: #dcc2f7;
+  --accent-2-soft: #2c2039;
+  --signal: #ff9d8c;
+}
+
+/* D-läget får färg på fler ställen än accenter */
+[data-d="on"] .page-head h1::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 3px;
+  margin-top: 8px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+[data-d="on"] .card-head { background: color-mix(in srgb, var(--accent) 7%, var(--panel)); }
+[data-d="on"] .card-head .ico { color: var(--accent-2); }
+[data-d="on"] .glance-item:nth-child(odd) .ico { color: var(--accent); }
+[data-d="on"] .glance-item:nth-child(even) .ico { color: var(--accent-2); }
+[data-d="on"] .tag.projekt { color: var(--accent-ink); background: color-mix(in srgb, var(--accent) 18%, transparent); }
+[data-d="on"] .tag.uppsats { color: var(--accent-2-ink); background: color-mix(in srgb, var(--accent-2) 18%, transparent); }
+[data-d="on"] .tag.seminarium { color: var(--accent-2-ink); background: color-mix(in srgb, var(--accent-2) 10%, transparent); }
+[data-d="on"] .bg-note:nth-child(odd) { color: var(--accent); }
+[data-d="on"] .bg-note:nth-child(even) { color: var(--accent-2); }
 
 * { box-sizing: border-box; }
 
@@ -506,6 +542,33 @@ ul.plain li { padding: 2px 0; }
 .chip.on { background: var(--panel); color: var(--ink); font-weight: 500; box-shadow: 0 0 0 1px var(--line); }
 
 /* ------------------------------------------------------ inställningar */
+
+.theme-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+
+.switch {
+  display: inline-flex; align-items: center; gap: 8px;
+  cursor: pointer; font-size: 12.5px; color: var(--muted);
+}
+.switch input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.switch .track {
+  width: 36px; height: 20px; flex: none;
+  border-radius: 999px;
+  background: var(--line);
+  position: relative;
+  transition: background .15s ease;
+}
+.switch .knob {
+  position: absolute; top: 2px; left: 2px;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--panel);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .25);
+  transition: transform .15s ease;
+}
+.switch input:checked + .track { background: linear-gradient(90deg, #f280a1, #9966cc); }
+.switch input:checked + .track .knob { transform: translateX(16px); }
+.switch input:focus-visible + .track { outline: 2px solid var(--ink); outline-offset: 2px; }
+.switch-label { font-weight: 600; color: var(--ink-2); }
+.switch input:checked ~ .switch-label { color: var(--ink); }
 
 .seg {
   display: inline-flex; gap: 2px; padding: 2px;

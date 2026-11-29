@@ -39,9 +39,9 @@
     state = {};
   }
 
-  let prefs = { pdf: "tab", track: false };
+  let prefs = { pdf: "tab", track: false, d: false };
   try {
-    prefs = { pdf: "tab", track: false, ...JSON.parse(localStorage.getItem(PREF_KEY) || "{}") };
+    prefs = { pdf: "tab", track: false, d: false, ...JSON.parse(localStorage.getItem(PREF_KEY) || "{}") };
   } catch {}
 
   const isDone = (k) => !!state[k];
@@ -111,7 +111,6 @@
   const themeMeta = $("#themeColor");
 
   function resolveTheme(pref) {
-    if (pref === "d") return "d";
     if (pref === "auto") return matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     return pref === "dark" ? "dark" : "light";
   }
@@ -131,6 +130,14 @@
       try {
         localStorage.setItem("etsf25-theme", pref);
       } catch {}
+    }
+  }
+
+  function applyD(on) {
+    document.documentElement.dataset.d = on ? "on" : "off";
+    if (themeMeta) {
+      const dark = document.documentElement.dataset.theme === "dark";
+      themeMeta.content = on ? (dark ? "#15101c" : "#fdf4f7") : dark ? "#141513" : "#f4f3ef";
     }
   }
 
@@ -1016,18 +1023,36 @@
 
     const theme = el("section", "card");
     theme.append(el("h2", null, "Tema"));
-    theme.append(
+    const row = el("div", "theme-row");
+    row.append(
       segmented(
         [
           ["auto", "Följ systemet"],
           ["light", "Ljust"],
           ["dark", "Mörkt"],
-          ["d", "D"],
         ],
         document.documentElement.dataset.pref || "auto",
         (v) => applyTheme(v, true)
       )
     );
+
+    /* D-läget som egen spak ovanpå ljus/mörk */
+    const sw = el("label", "switch");
+    const cb = el("input");
+    cb.type = "checkbox";
+    cb.id = "dToggle";
+    cb.checked = !!prefs.d;
+    cb.setAttribute("aria-label", "D-läge");
+    const swTrack = el("span", "track");
+    swTrack.append(el("span", "knob"));
+    sw.append(cb, swTrack, el("span", "switch-label", "D"));
+    cb.addEventListener("change", () => {
+      prefs.d = cb.checked;
+      savePrefs();
+      applyD(prefs.d);
+    });
+    row.append(sw);
+    theme.append(row);
     host.append(theme);
 
     const track = el("section", "card");
@@ -1368,6 +1393,7 @@
   buildSide();
   buildBgNotes();
   applyTheme(document.documentElement.dataset.pref || "auto");
+  applyD(prefs.d);
   applyTracking();
   route();
   window.addEventListener("hashchange", route);

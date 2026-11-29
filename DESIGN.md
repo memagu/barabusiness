@@ -127,12 +127,12 @@ egna färger i ett tidigare formspråk; de togs bort när sidan blev monokrom i 
 Mörkt läge är en egen uppsättning värden på `[data-theme="dark"]`, inte en invertering. Accent och
 signal ljusas upp för att behålla kontrast.
 
-**Fjärde läget: `D`.** Ett ljust tema med D-sektionens färger som *accenter*, aldrig som ytor:
-`#f280a1` (primär) och `#9966cc` (sekundär). Rå färg klarar inte kontrast som text (2,5:1 respektive
-4,1:1 på vitt), så text använder mörkare varianter — `--accent-ink` `#b02a5b` (5,7:1) och
-`--accent-2-ink` `#6b3fa0` (6,4:1). Bakgrund, kort och text är desamma som i ljust läge, med en
-svag rosaton på ytorna (`bg #fcf7f9`, `side #faf1f5`). Primärfärgen bär länkar, aktiv meny och
-fokus; sekundärfärgen bär piller och seminariekoder — så att båda syns utan att sidan blir rosa.
+**D-läget är en växel, inte ett tema.** `data-d="on"` ligger ovanpå ljus eller mörk bas och byter
+bara färgtokens: D-sektionens `#f280a1` (rosa) och `#9966cc` (lila). Ytorna får en svag ton av dem,
+men texten är densamma — färgen tar accenter, kortrubriker, taggar, glansikoner, bakgrundssedlar och
+en gradientlinje under sidtiteln. Rå färg klarar inte kontrast som text (2,5:1 respektive 4,1:1 på
+vitt), så text använder mörkare varianter: `--accent-ink` `#b02a5b` (5,7:1), `--accent-2-ink`
+`#6b3fa0` (6,4:1); i mörkt läge ljusa motsvarigheter (9:1).
 
 ## Typography
 
@@ -265,6 +265,9 @@ video) har en diskret pil längst ut. Ingenting som ser klickbart ut får vara d
 som är klickbart ska se ut som text: rader med länk har pil, rader utan har ingen.
 
 **Inställningar**: `seg` (två eller tre val) för dokumentbeteende, tema och bockar.
+
+**Växel (`.switch`)** — en liten spak bredvid temavalen. Används för D-läget: av = grå, på = gradient
+från rosa till lila. Riktig `<input type="checkbox">` inuti labeln, så den går att tabba till.
 
 **Fyrverkeri (`.spark`)** — klick på logotypen skickar ut sju krevader: en vid ikonen och sex
 utspridda över skärmen, 20–22 prickar vardera, i accent, signal, en grön och en gul. Samma undantag som sedlarna: färg som inte bär information,
