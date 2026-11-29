@@ -128,11 +128,11 @@ Mörkt läge är en egen uppsättning värden på `[data-theme="dark"]`, inte en
 signal ljusas upp för att behålla kontrast.
 
 **D-läget är en växel, inte ett tema.** `data-d="on"` ligger ovanpå ljus eller mörk bas och byter
-bara färgtokens: D-sektionens `#f280a1` (rosa) och `#9966cc` (lila). Ytorna får en svag ton av dem,
-men texten är densamma — färgen tar accenter, kortrubriker, taggar, glansikoner, bakgrundssedlar och
-en gradientlinje under sidtiteln. Rå färg klarar inte kontrast som text (2,5:1 respektive 4,1:1 på
-vitt), så text använder mörkare varianter: `--accent-ink` `#b02a5b` (5,7:1), `--accent-2-ink`
-`#6b3fa0` (6,4:1); i mörkt läge ljusa motsvarigheter (9:1).
+bara färgtokens: D-sektionens `#f280a1` (rosa) och `#9966cc` (lila). `--accent` och `--accent-2` är **exakt** `#f280a1` och `#9966cc` i båda baserna.
+Textvarianten (`--accent-ink`, `--accent-2-ink`) blandas fram ur dem: `color-mix(accent 60%, ink)`,
+alltså 60 % av färgen och 40 % av temats bläck — mörkare i ljust läge, ljusare i mörkt. Det ger
+5,4:1 (rosa) och 7,6:1 (lila) på vitt, 9,5:1 respektive 7,4:1 i mörkt. Samma princip för
+`--accent-soft` (16–18 % färg i panelen).
 
 ## Typography
 

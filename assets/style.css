@@ -49,6 +49,8 @@
 
 /* D-läget: samma ljus/mörk-bas, men D-sektionens rosa och lila tar över
    accenter, taggar, kortrubriker och bakgrundssedlarna. */
+/* D-läget: exakt de två färgerna, men som accenter. Textvarianterna blandas
+   fram ur dem (60 % färg + temats bläck) så att kontrasten håller i båda baserna. */
 :root[data-d="on"] {
   --bg: #fdf4f7;
   --panel: #ffffff;
@@ -56,12 +58,13 @@
   --line: #f2dbe6;
   --line-soft: #fae9f1;
   --hover: #fce8f0;
+
   --accent: #f280a1;
-  --accent-ink: #b02a5b;
-  --accent-soft: #fde9f1;
   --accent-2: #9966cc;
-  --accent-2-ink: #6b3fa0;
-  --accent-2-soft: #f1e7fb;
+  --accent-soft: color-mix(in srgb, #f280a1 16%, #ffffff);
+  --accent-2-soft: color-mix(in srgb, #9966cc 16%, #ffffff);
+  --accent-ink: color-mix(in srgb, #f280a1 60%, #17171a);
+  --accent-2-ink: color-mix(in srgb, #9966cc 60%, #17171a);
   --signal: #b3261e;
 }
 
@@ -75,12 +78,13 @@
   --line: #362a44;
   --line-soft: #261d31;
   --hover: #241a2f;
+
   --accent: #f280a1;
-  --accent-ink: #ffb6c9;
-  --accent-soft: #3b1f2c;
-  --accent-2: #b98ce8;
-  --accent-2-ink: #dcc2f7;
-  --accent-2-soft: #2c2039;
+  --accent-2: #9966cc;
+  --accent-soft: color-mix(in srgb, #f280a1 18%, #1c1525);
+  --accent-2-soft: color-mix(in srgb, #9966cc 18%, #1c1525);
+  --accent-ink: color-mix(in srgb, #f280a1 60%, #f0e9f3);
+  --accent-2-ink: color-mix(in srgb, #9966cc 60%, #f0e9f3);
   --signal: #ff9d8c;
 }
 
