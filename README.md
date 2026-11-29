@@ -15,13 +15,16 @@ En liten app med sidebar och fyra vyer, i stället för en lång textsida:
 | **Material** | Allt kursmaterial på ett ställe: litteratur, videor och dokument. Sök på titel, filtrera på typ. |
 | **Uppgifter** | Projekt- och uppsatsbeskrivningen, kursdokumenten och det viktigaste att veta. |
 
-Plus **Inställningar** (kugghjulet nere till vänster): var dokument öppnas, tema och nollställning av bockar.
+Plus **Inställningar** (kugghjulet nere till vänster): var dokument öppnas, tema, om avsnitten ska vara
+öppna eller ihopfällda, och nollställning av bockar.
 
 ## Detaljer
 
 - **Dokument öppnas i ny flik som förval** – webbläsarens egen PDF-visare, på rätt sida (`#page=N`).
   Vill du hellre ha den inbyggda vyn (med sidhopp och bläddring) byter du i Inställningar.
 - **Sidhänvisningar** är klickbara: `§5 Resultat · s. 12–23` öppnar PDF:en på den sidan.
+- **Avsnitten i seminariekortet är öppna som standard** och går att fälla ihop var för sig, med en
+  mjuk animation. Vill du ha dem ihopfällda från början byter du i Inställningar.
 - **Bockar är avstängt som standard.** Vill du bocka av förberedelse, läsning och deadlines slår du
   på det i Inställningar — då syns kryssrutor och räknaren "12 av 75" i sidomenyn. Sparas i
   `localStorage`, inget konto, ingen server.

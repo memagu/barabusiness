@@ -39,9 +39,9 @@
     state = {};
   }
 
-  let prefs = { pdf: "tab", track: false, d: false };
+  let prefs = { pdf: "tab", track: false, d: false, folds: "open" };
   try {
-    prefs = { pdf: "tab", track: false, d: false, ...JSON.parse(localStorage.getItem(PREF_KEY) || "{}") };
+    prefs = { pdf: "tab", track: false, d: false, folds: "open", ...JSON.parse(localStorage.getItem(PREF_KEY) || "{}") };
   } catch {}
 
   const isDone = (k) => !!state[k];
@@ -219,7 +219,7 @@
   /* avsnitt som går att fälla ihop, men som startar öppna */
   function secFold(title, count) {
     const det = el("details", "fold-sec");
-    det.open = true;
+    det.open = prefs.folds !== "closed";
     const sum = el("summary");
     sum.append(document.createTextNode(title));
     if (count != null) sum.append(el("span", "count", String(count)));
@@ -1103,6 +1103,26 @@
       )
     );
 
+    const folds = el("section", "card");
+    folds.append(el("h2", null, "Avsnitt"));
+    folds.append(
+      el("p", "muted", "Om seminariekortets avsnitt ska vara öppna eller ihopfällda när du öppnar en vecka.")
+    );
+    folds.append(
+      segmented(
+        [
+          ["open", "Öppna"],
+          ["closed", "Ihopfällda"],
+        ],
+        prefs.folds === "closed" ? "closed" : "open",
+        (v) => {
+          prefs.folds = v;
+          savePrefs();
+          route();
+        }
+      )
+    );
+
     if (prefs.track) {
       const keys = allTaskKeys();
       const done = keys.filter((k) => isDone(k)).length;
@@ -1122,6 +1142,7 @@
     }
 
     host.append(track);
+    host.append(folds);
 
     const about = el("section", "card");
     about.append(el("h2", null, "Om sidan"));
@@ -1267,6 +1288,51 @@
     setDone(cb.dataset.task, cb.checked);
     const row = cb.closest(".row");
     if (row) row.classList.toggle("done", cb.checked);
+  });
+
+  /* mjuk öppning och stängning av de hopfällbara avsnitten */
+  const FOLD = "details.fold, details.fold-sec, ol.qs details";
+
+  document.addEventListener("click", (e) => {
+    const sum = e.target.closest("summary");
+    const det = sum && sum.parentElement;
+    if (!det || !det.matches(FOLD)) return;
+    e.preventDefault();
+
+    const body = det.lastElementChild;
+    if (!body) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      det.open = !det.open;
+      return;
+    }
+
+    const opening = !det.open;
+    const from = body.getBoundingClientRect().height;
+    body.getAnimations().forEach((a) => a.cancel());
+
+    /* stängningen animeras medan innehållet fortfarande är öppet */
+    det.open = true;
+    const to = opening ? body.scrollHeight : 0;
+
+    const token = (det.foldToken = (det.foldToken || 0) + 1);
+    const settle = () => {
+      if (det.foldToken !== token) return;
+      body.style.height = "";
+      body.style.overflow = "";
+      det.open = opening;
+    };
+
+    body.style.overflow = "hidden";
+    const anim = body.animate(
+      [
+        { height: from + "px", opacity: opening ? 0 : 1 },
+        { height: to + "px", opacity: opening ? 1 : 0 },
+      ],
+      { duration: opening ? 190 : 160, easing: "cubic-bezier(.2, 0, .2, 1)" }
+    );
+    anim.onfinish = settle;
+    /* reserv om animationen aldrig får en frame (fliken i bakgrunden) */
+    setTimeout(settle, (opening ? 190 : 160) + 80);
   });
 
   /* ---------------------------------------------------------- påskägg */

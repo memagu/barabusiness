@@ -431,18 +431,14 @@ label.row-title { cursor: pointer; }
 .row-note { font-size: 12px; color: var(--muted); margin-top: 2px; max-width: 74ch; }
 .row-right { display: flex; align-items: center; gap: 8px; padding-top: 2px; }
 
-/* Canvas-uppgifter (inlämningar och quiz) markeras starkt – de måste göras */
-.row.task {
-  background: color-mix(in srgb, var(--accent) 13%, var(--panel));
-  box-shadow: inset 3px 0 0 var(--accent);
-  border-radius: 6px;
-}
+/* Canvas-uppgifter (inlämningar och quiz): fet titel och en accentfärgad etikett.
+   Ingen färgad yta, ingen list – raden ska läsas som en rad, inte som en callout. */
 .row.task .row-title { font-weight: 600; }
-.row.task + .row, .row + .row.task { border-top-color: transparent; }
-a.row.task:hover { background: color-mix(in srgb, var(--accent) 22%, var(--panel)); }
 .tag.uppgift {
-  background: var(--accent-ink); color: var(--bg);
-  font-weight: 600; letter-spacing: .01em;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent-ink);
+  border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
+  font-weight: 500;
 }
 
 /* checkbox-varianter */

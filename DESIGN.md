@@ -231,10 +231,10 @@ Rader som leder någonstans har hover-bakgrund och en pil längst ut. Rader med 
 klickbara i sig — titeln är länken.
 
 **Canvas-uppgift (`.row.task`)** — en rad vars länk går till en inlämning eller quiz i Canvas
-(`/assignments/` eller `/quizzes/`) får accenttonad bakgrund, 3 px accentlist till vänster,
-600-vikt på titeln och etiketten `uppgift`. Markeringen är avsiktligt stark: det är de raderna
-som måste göras, allt annat är läsning. Regeln bor i `isCanvasTask()`, så den slår igenom varje
-ställe som renderar `prepRow` eller `linkRow`.
+(`/assignments/` eller `/quizzes/`) får en 2 px accentlist i vänsterkanten, 600-vikt på titeln och
+en etikett `uppgift` med accentfärgad kontur. Ingen fylld bakgrund: markeringen ska synas direkt
+men raden ska fortfarande vara en rad, inte en callout. Regeln bor i `isCanvasTask()`, så den slår
+igenom varje ställe som renderar `prepRow` eller `linkRow`.
 
 **Kort (`.card`)** — panel, 1 px kant, 8 px radie. Rubrikrad (`.card-head`) med ikon, titel och
 antal, och en tunn avgränsare mot innehållet. Raderna blöder ut till kortets kanter så hover och
@@ -242,8 +242,14 @@ avgränsare går hela vägen.
 
 **Hopfällbart avsnitt (`.fold-sec`)** — 12 px / 600 i `ink-2`, med valfritt antal och en liten
 chevron. Används inuti seminariekortet för Förberedelse, Läsning inför, Frågor, På seminariet och
-Efter seminariet. Alla startar **öppna** — hopfällningen är för att kunna rensa bort det man redan
-läst, inte för att gömma något. Riktig `<details>` + `<summary>`, så den går att tabba till.
+Efter seminariet. De startar **öppna** — hopfällningen är för att kunna rensa bort det man redan
+läst, inte för att gömma något. Inställningar → Avsnitt kan göra dem ihopfällda från början.
+Riktig `<details>` + `<summary>`, så den går att tabba till.
+
+Öppning och stängning animeras i `app.js` med Web Animations: höjd 190 ms ut, 160 ms in, opacity
+följer med, `cubic-bezier(.2, 0, .2, 1)`. Stängningen animeras medan innehållet fortfarande är
+öppet och `open` sätts först när animationen är klar — annars hinner innehållet försvinna.
+`prefers-reduced-motion` hoppar över animationen.
 
 **Sektionsrubrik (`.sec-head`)** — används bara i Deadlines-vyn, där grupperna inte är kort.
 
