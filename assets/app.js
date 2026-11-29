@@ -111,6 +111,7 @@
   const themeMeta = $("#themeColor");
 
   function resolveTheme(pref) {
+    if (pref === "d") return "d";
     if (pref === "auto") return matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     return pref === "dark" ? "dark" : "light";
   }
@@ -1021,6 +1022,7 @@
           ["auto", "Följ systemet"],
           ["light", "Ljust"],
           ["dark", "Mörkt"],
+          ["d", "D"],
         ],
         document.documentElement.dataset.pref || "auto",
         (v) => applyTheme(v, true)

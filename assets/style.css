@@ -14,6 +14,9 @@
   --accent: #5e6ad2;
   --accent-ink: #4f58bd;
   --accent-soft: #eef0fc;
+  --accent-2: var(--accent);
+  --accent-2-ink: var(--accent-ink);
+  --accent-2-soft: var(--accent-soft);
   --signal: #c2452f;
 
 
@@ -37,8 +40,32 @@
   --accent: #8b93ff;
   --accent-ink: #b3b9ff;
   --accent-soft: #1c1e33;
+  --accent-2: var(--accent);
+  --accent-2-ink: var(--accent-ink);
+  --accent-2-soft: var(--accent-soft);
   --signal: #e28673;
 
+}
+
+/* D: ljust tema med D-sektionens färger som accenter — inte som ytor. */
+:root[data-theme="d"] {
+  color-scheme: light;
+  --bg: #fcf7f9;
+  --panel: #ffffff;
+  --side: #faf1f5;
+  --ink: #17171a;
+  --ink-2: #44444c;
+  --muted: #6b6b74;
+  --line: #eddfe6;
+  --line-soft: #f6e9ef;
+  --hover: #fbeef3;
+  --accent: #f280a1;
+  --accent-ink: #b02a5b;
+  --accent-soft: #fdf0f4;
+  --accent-2: #9966cc;
+  --accent-2-ink: #6b3fa0;
+  --accent-2-soft: #f3edf9;
+  --signal: #b3261e;
 }
 
 * { box-sizing: border-box; }
@@ -243,7 +270,7 @@ main:focus { outline: none; }
   white-space: nowrap;
 }
 .pill.hot { background: color-mix(in srgb, var(--signal) 14%, transparent); color: var(--signal); font-weight: 600; }
-.pill.now { background: var(--accent-soft); color: var(--accent-ink); font-weight: 600; }
+.pill.now { background: var(--accent-2-soft); color: var(--accent-2-ink); font-weight: 600; }
 
 /* snabböverblick i veckohuvudet */
 .glance { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; }
@@ -410,7 +437,7 @@ body:not(.tracking) .progress { display: none; }
 .sem-id {
   font-size: 11px; font-weight: 600;
   padding: 2px 6px; border-radius: 4px;
-  background: var(--accent-soft); color: var(--accent-ink);
+  background: var(--accent-2-soft); color: var(--accent-2-ink);
 }
 .sem-bar h2 { font-size: 15px; font-weight: 600; }
 .sem-bar-meta { flex-basis: 100%; font-size: 12px; color: var(--muted); margin-top: 1px; }

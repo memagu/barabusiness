@@ -120,11 +120,19 @@ egna färger i ett tidigare formspråk; de togs bort när sidan blev monokrom i 
 | `line`, `line-soft` | 1 px avgränsare. `line` för sektioner, `line-soft` mellan rader. |
 | `hover` | Rad- och menymarkering. Enda "ytan" som inte är en panel. |
 | `accent` | Länkar, aktiva menyposter, checkboxar, sidhänvisningar. |
-| `accent-ink` | Accentfärgad text på `accent-soft`, t.ex. piller och seminariekoden — mörkare för kontrast. |
+| `accent-ink` | Accentfärgad text på `accent-soft` — mörkare för kontrast. |
+| `accent-2`, `accent-2-ink`, `accent-2-soft` | Sekundär accent för piller och seminariekoder. I ljust och mörkt läge samma som `accent*`; bara `D` har en egen. |
 | `signal` | Bara deadlines som är idag/imorgon eller passerade. Aldrig dekoration. |
 
 Mörkt läge är en egen uppsättning värden på `[data-theme="dark"]`, inte en invertering. Accent och
 signal ljusas upp för att behålla kontrast.
+
+**Fjärde läget: `D`.** Ett ljust tema med D-sektionens färger som *accenter*, aldrig som ytor:
+`#f280a1` (primär) och `#9966cc` (sekundär). Rå färg klarar inte kontrast som text (2,5:1 respektive
+4,1:1 på vitt), så text använder mörkare varianter — `--accent-ink` `#b02a5b` (5,7:1) och
+`--accent-2-ink` `#6b3fa0` (6,4:1). Bakgrund, kort och text är desamma som i ljust läge, med en
+svag rosaton på ytorna (`bg #fcf7f9`, `side #faf1f5`). Primärfärgen bär länkar, aktiv meny och
+fokus; sekundärfärgen bär piller och seminariekoder — så att båda syns utan att sidan blir rosa.
 
 ## Typography
 

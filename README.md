@@ -25,7 +25,8 @@ Plus **Inställningar** (kugghjulet nere till vänster): var dokument öppnas, t
 - **Bockar är avstängt som standard.** Vill du bocka av förberedelse, läsning och deadlines slår du
   på det i Inställningar — då syns kryssrutor och räknaren "12 av 75" i sidomenyn. Sparas i
   `localStorage`, inget konto, ingen server.
-- **Ljust och mörkt tema**, eller följ systemet. Sätts före första målningen, så inget blinkar.
+- **Fyra teman**: följ systemet, ljust, mörkt och **D** (D-sektionens rosa/lila som accenter). Sätts
+  före första målningen, så inget blinkar.
 - **Parallax i bakgrunden**: sedlar driver förbi bakom korten och förskjuts långsammare än
   innehållet när du scrollar. Avstängt vid `prefers-reduced-motion`.
 - Fungerar i mobil: sidomenyn blir en kompakt toppmeny.
