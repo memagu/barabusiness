@@ -505,7 +505,7 @@
     const s = w.seminar;
     const card = el("section", "card");
     const head = el("header", "card-head sem-card-head");
-    head.append(el("span", "sem-id", s.id), el("h2", null, s.title), tag(s.track));
+    head.append(el("span", "sem-id", s.id), el("h2", null, `Seminarie · ${s.title}`), tag(s.track));
     card.append(head);
 
     const body = el("div", "card-body");
