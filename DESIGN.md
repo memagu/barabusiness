@@ -197,9 +197,11 @@ Inga skuggor i normalläget. Djup uttrycks med ytor och linjer:
 
 ## Shapes
 
-Favikonen (`assets/favicon.svg`) är en figur som höjer ett glas — en skål, ritad som egen
-pictogram (ingen filmbild, inga emoji): vit på en violett platta i accentfärgen, så den läses även
-från 16 px. Samma fil är varumärke i sidomenyn (`.brand-mark`, 22 px): en källa, inte två.
+Favikonen och varumärket är **samma fil**: `assets/brand.png`, en kvadratisk beskärning på 256 px
+som används både av fliken (`<link rel="icon">`) och i sidomenyn (`.brand-mark`, 22 px med
+`object-fit: cover`). En källa, inte två — byts bilden ut ändras båda ställena. Bilden är en
+filmstill som användaren själv ansvarar för; den är det enda fotografiet i gränssnittet, allt annat
+är SVG.
 
 Rundade hörn är små och konsekventa: 6 px för rader, knappar och fält, 8 px för kort och paneler,
 10 px för dialogen, 999 px för piller och etiketter. Inga stora radier, inga cirklar som dekoration.

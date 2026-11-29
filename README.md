@@ -157,3 +157,6 @@ python3 -m http.server 8000
 ## Licens
 
 Koden är fri att återanvända. Kursinnehållet och PDF:erna tillhör sina respektive ägare.
+
+Ikonen `assets/brand.png` är en filmbild (The Great Gatsby) som användaren själv har lagt in och
+ansvarar för.
