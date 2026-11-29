@@ -168,18 +168,20 @@ Veckovyn är fyra **kort** i två kolumner. Korten är regionerna — de ger ög
 och en rubrik att skanna efter.
 
 ```
-┌──────────────────────────────────┬─────────────────────────┐
-│ Seminarium                       │ Deadlines               │
-│ Läsning                          │                         │
-│ Undervisning                     │                         │
-├──────────────────────────────────┴─────────────────────────┤
-│ Kursen (länkar, full bredd)                                │
-└────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────┐
+│ Deadlines (full bredd, raderna i två kolumner)              │
+├──────────────────────────────────┬─────────────────────────┤
+│ Seminarium                       │ Läsning                 │
+│ Kursen                           │ Undervisning            │
+└──────────────────────────────────┴─────────────────────────┘
 ```
 
-Regionerna är `minmax(0,1fr) / 340px` med 40 px mellanrum; högerspalten är sticky så att deadlines
-följer med när man läser. Under 1000 px staplas de: deadlines först, sedan seminarium, läsning,
-undervisning och sist Kursen — det är ordningen man öppnar sidan i.
+Deadlines ligger överst över hela bredden — det är det man först vill se — med raderna i två
+kolumner (`auto-fit, minmax(340px, 1fr)`). Under dem två lika breda kolumner: seminariet och Kursen
+till vänster, läsning och undervisning till höger. Innehållet tar hela bredden upp till 1560 px.
+
+Under 900 px blir det en kolumn i läsordning: deadlines, seminarium, läsning, undervisning, Kursen
+(styrt med `order` och `display: contents`).
 
 Sidan läses uppifrån och ner:
 

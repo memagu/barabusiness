@@ -503,11 +503,11 @@
       host.append(a);
     }
 
-    /* två regioner: deadlines till höger, resten i läsordning till vänster */
+    /* mosaik: deadlines överst, sedan seminariet till vänster och materialet till höger */
     const grid = el("div", "week-grid");
-    const rail = el("div", "week-rail");
-    const col = el("div", "week-main");
-    const foot = el("div", "week-foot");
+    const top = el("div", "wk-top");
+    const left = el("div", "wk-left");
+    const right = el("div", "wk-right");
 
     if (w.deadlines?.length) {
       const d = cardEl("Deadlines", "flag", w.deadlines.length);
@@ -517,10 +517,17 @@
         .sort((a, b) => parse(a.date) - parse(b.date))
         .forEach((x) => rows.append(deadlineRow({ ...x, due: parse(x.date) })));
       d.body.append(rows);
-      rail.append(d.card);
+      d.card.classList.add("k-dl");
+      top.append(d.card);
     }
 
-    /* snabblänkar i högerspalten */
+    if (w.seminar) {
+      const sem = seminarBlock(w);
+      sem.classList.add("k-sem");
+      left.append(sem);
+    }
+
+    /* snabblänkar */
     const k = cardEl("Kursen", "doc");
     const krows = el("div", "rows");
     [
@@ -545,16 +552,16 @@
     c.append(cm, el("div", "row-right muted", "↗"));
     krows.append(c);
     k.body.append(krows);
-    foot.append(k.card);
-
-    if (w.seminar) col.append(seminarBlock(w));
+    k.card.classList.add("k-foot");
+    left.append(k.card);
 
     if (w.readings?.length) {
       const r = cardEl("Läsning", "book", w.readings.length);
       const rows = el("div", "rows");
       w.readings.forEach((x) => rows.append(readingRow(w, x)));
       r.body.append(rows);
-      col.append(r.card);
+      r.card.classList.add("k-las");
+      right.append(r.card);
     }
 
     if (w.lectures?.length || w.videos?.length || w.extra?.length) {
@@ -564,10 +571,13 @@
       (w.extra || []).forEach((l) => rows.append(lectureRow(l)));
       (w.videos || []).forEach((v) => rows.append(videoRow(v)));
       u.body.append(rows);
-      col.append(u.card);
+      u.card.classList.add("k-und");
+      right.append(u.card);
     }
 
-    grid.append(col, rail, foot);
+    if (top.children.length) grid.append(top);
+    if (left.children.length) grid.append(left);
+    if (right.children.length) grid.append(right);
     host.append(grid);
 
     /* bläddra */

@@ -23,9 +23,25 @@ innehåll — hamnar något i fel spalt blir sidan rörig igen.
 
 ---
 
-## 015 – Kort som regionsgränser, inget viktigt hopfällt
+## 016 – Mosaik: deadlines överst, två kolumner under
 
 **Status:** gäller
+
+**Kontext:** Två spalter med en kort högerspalt lämnade stora tomma ytor, särskilt på breda skärmar
+där innehållet dessutom kapades vid 1120 px.
+
+**Beslut:** Deadlinekortet ligger överst över hela bredden. Under det två lika breda kolumner:
+seminarium + Kursen till vänster, läsning + undervisning till höger. Innehållet får använda upp till
+1560 px. Under 900 px staplas korten i läsordning med `order` och `display: contents`.
+
+**Konsekvens:** Ytan fylls utan en halvtom spalt. Korten har olika höjd, så en viss obalans i
+kolumnernas botten kvarstår — den är mindre än tomrummet en fast högerspalt gav.
+
+---
+
+## 015 – Kort som regionsgränser, inget viktigt hopfällt
+
+**Status:** ersatt av 016
 
 **Kontext:** Raderna flöt ihop när regionerna saknade ram. "På och efter seminariet" låg dessutom
 hopfällt, trots att det är det man agerar på under veckan.

@@ -199,7 +199,7 @@ h1, h2, h3, p, ul, ol { margin: 0; }
 
 main { min-width: 0; padding: 26px clamp(20px, 3.4vw, 44px) 80px; }
 main:focus { outline: none; }
-#view { max-width: 1120px; }
+#view { max-width: 1560px; }
 
 .page-head { margin-bottom: 18px; }
 .eyebrow {
@@ -275,27 +275,34 @@ main:focus { outline: none; }
 .sem-meta { font-size: 12px; color: var(--muted); padding: 8px 6px 0; }
 .card-body > .links { padding: 8px 6px 0; margin: 0; }
 
-/* två regioner i veckovyn */
+/* mosaik i veckovyn: deadlines överst, seminariet vänster, materialet höger */
 .week-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
   grid-template-areas:
-    "main rail"
-    "foot foot";
-  gap: 0 40px;
+    "top top"
+    "left right";
+  gap: 14px;
   align-items: start;
 }
-.week-foot { grid-area: foot; min-width: 0; }
-.week-foot .rows { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0 16px; }
-.week-foot .row { border-top: 0; }
-.week-main { grid-area: main; min-width: 0; }
-.week-rail { grid-area: rail; min-width: 0; }
-@media (min-width: 1001px) {
-  .week-rail { position: sticky; top: 16px; align-self: start; }
-}
-.week-grid > div > .card:last-child { margin-bottom: 0; }
-@media (max-width: 1000px) {
-  .week-grid { grid-template-columns: 1fr; grid-template-areas: "rail" "main" "foot"; gap: 0; }
+.wk-top { grid-area: top; }
+.wk-left { grid-area: left; }
+.wk-right { grid-area: right; }
+.wk-left, .wk-right { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.week-grid .card { margin-bottom: 0; }
+.k-dl .rows { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 0 24px; }
+.k-foot .rows { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0 16px; }
+.k-foot .row { border-top: 0; }
+
+@media (max-width: 900px) {
+  .week-grid { display: flex; flex-direction: column; gap: 14px; }
+  .wk-top, .wk-left, .wk-right { display: contents; }
+  .k-dl { order: 1; }
+  .k-sem { order: 2; }
+  .k-las { order: 3; }
+  .k-und { order: 4; }
+  .k-foot { order: 5; }
+  .k-dl .rows { grid-template-columns: 1fr; }
 }
 
 /* veckogrupper i deadlines-vyn */
