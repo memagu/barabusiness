@@ -667,7 +667,7 @@ window.COURSE = {
           { text: "Task 5: första referenslista med peer-reviewed källor från Finn", pdf: "pdfs/s4-presentation-writing.pdf", page: 1 },
         ],
         after: [
-          { text: "Läraråterkoppling på projektutkast 2 kommer i kv 5 — arbeta in den" },
+          { text: "Läraråterkoppling på projektutkast 2 kommer i kv 5 — arbeta in den", href: "https://canvas.education.lu.se/courses/43923/assignments/314519" },
           { text: "Påbörja uppsatsutkast 1 (deadline onsdag kv 5)", href: "https://canvas.education.lu.se/courses/43923/assignments/314539" },
         ],
       },
@@ -830,7 +830,7 @@ window.COURSE = {
         ],
         after: [
           { text: "Skriv klart uppsatsutkast 1 (deadline onsdag, men lämna i tid)", href: "https://canvas.education.lu.se/courses/43923/assignments/314539" },
-          { text: "Arbeta in läraråterkopplingen på projektutkast 2" },
+          { text: "Arbeta in läraråterkopplingen på projektutkast 2", href: "https://canvas.education.lu.se/courses/43923/assignments/314519" },
         ],
       },
       deadlines: [

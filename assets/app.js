@@ -330,15 +330,23 @@
     return row;
   }
 
+  /* rader som leder till en inlämning eller quiz i Canvas: de måste göras */
+  const isCanvasTask = (href) => /\/assignments\/|\/quizzes\//.test(href || "");
+
+  function taskTag() {
+    return el("span", "tag uppgift", "uppgift");
+  }
+
   function prepRow(w, item, i) {
     const text = typeof item === "string" ? item : item.text;
     const key = `prep:${w.n}:${i}`;
     const done = isDone(key);
     const target = item.pdf ? `${item.pdf}#page=${item.page || 1}` : item.href;
     const jump = item.jump;
+    const isTask = isCanvasTask(target);
     const row = el(
       "div",
-      "row" + (prefs.track ? "" : " no-check") + (done && prefs.track ? " done" : "")
+      "row" + (prefs.track ? "" : " no-check") + (done && prefs.track ? " done" : "") + (isTask ? " task" : "")
     );
 
     let cb = null;
@@ -366,15 +374,20 @@
     }
 
     row.append(main);
-    if (target) row.append(el("div", "row-right", "↗"));
-    else if (jump) row.append(el("div", "row-right muted", "↓"));
+    if (target) {
+      const right = el("div", "row-right");
+      if (isTask) right.append(taskTag());
+      right.append(document.createTextNode("↗"));
+      row.append(right);
+    } else if (jump) row.append(el("div", "row-right muted", "↓"));
     return row;
   }
 
   function linkRow(item, num) {
     const href = item.pdf ? `${item.pdf}#page=${item.page || 1}` : item.href;
+    const isTask = isCanvasTask(href);
     const a = document.createElement(href ? "a" : "div");
-    a.className = "row";
+    a.className = "row" + (isTask ? " task" : "");
     if (href) {
       a.href = href;
       a.target = "_blank";
@@ -386,7 +399,12 @@
     const main = el("div", "grow");
     main.append(el("div", "row-title", item.text));
     a.append(main);
-    if (href) a.append(el("div", "row-right", "↗"));
+    if (href) {
+      const right = el("div", "row-right");
+      if (isTask) right.append(taskTag());
+      right.append(document.createTextNode("↗"));
+      a.append(right);
+    }
     return a;
   }
 

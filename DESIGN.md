@@ -230,6 +230,12 @@ material. Grid med tre kolumner: 16 px ledare (ikon eller checkbox), innehåll, 
 Rader som leder någonstans har hover-bakgrund och en pil längst ut. Rader med checkbox är inte
 klickbara i sig — titeln är länken.
 
+**Canvas-uppgift (`.row.task`)** — en rad vars länk går till en inlämning eller quiz i Canvas
+(`/assignments/` eller `/quizzes/`) får accenttonad bakgrund, 3 px accentlist till vänster,
+600-vikt på titeln och etiketten `uppgift`. Markeringen är avsiktligt stark: det är de raderna
+som måste göras, allt annat är läsning. Regeln bor i `isCanvasTask()`, så den slår igenom varje
+ställe som renderar `prepRow` eller `linkRow`.
+
 **Kort (`.card`)** — panel, 1 px kant, 8 px radie. Rubrikrad (`.card-head`) med ikon, titel och
 antal, och en tunn avgränsare mot innehållet. Raderna blöder ut till kortets kanter så hover och
 avgränsare går hela vägen.
