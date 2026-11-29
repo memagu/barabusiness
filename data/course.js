@@ -34,7 +34,7 @@ window.COURSE = {
           day: "tis 3/11",
           time: "15–17",
           room: "M:A",
-          title: "F1 — Intro & upprop + affärsprototyping",
+          title: "F1 – Intro & upprop + affärsprototyping",
           who: "EB",
           note: "Obligatorisk närvaro på uppropet.",
         },
@@ -42,7 +42,7 @@ window.COURSE = {
           day: "ons 4/11",
           time: "13.15–15",
           room: "E:B",
-          title: "F2 — Affärsmodeller + startup IRL",
+          title: "F2 – Affärsmodeller + startup IRL",
           who: "JL + Henrik Hallgren (Parkster)",
         },
       ],
@@ -70,7 +70,7 @@ window.COURSE = {
           },
           {
             q: "Hur kan en startup ha nytta av MOM-test respektive prototyping?",
-            a: "MOM-test: prata med riktiga användare om deras problem, inte om din idé — du får reda på om problemet ens finns. Prototyping: Bjarnason 2023 §5 listar användningsområden (kommunikation/sälj, kravalignment, inkrementell utveckling, utforskande).",
+            a: "MOM-test: prata med riktiga användare om deras problem, inte om din idé – du får reda på om problemet ens finns. Prototyping: Bjarnason 2023 §5 listar användningsområden (kommunikation/sälj, kravalignment, inkrementell utveckling, utforskande).",
           },
           {
             q: "Fundera på problem och mjukvarubaserade lösningar som du kan bygga en affärsmodell kring.",
@@ -110,7 +110,7 @@ window.COURSE = {
           url: "https://canvas.education.lu.se/courses/43923/pages/video-kamratgranskning-varfor-6-00",
         },
         {
-          label: "The Mom Test — kort intro",
+          label: "The Mom Test – kort intro",
           len: "3:31",
           url: "https://www.youtube.com/watch?v=Hla1jzhan78",
         },
@@ -119,7 +119,7 @@ window.COURSE = {
         {
           id: "bus-mullins",
           area: "BUS",
-          title: "Mullins (2010) — What to do before you write a business plan",
+          title: "Mullins (2010) – What to do before you write a business plan",
           file: "pdfs/bus-mullins-2010.pdf",
           level: "las",
           why: "Grunden för S1-frågan om feasibility.",
@@ -130,7 +130,7 @@ window.COURSE = {
         {
           id: "bus-osterwalder",
           area: "BUS",
-          title: "Osterwalder (2010) — Business Model Environment + SWOT",
+          title: "Osterwalder (2010) – Business Model Environment + SWOT",
           file: "pdfs/bus-osterwalder-swot.pdf",
           level: "las",
           why: "SWOT-underlaget för projektets marknadsanalys.",
@@ -143,10 +143,10 @@ window.COURSE = {
         {
           id: "bus-khalimonchuk",
           area: "BUS",
-          title: "Khalimonchuk (2021) — How to fill in the Lean Canvas",
+          title: "Khalimonchuk (2021) – How to fill in the Lean Canvas",
           file: "pdfs/bus-khalimonchuk-lean-canvas.pdf",
           level: "las",
-          why: "Steg för steg — används direkt i S1.",
+          why: "Steg för steg – används direkt i S1.",
           chunks: [
             { label: "Guiden, 9 block på 20 min (s. 3–7)", page: 3 },
             { label: "Varför Lean Canvas (s. 2)", page: 2 },
@@ -155,7 +155,7 @@ window.COURSE = {
         {
           id: "bus-bjarnason-2021",
           area: "BUS",
-          title: "Bjarnason (2021) — Prototyping practices in software startups",
+          title: "Bjarnason (2021) – Prototyping practices in software startups",
           file: "pdfs/bus-bjarnason-2021.pdf",
           level: "las",
           why: "Varför startups prototypa. Kort papper.",
@@ -168,7 +168,7 @@ window.COURSE = {
         {
           id: "bus-bjarnason-2023",
           area: "BUS",
-          title: "Bjarnason m.fl. (2023) — An empirically based model of software prototyping",
+          title: "Bjarnason m.fl. (2023) – An empirically based model of software prototyping",
           file: "pdfs/bus-bjarnason-2023.pdf",
           level: "las",
           why: "Kursens huvudreferens. Hoppa över metoden.",
@@ -181,7 +181,7 @@ window.COURSE = {
         {
           id: "bus-olsen",
           area: "BUS",
-          title: "Olsen (2015) — The Lean Product Playbook",
+          title: "Olsen (2015) – The Lean Product Playbook",
           file: "pdfs/bus-olsen-lean-product-playbook.pdf",
           level: "las",
           why: "Product–market fit, problem vs lösning.",
@@ -194,7 +194,7 @@ window.COURSE = {
         {
           id: "bus-momtest",
           area: "BUS",
-          title: "Fitzpatrick (2013) — The Mom Test",
+          title: "Fitzpatrick (2013) – The Mom Test",
           file: null,
           link: "https://theforge.mcmaster.ca/wp-content/uploads/2024/02/The-Mom-Test.pdf",
           level: "las",
@@ -204,7 +204,7 @@ window.COURSE = {
         {
           id: "bus-tonnquist",
           area: "BUS",
-          title: "Tonnquist — Projektledning, avsnitt 2.5 ”Nulägesanalys” (SWOT)",
+          title: "Tonnquist – Projektledning, avsnitt 2.5 ”Nulägesanalys” (SWOT)",
           file: null,
           link: "https://canvas.education.lu.se/courses/43923/pages/kurslitteratur-med-lashanvisningar",
           level: "valfri",
@@ -229,14 +229,14 @@ window.COURSE = {
           day: "tis 10/11",
           time: "15–17",
           room: "E:1406",
-          title: "F3 — Affärsekosystem & användardata + SPM I",
+          title: "F3 – Affärsekosystem & användardata + SPM I",
           who: "JL",
         },
         {
           day: "ons 11/11",
           time: "13–15",
           room: "E:B",
-          title: "F4 — Open source: utveckling & licensiering",
+          title: "F4 – Open source: utveckling & licensiering",
           who: "JL + Mateo Davis (Volvo Cars)",
         },
       ],
@@ -254,7 +254,7 @@ window.COURSE = {
           "Applicera Business Model Canvas på ett företag som bygger på OSS, och analysera ekosystemet kring det.",
         prep: [
           "Gå på F3 och F4",
-          "Välj ett företag som använder OSS — du analyserar det i task 1",
+          "Välj ett företag som använder OSS – du analyserar det i task 1",
           "Läs igenom task 3 innan seminariet",
         ],
         questions: [
@@ -263,25 +263,25 @@ window.COURSE = {
             a: "Jansen & Cusumano §3.2 vs §3.4 (s. 5–7): business ecosystem = nätverk av organisationer kring en plattform/produkt; software ecosystem = samma sak där kärnan är en mjukvaruplattform och deltagarna bygger tillägg på den. Ex: iOS/App Store, Eclipse, Kubernetes.",
           },
           {
-            q: "Task 1 — mappa ett företags affärsmodell på BMC utifrån ett OSS-projekt.",
-            a: "Välj företag (tips: TODO Group, OSS Capital). Täck alla nio block: value proposition, kunder, kanaler, kundrelationer, intäktsströmmar, nyckelresurser, nyckelaktiviteter, partners, kostnader — och peka ut var OSS-projektet/communityt sitter.",
+            q: "Task 1 – mappa ett företags affärsmodell på BMC utifrån ett OSS-projekt.",
+            a: "Välj företag (tips: TODO Group, OSS Capital). Täck alla nio block: value proposition, kunder, kanaler, kundrelationer, intäktsströmmar, nyckelresurser, nyckelaktiviteter, partners, kostnader – och peka ut var OSS-projektet/communityt sitter.",
           },
           {
-            q: "Task 2 — permissiv eller restriktiv licens, och vad får det för konsekvenser?",
+            q: "Task 2 – permissiv eller restriktiv licens, och vad får det för konsekvenser?",
             a: "Lindman: MIT/BSD/Apache = permissiva (får stängas in i proprietär produkt); GPL/AGPL = restriktiva/copyleft (smittar derivat). Konsekvens: hur mycket av koden du måste öppna, och hur ekosystemets maktfördelning ser ut.",
           },
           {
-            q: "Task 3 — vilken roll har företaget i ekosystemet (platform leader, niche player, bridge)?",
+            q: "Task 3 – vilken roll har företaget i ekosystemet (platform leader, niche player, bridge)?",
             a: "Jansen & Cusumano §5 + Riehle §3: platform leader äger plattformen och governance, niche player bygger komplement, bridge player kopplar ihop ekosystem. Koppla rollen till affärsmodellen.",
           },
         ],
         atSeminar: [
           "Task 1: BMC-mappning av valt företag, presenteras muntligt",
           "Task 2: identifiera och klassificera OSS-licenserna, diskutera implikationer",
-          "Task 3: ekosystemanalys — roller, governance, commercial vs community",
+          "Task 3: ekosystemanalys – roller, governance, commercial vs community",
         ],
         after: [
-          "Planera prototyp av lösningen (projekt task 5) — lo-fi, för att testa product–market fit",
+          "Planera prototyp av lösningen (projekt task 5) – lo-fi, för att testa product–market fit",
           "Uppdatera affärsmodellen inför utkast 1",
         ],
       },
@@ -297,10 +297,10 @@ window.COURSE = {
         {
           id: "oss-riehle",
           area: "OSS",
-          title: "Riehle (2009) — The commercial open source business model",
+          title: "Riehle (2009) – The commercial open source business model",
           file: "pdfs/oss-riehle-2009.pdf",
           level: "las",
-          why: "Community vs commercial OSS — för S2.",
+          why: "Community vs commercial OSS – för S2.",
           chunks: [
             { label: "§1 Introduktion (s. 1–2)", page: 1 },
             { label: "§3 Community vs commercial OSS (s. 3–5)", page: 3 },
@@ -310,7 +310,7 @@ window.COURSE = {
         {
           id: "oss-lindman",
           area: "OSS",
-          title: "Lindman m.fl. (2011) — Matching OSS licenses with business models",
+          title: "Lindman m.fl. (2011) – Matching OSS licenses with business models",
           file: "pdfs/oss-lindman-2011.pdf",
           level: "las",
           why: "Permissiva vs restriktiva licenser.",
@@ -319,7 +319,7 @@ window.COURSE = {
         {
           id: "oss-jansen",
           area: "OSS",
-          title: "Jansen & Cusumano (2012) — Defining software ecosystems",
+          title: "Jansen & Cusumano (2012) – Defining software ecosystems",
           file: "pdfs/oss-jansen-2012.pdf",
           level: "skum",
           why: "Software vs business ecosystem. Skumma resten.",
@@ -333,7 +333,7 @@ window.COURSE = {
         {
           id: "oss-schottle",
           area: "OSS",
-          title: "Schöttle (2019) — Open source license compliance: why and how?",
+          title: "Schöttle (2019) – Open source license compliance: why and how?",
           file: "pdfs/oss-schottle-2019.pdf",
           level: "las",
           why: "Licensuppföljning i praktiken.",
@@ -342,7 +342,7 @@ window.COURSE = {
         {
           id: "oss-heidrich",
           area: "OSS",
-          title: "Heidrich m.fl. (2016) — Exploiting big data's benefits",
+          title: "Heidrich m.fl. (2016) – Exploiting big data's benefits",
           file: "pdfs/oss-heidrich-2016.pdf",
           level: "skum",
           why: "Användardata som affärsnytta.",
@@ -360,22 +360,22 @@ window.COURSE = {
       theme: "Projektledning & planering",
       area: "SPM",
       summary:
-        "Inga live-föreläsningar — två videoföreläsningar. S3 handlar om att planera implementationen: aktiviteter, effort, resurser.",
+        "Inga live-föreläsningar – två videoföreläsningar. S3 handlar om att planera implementationen: aktiviteter, effort, resurser.",
       lectures: [
         {
           day: "video",
-          time: "—",
+          time: "–",
           room: "Canvas",
-          title: "VF5 — SPM II: planeringstekniker",
+          title: "VF5 – SPM II: planeringstekniker",
           who: "inspelad",
           url: "https://canvas.education.lu.se/courses/43923/pages/video-vf5-spm-ii-lecture-1-01-54",
           note: "Systemanatomi, nätverksplanering, kostnadsuppskattning, risk, resursallokering. 1:01:54.",
         },
         {
           day: "video",
-          time: "—",
+          time: "–",
           room: "Canvas",
-          title: "VF6 — Skrivande: skrivprocess & struktur",
+          title: "VF6 – Skrivande: skrivprocess & struktur",
           who: "inspelad",
           url: "https://canvas.education.lu.se/courses/43923/pages/video-vf6-presentation-and-writing-1-09",
           note: "Förbereder S4 nästa vecka.",
@@ -383,27 +383,27 @@ window.COURSE = {
       ],
       videos: [
         {
-          label: "VF5a — Systemanatomi & planering",
+          label: "VF5a – Systemanatomi & planering",
           len: "11:16",
           url: "https://canvas.education.lu.se/courses/43923/pages/video-vf5a-system-anatomiplanering-11-16",
         },
         {
-          label: "VF5b — Nätverksplanering",
+          label: "VF5b – Nätverksplanering",
           len: "7:05",
           url: "https://canvas.education.lu.se/courses/43923/pages/video-vf5b-natverksplanering-7-05",
         },
         {
-          label: "VF5c — Metoder för kostnadsuppskattningar",
+          label: "VF5c – Metoder för kostnadsuppskattningar",
           len: "12:50",
           url: "https://canvas.education.lu.se/courses/43923/pages/video-vf5c-metoder-for-kostnadsuppskattningar-12-50",
         },
         {
-          label: "VF5d — Riskhantering",
+          label: "VF5d – Riskhantering",
           len: "9:04",
           url: "https://canvas.education.lu.se/courses/43923/pages/video-vf5d-riskhantering-9-04",
         },
         {
-          label: "VF5e — Resursallokering",
+          label: "VF5e – Resursallokering",
           len: "6:59",
           url: "https://canvas.education.lu.se/courses/43923/pages/video-vf5e-resursallokering-6-59",
         },
@@ -416,7 +416,7 @@ window.COURSE = {
         track: "Projekt",
         file: "pdfs/s3-project-planning.pdf",
         purpose:
-          "Ta fram ledtid, resurser och kostnad för att bygga produkten — dvs. en första implementationsplan.",
+          "Ta fram ledtid, resurser och kostnad för att bygga produkten – dvs. en första implementationsplan.",
         prep: [
           "Titta på VF5 och VF6",
           "Entry task 1a–d med projektgruppen (krav och lo-fi-prototyp)",
@@ -429,7 +429,7 @@ window.COURSE = {
           },
           {
             q: "Ghazi m.fl. menar att teknik spelar mindre roll än ledning för projektframgång. Betyder det att teknik är oviktigt?",
-            a: "Nej — tabell 1–2 visar att managementfaktorer oftare förklarar misslyckanden, men teknik är en nödvändig förutsättning. Diskutera urvalsbias: projekten som studeras har redan teknik.",
+            a: "Nej – tabell 1–2 visar att managementfaktorer oftare förklarar misslyckanden, men teknik är en nödvändig förutsättning. Diskutera urvalsbias: projekten som studeras har redan teknik.",
           },
           {
             q: "Vad är skillnaden mellan en systemanatomi och en projektanatomi?",
@@ -437,7 +437,7 @@ window.COURSE = {
           },
         ],
         atSeminar: [
-          "Task 1: anatomidag — gör en systemanatomi (projekt 6a)",
+          "Task 1: anatomidag – gör en systemanatomi (projekt 6a)",
           "Task 2: identifiera aktiviteter till implementationsplanen (6b)",
           "Task 3: uppskatta effort och resurstyp per aktivitet (6c–d)",
           "Task 4: första versionen av implementationsplanen (6e)",
@@ -467,7 +467,7 @@ window.COURSE = {
         {
           id: "spm-mcbride",
           area: "SPM",
-          title: "McBride (2016) — Project management basics",
+          title: "McBride (2016) – Project management basics",
           file: "pdfs/spm-mcbride-2016.pdf",
           level: "las",
           why: "Grunderna i projektledning.",
@@ -476,7 +476,7 @@ window.COURSE = {
         {
           id: "spm-ghazi",
           area: "SPM",
-          title: "Ghazi m.fl. (2014) — Looking for the Holy Grail of software development",
+          title: "Ghazi m.fl. (2014) – Looking for the Holy Grail of software development",
           file: "pdfs/spm-ghazi-2014.pdf",
           level: "las",
           why: "Teknik vs management som framgångsfaktor.",
@@ -487,7 +487,7 @@ window.COURSE = {
         {
           id: "spm-taxen",
           area: "SPM",
-          title: "Taxén (2011) — System anatomy (utdrag)",
+          title: "Taxén (2011) – System anatomy (utdrag)",
           file: "pdfs/spm-taxen-2011.pdf",
           level: "las",
           why: "Systemanatomin du använder i S3.",
@@ -499,7 +499,7 @@ window.COURSE = {
         {
           id: "spm-pasha",
           area: "SPM",
-          title: "Pasha m.fl. (2018) — Critical analysis of software risk management techniques",
+          title: "Pasha m.fl. (2018) – Critical analysis of software risk management techniques",
           file: "pdfs/spm-pasha-2018.pdf",
           level: "skum",
           why: "Riskhantering i stora system. Läs I–III.",
@@ -511,7 +511,7 @@ window.COURSE = {
         {
           id: "spm-hughes-risk",
           area: "SPM",
-          title: "Hughes & Cotterell — Metoder för riskanalys (kap 2)",
+          title: "Hughes & Cotterell – Metoder för riskanalys (kap 2)",
           file: "pdfs/spm-hughes-ch2-risk.pdf",
           level: "las",
           why: "Riskanalysmetoder för rapporten.",
@@ -520,7 +520,7 @@ window.COURSE = {
         {
           id: "spm-hughes-resurs",
           area: "SPM",
-          title: "Hughes & Cotterell — Resursallokering (kap 8)",
+          title: "Hughes & Cotterell – Resursallokering (kap 8)",
           file: "pdfs/spm-hughes-ch8-resource.pdf",
           level: "las",
           why: "Resursallokering.",
@@ -529,7 +529,7 @@ window.COURSE = {
         {
           id: "spm-hughes-kostnad",
           area: "SPM",
-          title: "Hughes & Cotterell — Metoder för kostnadsuppskattning (kap 5)",
+          title: "Hughes & Cotterell – Metoder för kostnadsuppskattning (kap 5)",
           file: "pdfs/spm-hughes-ch5-cost.pdf",
           level: "valfri",
           why: "Kostnadsuppskattning. Skumma vid behov.",
@@ -538,7 +538,7 @@ window.COURSE = {
         {
           id: "spm-tonnquist",
           area: "SPM",
-          title: "Tonnquist — Projektledning kap 4–5, 7–8, 10",
+          title: "Tonnquist – Projektledning kap 4–5, 7–8, 10",
           file: null,
           link: "https://canvas.education.lu.se/courses/43923/pages/kurslitteratur-med-lashanvisningar",
           level: "valfri",
@@ -557,21 +557,21 @@ window.COURSE = {
       theme: "Skrivande & juridik (intro)",
       area: "PRE",
       summary:
-        "F8 flyttades hit — juridikföreläsningen går före S5. S4 handlar om att skriva och presentera. Projektutkast 2 lämnas in.",
+        "F8 flyttades hit – juridikföreläsningen går före S5. S4 handlar om att skriva och presentera. Projektutkast 2 lämnas in.",
       lectures: [
         {
           day: "tis 24/11",
           time: "15–17",
           room: "E:1406",
-          title: "F8 (flyttad) — Patent, copyright & GDPR",
+          title: "F8 (flyttad) – Patent, copyright & GDPR",
           who: "Fredrik Edman (LU Innovation)",
-          note: "De juridiska aspekterna ska beskrivas i uppsatsen — ta anteckningar du kan återanvända.",
+          note: "De juridiska aspekterna ska beskrivas i uppsatsen – ta anteckningar du kan återanvända.",
         },
         {
           day: "ons 25/11",
           time: "13–15",
           room: "E:B",
-          title: "F7 — SPM IRL + efterläsning: projektplanering & skrivande",
+          title: "F7 – SPM IRL + efterläsning: projektplanering & skrivande",
           who: "Marie Grönlund & Martin Billgren (Axis) + EB",
           note: "Del 2: konkreta tips på projektplanen och betygskriterierna för uppsatsen.",
         },
@@ -618,7 +618,7 @@ window.COURSE = {
           "Task 5: första referenslista med peer-reviewed källor från Finn",
         ],
         after: [
-          "Läraråterkoppling på projektutkast 2 kommer i kv 5 — arbeta in den",
+          "Läraråterkoppling på projektutkast 2 kommer i kv 5 – arbeta in den",
           "Påbörja uppsatsutkast 1 (deadline onsdag kv 5)",
         ],
       },
@@ -633,7 +633,7 @@ window.COURSE = {
           date: "2026-11-29T23:59",
           what: "P · Utkast 2 (med läraråterkoppling)",
           track: "projekt",
-          detail: "Andra versionen — den läraren ger återkoppling på.",
+          detail: "Andra versionen – den läraren ger återkoppling på.",
         },
       ],
       videos: [
@@ -662,7 +662,7 @@ window.COURSE = {
         {
           id: "pre-bjarnason",
           area: "PRE",
-          title: "Bjarnason (2019) — Structuring text: top-down writing & section moves",
+          title: "Bjarnason (2019) – Structuring text: top-down writing & section moves",
           file: "pdfs/pre-bjarnason-structuring-text-2019.pdf",
           level: "las",
           why: "Strukturen för uppsatsens introduktion.",
@@ -674,7 +674,7 @@ window.COURSE = {
         {
           id: "pre-host-2006",
           area: "PRE",
-          title: "Höst m.fl. (2006) — Att genomföra examensarbete (utdrag)",
+          title: "Höst m.fl. (2006) – Att genomföra examensarbete (utdrag)",
           file: "pdfs/pre-host-exjobb-2006.pdf",
           level: "las",
           why: "Att skriva och strukturera examensarbete.",
@@ -683,7 +683,7 @@ window.COURSE = {
         {
           id: "pre-host-2022",
           area: "PRE",
-          title: "Höst (2022) — EDAA35, kapitel 3 och 7",
+          title: "Höst (2022) – EDAA35, kapitel 3 och 7",
           file: "pdfs/pre-host-edaa35-2022.pdf",
           level: "skum",
           why: "Vetenskapliga artiklar och referenshantering.",
@@ -695,7 +695,7 @@ window.COURSE = {
         {
           id: "pre-tonnquist",
           area: "PRE",
-          title: "Tonnquist — Presentationsteknik & retorik (kap 6)",
+          title: "Tonnquist – Presentationsteknik & retorik (kap 6)",
           file: null,
           link: "https://canvas.education.lu.se/courses/43923/pages/kurslitteratur-med-lashanvisningar",
           level: "valfri",
@@ -724,7 +724,7 @@ window.COURSE = {
       theme: "Juridik",
       area: "LEG",
       summary:
-        "Ingen föreläsning — hela veckan kretsar kring S5 och uppsatsutkast 1. Läraråterkopplingen på projektutkast 2 kommer nu.",
+        "Ingen föreläsning – hela veckan kretsar kring S5 och uppsatsutkast 1. Läraråterkopplingen på projektutkast 2 kommer nu.",
       lectures: [],
       seminar: {
         id: "S5",
@@ -739,13 +739,13 @@ window.COURSE = {
         purpose:
           "Förstå hur IPR och dataskydd träffar mjukvara, och hur du beskriver det i uppsatsens Section 3.",
         prep: [
-          "Läs D1–D5, Gatto och OpenLearn-avsnittet — sidorna står i listan nedan",
+          "Läs D1–D5, Gatto och OpenLearn-avsnittet – sidorna står i listan nedan",
           "Svara på de fem entry-frågorna individuellt",
         ],
         questions: [
           {
             q: "Varför ska vi främja IPR?",
-            a: "D1 s. 4: rättigheterna ger skapare möjlighet att få avkastning på tid och pengar, vilket driver innovation och kulturell produktion — och patentsystemet tvingar fram offentliggörande som gynnar alla.",
+            a: "D1 s. 4: rättigheterna ger skapare möjlighet att få avkastning på tid och pengar, vilket driver innovation och kulturell produktion – och patentsystemet tvingar fram offentliggörande som gynnar alla.",
           },
           {
             q: "Vad har den vanliga konsumenten för nytta av IPR?",
@@ -757,18 +757,18 @@ window.COURSE = {
           },
           {
             q: "Vilka personuppgifter räknas som känsliga enligt GDPR?",
-            a: "D4 s. 2: etniskt ursprung, politiska åsikter, religiös/filosofisk övertygelse, hälsa, sexualliv — samt genetiska och biometriska uppgifter.",
+            a: "D4 s. 2: etniskt ursprung, politiska åsikter, religiös/filosofisk övertygelse, hälsa, sexualliv – samt genetiska och biometriska uppgifter.",
           },
           {
             q: "Får ett företag registrera uppgifter om kunders fritidsintressen? Varför/varför inte, och när?",
-            a: "D4 s. 3: ja, men normalt bara med samtycke (eller annan rättslig grund), och uppgifterna måste vara relevanta för kundrelationen. Ändamålsbegränsning gäller — de får inte återanvändas för något annat syfte.",
+            a: "D4 s. 3: ja, men normalt bara med samtycke (eller annan rättslig grund), och uppgifterna måste vara relevanta för kundrelationen. Ändamålsbegränsning gäller – de får inte återanvändas för något annat syfte.",
           },
         ],
         atSeminar: [
-          "Task 1: matris — vilka IPR skyddar mjukvarufunktioner, design, UI respektive kod?",
+          "Task 1: matris – vilka IPR skyddar mjukvarufunktioner, design, UI respektive kod?",
           "Task 1b: vad är idén med patentsystemet, och fungerar det för mjukvarupatent?",
           "Task 2: koppla IPR till ditt uppsats-case + skissa Section 3",
-          "Task 3: OSS — vilken IPR skyddar OSS-policy, vilka licenser ”taintar”, varför dual licensing?",
+          "Task 3: OSS – vilken IPR skyddar OSS-policy, vilka licenser ”taintar”, varför dual licensing?",
         ],
         after: [
           "Skriv klart uppsatsutkast 1 (deadline onsdag, men lämna i tid)",
@@ -780,7 +780,7 @@ window.COURSE = {
           date: "2026-12-02T23:59",
           what: "U · Utkast 1",
           track: "uppsats",
-          detail: "Första kompletta uppsatsversionen — grunden för kamratgranskningen i kv 6.",
+          detail: "Första kompletta uppsatsversionen – grunden för kamratgranskningen i kv 6.",
         },
         {
           date: "2026-12-03T23:59",
@@ -793,7 +793,7 @@ window.COURSE = {
         {
           id: "leg-d1",
           area: "LEG",
-          title: "D1 WIPO — What is intellectual property?",
+          title: "D1 WIPO – What is intellectual property?",
           file: "pdfs/leg-d1-wipo-what-is-ip.pdf",
           level: "las",
           why: "IPR-typerna. Hoppa över patentförfarandet.",
@@ -808,7 +808,7 @@ window.COURSE = {
         {
           id: "leg-d3",
           area: "LEG",
-          title: "D3 European IPR Helpdesk — IPR management in software development",
+          title: "D3 European IPR Helpdesk – IPR management in software development",
           file: "pdfs/leg-d3-ipr-in-software.pdf",
           level: "las",
           why: "Tabellen på s. 3 ger hela Task 1.",
@@ -821,7 +821,7 @@ window.COURSE = {
         {
           id: "leg-d4",
           area: "LEG",
-          title: "D4 Datainspektionen — Enkla grunder i dataskydd",
+          title: "D4 Datainspektionen – Enkla grunder i dataskydd",
           file: "pdfs/leg-d4-gdpr-grunder.pdf",
           level: "las",
           why: "Svarar på två av entry-frågorna ordagrant.",
@@ -834,7 +834,7 @@ window.COURSE = {
         {
           id: "leg-d5",
           area: "LEG",
-          title: "D5 Dataskydd — Bättre regler för små företag",
+          title: "D5 Dataskydd – Bättre regler för små företag",
           file: "pdfs/leg-d5-gdpr-sma-foretag.pdf",
           level: "skum",
           why: "Personuppgifter och vad företag måste göra.",
@@ -846,7 +846,7 @@ window.COURSE = {
         {
           id: "leg-gatto",
           area: "LEG",
-          title: "Gatto (2019) — Open source software policies",
+          title: "Gatto (2019) – Open source software policies",
           file: "pdfs/leg-gatto-2019.pdf",
           level: "las",
           why: "Tainting, patent och dual licensing.",
@@ -869,7 +869,7 @@ window.COURSE = {
         {
           id: "leg-d2",
           area: "LEG",
-          title: "D2 WIPO — Technology trends 2019: Artificial Intelligence (extraläsning)",
+          title: "D2 WIPO – Technology trends 2019: Artificial Intelligence (extraläsning)",
           file: "pdfs/leg-d2-wipo-ai.pdf",
           level: "valfri",
           why: "Bara om uppsatsen handlar om AI.",
@@ -893,7 +893,7 @@ window.COURSE = {
           day: "ons 9/12",
           time: "13–15",
           room: "E:B",
-          title: "F9 — Etik för ingenjörer",
+          title: "F9 – Etik för ingenjörer",
           who: "Per Runeson (LTH CS)",
         },
       ],
@@ -902,7 +902,7 @@ window.COURSE = {
           day: "tis 8/12",
           time: "9–14",
           room: "E:2113c",
-          title: "Resurstid — frågor på projekt och uppsats",
+          title: "Resurstid – frågor på projekt och uppsats",
           note: "Anmälan via Canvas.",
         },
       ],
@@ -917,7 +917,7 @@ window.COURSE = {
           "Träna på att identifiera etiska dilemman och göra en etisk bedömning av din uppsats produkt/tjänst.",
         prep: [
           "Gå på F9 (etik för ingenjörer)",
-          "Läs de fem etikartiklarna — listan nedan",
+          "Läs de fem etikartiklarna – listan nedan",
           "Svara på de tre entry-frågorna individuellt",
         ],
         questions: [
@@ -970,7 +970,7 @@ window.COURSE = {
         {
           id: "eth-berenbach",
           area: "ETH",
-          title: "Berenbach & Broy (2009) — Professional and ethical dilemmas in SE",
+          title: "Berenbach & Broy (2009) – Professional and ethical dilemmas in SE",
           file: "pdfs/eth-berenbach-2009.pdf",
           level: "las",
           why: "Dilemmatabellen för S6.",
@@ -979,16 +979,16 @@ window.COURSE = {
         {
           id: "eth-rashid",
           area: "ETH",
-          title: "Rashid m.fl. (2009) — Software engineering ethics in a digital world",
+          title: "Rashid m.fl. (2009) – Software engineering ethics in a digital world",
           file: "pdfs/eth-rashid-2009.pdf",
           level: "las",
-          why: "Dual use — grunden för entry-fråga 2.",
+          why: "Dual use – grunden för entry-fråga 2.",
           chunks: [{ label: "Hela (s. 1–8)", page: 1 }],
         },
         {
           id: "eth-olsen",
           area: "ETH",
-          title: "Olsen (2008) — The $100,000 keying error",
+          title: "Olsen (2008) – The $100,000 keying error",
           file: "pdfs/eth-olsen-2008.pdf",
           level: "las",
           why: "Fallet bakom entry-fråga 3.",
@@ -997,7 +997,7 @@ window.COURSE = {
         {
           id: "eth-hatton",
           area: "ETH",
-          title: "Hatton & van Genuchten (2016) — When software crosses a line",
+          title: "Hatton & van Genuchten (2016) – When software crosses a line",
           file: "pdfs/eth-hatton-2016.pdf",
           level: "las",
           why: "När mjukvara blir farlig.",
@@ -1006,7 +1006,7 @@ window.COURSE = {
         {
           id: "eth-spinellis",
           area: "ETH",
-          title: "Spinellis (2016) — Developer, debug thyself",
+          title: "Spinellis (2016) – Developer, debug thyself",
           file: "pdfs/eth-spinellis-2016.pdf",
           level: "las",
           why: "Kort om utvecklarens eget ansvar.",
@@ -1054,7 +1054,7 @@ window.COURSE = {
           "Pitcha ert projekt",
           "Var diskutant på ett annat projekt",
         ],
-        after: ["Inget — bara uppsatsens slutversion kvar (7 januari)"],
+        after: ["Inget – bara uppsatsens slutversion kvar (7 januari)"],
       },
       deadlines: [
         {
@@ -1067,7 +1067,7 @@ window.COURSE = {
           date: "2026-12-15T10:00",
           what: "P · Rapport till diskutanterna",
           track: "projekt",
-          detail: "2 dagar före S7 — mejla/skicka rapporten.",
+          detail: "2 dagar före S7 – mejla/skicka rapporten.",
         },
         {
           date: "2026-12-16T10:00",
@@ -1113,8 +1113,8 @@ window.COURSE = {
     { label: "Kursprogram", file: "pdfs/kursprogram.pdf", note: "Innehåll, läsanvisningar och betygskriterier" },
     { label: "Projektuppgiften", file: "pdfs/project-assignment.pdf", note: "Task 1–13 med betygskriterier" },
     { label: "Uppsatsuppgiften", file: "pdfs/essay-assignment.pdf", note: "Krav, disposition och betygsmatris" },
-    { label: "F7 — planering & skrivande", file: "pdfs/f7b-planering-skrivande.pdf", note: "Slides från föreläsningen" },
-    { label: "F8 — patent, copyright & GDPR", file: "pdfs/f8-legal-patent-gdpr.pdf", note: "Slides från Fredrik Edman" },
+    { label: "F7 – planering & skrivande", file: "pdfs/f7b-planering-skrivande.pdf", note: "Slides från föreläsningen" },
+    { label: "F8 – patent, copyright & GDPR", file: "pdfs/f8-legal-patent-gdpr.pdf", note: "Slides från Fredrik Edman" },
     { label: "Veckans To Do, kv 2", file: "pdfs/kv2-todo.pdf", note: "Lärarnas checklista" },
     { label: "Veckans To Do, kv 4", file: "pdfs/kv4-todo.pdf", note: "Lärarnas checklista" },
   ],

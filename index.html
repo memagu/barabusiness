@@ -4,138 +4,76 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f4f3ef" id="themeColor">
-<title>ETSF25 – kursdashboard</title>
-<meta name="description" content="All information för ETSF25 Affärsdriven programvaruutveckling samlad per kursvecka: föreläsningar, seminarier, deadlines och exakt vilka sidor du ska läsa.">
+<title>ETSF25 – kursöversikt</title>
+<meta name="description" content="ETSF25 Affärsdriven programvaruutveckling: vad som ska göras nu, hela schemat och allt kursmaterial.">
 <script>
-    (function () {
-      var t = null;
-      try { t = localStorage.getItem("etsf25-theme"); } catch (e) {}
-      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-      document.documentElement.dataset.theme = t;
-      var m = document.getElementById("themeColor");
-      if (m) m.content = t === "dark" ? "#151614" : "#f4f3ef";
-    })();
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("etsf25-theme"); } catch (e) {}
+    if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.dataset.theme = t;
+    var m = document.getElementById("themeColor");
+    if (m) m.content = t === "dark" ? "#141513" : "#f4f3ef";
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap">
 <link rel="stylesheet" href="assets/style.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%234f46e5'/%3E%3Ctext x='50' y='68' font-size='46' font-family='system-ui,sans-serif' font-weight='700' fill='white' text-anchor='middle'%3EE%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231b1b18'/%3E%3Ctext x='50' y='70' font-size='52' font-family='Georgia,serif' fill='%23f4f3ef' text-anchor='middle'%3EE%3C/text%3E%3C/svg%3E">
 </head>
 <body>
+
 <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false">
   <symbol id="i-lecture" viewBox="0 0 24 24"><path d="M3 3.5h18M5 3.5v10.5h14V3.5M12 14v3.5M8.5 21l3.5-3.5 3.5 3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M8.5 5.5v13L19 12z" fill="none" stroke="currentColor" stroke-linejoin="round"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M6 3.5h9.5A2.5 2.5 0 0 1 18 6v14.5H8.5A2.5 2.5 0 0 1 6 18zM6 18a2.5 2.5 0 0 1 2.5-2.5H18M10 5v10" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V3.5M6 4.5h12l-2.6 4 2.6 4H6z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9.2" cy="8.4" r="2.9" fill="none" stroke="currentColor"/><path d="M3.6 19c0-2.8 2.5-4.6 5.6-4.6s5.6 1.8 5.6 4.6" fill="none" stroke="currentColor" stroke-linecap="round"/><circle cx="16.8" cy="9" r="2.1" fill="none" stroke="currentColor"/><path d="M16.5 14.4c2.3.2 4.3 1.7 4.3 4.6" fill="none" stroke="currentColor" stroke-linecap="round"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM14 3v4h4" fill="none" stroke="currentColor" stroke-linejoin="round"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor"/><path d="M12 2.6v2.3M12 19.1v2.3M2.6 12h2.3M19.1 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" fill="none" stroke="currentColor" stroke-linecap="round"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.8A8.6 8.6 0 0 1 9.2 4 8.6 8.6 0 1 0 20 14.8z" fill="none" stroke="currentColor" stroke-linejoin="round"/></symbol>
-  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM14 3v4h4" fill="none" stroke="currentColor" stroke-linejoin="round"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M3.5 8.5h17M3.5 15.5h17" fill="none" stroke="currentColor" stroke-linecap="round"/><circle cx="9.5" cy="8.5" r="2.2" fill="var(--paper)" stroke="currentColor"/><circle cx="15" cy="15.5" r="2.2" fill="var(--paper)" stroke="currentColor"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
-<a class="skip" href="#veckor">Hoppa till veckorna</a>
+<a class="skip" href="#view">Hoppa till innehållet</a>
 
-<header class="topbar">
-  <div class="brand">
-    <span class="brand-code">ETSF25</span>
-    <div class="brand-text">
-      <h1>Affärsdriven programvaruutveckling</h1>
-      <p>The Business of Software · HT 2026</p>
+<div class="shell">
+
+  <aside class="side">
+    <a class="brand" href="#/nu">
+      <span class="brand-code">ETSF25</span>
+      <span class="brand-name">Affärsdriven programvaruutveckling</span>
+    </a>
+
+    <nav class="nav" id="mainNav" aria-label="Huvudmeny">
+      <a href="#/nu" data-nav="nu">Nu</a>
+      <a href="#/veckor" data-nav="veckor" class="nav-weeks">Veckor</a>
+      <a href="#/material" data-nav="material">Material</a>
+      <a href="#/uppgifter" data-nav="uppgifter">Uppgifter</a>
+    </nav>
+
+    <div class="side-weeks">
+      <span class="side-label">Veckor</span>
+      <nav id="weekNav" class="wk-grid" aria-label="Snabbval av vecka"></nav>
     </div>
-  </div>
 
-  <nav class="topnav" aria-label="Sektioner">
-    <a href="#nu">Nu</a>
-    <a href="#veckor">Veckor</a>
-    <a href="#deadlines">Deadlines</a>
-    <a href="#material">Kursmaterial</a>
-    <a class="ext" id="canvasLink" href="#" target="_blank" rel="noopener">Canvas</a>
-  </nav>
-
-  <button type="button" class="theme-btn" id="themeBtn" aria-label="Byt till mörkt tema">
-    <svg class="ico" width="15" height="15" aria-hidden="true" focusable="false"><use href="#i-moon"></use></svg>
-  </button>
-
-  <div class="progress" id="progress" title="Avklarade punkter">
-    <span id="progressText">0 av 0</span>
-  </div>
-</header>
-
-<main id="top">
-  <section id="nu" class="now" aria-labelledby="nu-h">
-    <h2 id="nu-h">Läget nu</h2>
-    <div id="nowBody"></div>
-  </section>
-
-  <div class="toolbar">
-    <button type="button" id="btnDone" class="chip-btn" aria-pressed="true">Dölj avklarat</button>
-    <button type="button" id="btnFocus" class="chip-btn" aria-pressed="false">Endast aktuella veckor</button>
-    <button type="button" id="btnExpand" class="chip-btn">Expandera alla</button>
-    <button type="button" id="btnReset" class="chip-btn ghost">Nollställ</button>
-    <span class="toolbar-note">Checkboxarna sparas bara i din webbläsare.</span>
-  </div>
-
-  <nav class="quick" id="quick" aria-label="Uppgifter och kursdokument"></nav>
-
-  <nav class="termin" id="termin" aria-label="Kursveckor"></nav>
-
-  <div id="veckor"></div>
-
-  <section id="deadlines" class="panel" aria-labelledby="dl-h">
-    <h2 id="dl-h">Alla deadlines</h2>
-    <p class="lede">Kursens samtliga inlämningar i datumordning. Tiderna är svensk tid.</p>
-    <div id="deadlineTable"></div>
-  </section>
-
-  <details id="material" class="panel">
-    <summary>
-      <h2>Kursmaterial</h2>
-      <span class="fold-hint">litteratur, videor och övriga dokument</span>
-    </summary>
-    <div id="materialBody"></div>
-  </details>
-
-  <details class="panel">
-    <summary>
-      <h2>Om kursen</h2>
-      <span class="fold-hint">lärare, seminarietider, betyg, uppgiftstrappan</span>
-    </summary>
-    <div class="two-col">
-      <div>
-        <h3>Kursfakta</h3>
-        <ul class="facts">
-          <li><strong>Kursansvarig:</strong> <span id="resp"></span></li>
-          <li><strong>Lärare:</strong> <span id="teachers"></span></li>
-          <li><strong>Seminarietider:</strong> klass C <span id="sC"></span>, klass D <span id="sD"></span>, klass E <span id="sE"></span></li>
-          <li><strong>Betyg:</strong> <span id="exam"></span></li>
-        </ul>
-        <p class="small">
-          Seminarierna är obligatoriska. Missar du ett behöver du en skriftlig reflektion på
-          400–1000 ord inom två veckor, och du ska meddela seminarieledarna före seminariet.
-          Missar du fler än två behöver du kontakta kursansvarig.
-        </p>
-      </div>
-      <div>
-        <h3>Uppgiftstrappan</h3>
-        <div id="tracks"></div>
+    <div class="side-foot">
+      <span class="progress" id="progressText">0 av 0</span>
+      <div class="foot-actions">
+        <a class="gear" href="#/installningar" aria-label="Inställningar" title="Inställningar">
+          <svg class="ico" width="15" height="15" aria-hidden="true" focusable="false"><use href="#i-gear"></use></svg>
+        </a>
+        <button type="button" class="theme-btn" id="themeBtn" aria-label="Byt till mörkt tema">
+          <svg class="ico" width="15" height="15" aria-hidden="true" focusable="false"><use href="#i-moon"></use></svg>
+        </button>
       </div>
     </div>
-  </details>
-</main>
+  </aside>
 
-<footer>
-  <p>
-    Inofficiell dashboard för ETSF25 HT 2026. Kursmaterialet tillhör LTH och respektive författare;
-    PDF:erna är hämtade från kursens Canvas-sida och är tänkta för kursens deltagare.
-  </p>
-  <p>
-    Källor:
-    <a href="https://canvas.education.lu.se/courses/43923" target="_blank" rel="noopener">Canvas</a> ·
-    <a href="pdfs/kursoversikt.pdf" data-pdf="pdfs/kursoversikt.pdf" data-page="1">Kursöversikt</a> ·
-    <a href="pdfs/kursprogram.pdf" data-pdf="pdfs/kursprogram.pdf" data-page="1">Kursprogram</a>
-  </p>
-</footer>
+  <main id="view" tabindex="-1"></main>
+</div>
 
 <dialog id="pdfModal" aria-labelledby="pdfTitle">
   <div class="modal-head">
@@ -144,10 +82,10 @@
       <span id="pdfPageInfo" class="modal-page"></span>
     </div>
     <div class="modal-actions">
-      <button type="button" id="pdfPrev" title="Föregående sida" aria-label="Föregående sida">‹</button>
-      <button type="button" id="pdfNext" title="Nästa sida" aria-label="Nästa sida">›</button>
-      <a id="pdfOpen" href="#" target="_blank" rel="noopener" title="Öppna i ny flik">Öppna ↗</a>
-      <button type="button" id="pdfClose" title="Stäng" aria-label="Stäng">✕</button>
+      <button type="button" id="pdfPrev" aria-label="Föregående sida">‹</button>
+      <button type="button" id="pdfNext" aria-label="Nästa sida">›</button>
+      <a id="pdfOpen" href="#" target="_blank" rel="noopener">Öppna</a>
+      <button type="button" id="pdfClose" aria-label="Stäng">✕</button>
     </div>
   </div>
   <div class="modal-body" id="pdfFrameWrap"></div>
