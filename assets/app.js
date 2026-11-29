@@ -244,7 +244,7 @@
       main.append(el("div", "row-title", d.what));
     }
     const meta = el("div", "row-meta");
-    meta.append(el("span", null, `${fmtDay(due)} ${fmtTime(due)}`));
+    meta.append(el("span", "meta-strong", `${fmtDay(due)} ${fmtTime(due)}`));
     if (d.track) meta.append(tag(d.track));
     main.append(meta);
     if (d.detail) main.append(el("div", "row-note", d.detail));
@@ -276,7 +276,7 @@
     }
 
     const meta = el("div", "row-meta");
-    meta.append(el("span", null, `${l.day}${l.time !== "—" ? " " + l.time : ""}`));
+    meta.append(el("span", "meta-strong", `${l.day}${l.time !== "—" ? " " + l.time : ""}`));
     const extra = [l.room, l.who].filter(Boolean).join(" · ");
     if (extra) meta.append(el("span", null, extra));
     main.append(meta);
@@ -1294,7 +1294,7 @@
     parallaxQueued = false;
     const y = window.scrollY;
     document.querySelectorAll(".bg-note").forEach((n) => {
-      n.style.transform = `translate3d(0, ${(y * Number(n.dataset.depth)).toFixed(1)}px, 0)`;
+      n.style.transform = `translate3d(0, ${(-y * Number(n.dataset.depth)).toFixed(1)}px, 0)`;
     });
   }
 
