@@ -197,9 +197,9 @@ Inga skuggor i normalläget. Djup uttrycks med ytor och linjer:
 
 ## Shapes
 
-Favikonen (`assets/favicon.svg`) är en figur i cylinderhatt, vit på en violett platta i accentfärgen
-— ett app-ikon snarare än en illustration, så den läses även från 16 px. Inga emoji. Samma fil är
-varumärke i sidomenyn (`.brand-mark`, 22 px): en källa, inte två.
+Favikonen (`assets/favicon.svg`) är en figur som höjer ett glas — en skål, ritad som egen
+pictogram (ingen filmbild, inga emoji): vit på en violett platta i accentfärgen, så den läses även
+från 16 px. Samma fil är varumärke i sidomenyn (`.brand-mark`, 22 px): en källa, inte två.
 
 Rundade hörn är små och konsekventa: 6 px för rader, knappar och fält, 8 px för kort och paneler,
 10 px för dialogen, 999 px för piller och etiketter. Inga stora radier, inga cirklar som dekoration.
