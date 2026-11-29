@@ -33,8 +33,8 @@ Plus **Inställningar** (kugghjulet nere till vänster): var dokument öppnas, t
 
 ## Påskägg
 
-- **Skriv `pengar`** någonstans på sidan (utanför ett inmatningsfält) — det regnar sedlar och en kort
-  penningfanfar spelas (syntad med Web Audio, ingen ljudfil).
+- **Skriv `pengar`** någonstans på sidan (utanför ett inmatningsfält) — det regnar sedlar och
+  `assets/money.mp3` spelas.
 - **Klicka på logotypen** — fyrverkeri över hela skärmen (sex krevader utöver den vid ikonen).
 
 ## Design och beslut
@@ -166,6 +166,6 @@ Efter en deploy: `assets/style.css` och `assets/app.js` har en versionssträng i
 
 Koden är fri att återanvända. Kursinnehållet och PDF:erna tillhör sina respektive ägare.
 
-Ikonen `assets/brand.png` är en filmbild (The Great Gatsby) som användaren själv har lagt in och
-ansvarar för. Sedelikonen `assets/money.svg` kommer från [SVG Repo](https://www.svgrepo.com/svg/485699/dollar)
-och är public domain.
+Ikonen `assets/brand.png` är en filmbild (The Great Gatsby) och ljudet `assets/money.mp3` är
+användarens egna filer, inlagda och ansvarade för av användaren. Sedelikonen `assets/money.svg`
+kommer från [SVG Repo](https://www.svgrepo.com/svg/485699/dollar) och är public domain.
