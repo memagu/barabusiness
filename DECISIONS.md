@@ -23,6 +23,23 @@ innehåll — hamnar något i fel spalt blir sidan rörig igen.
 
 ---
 
+## 019 – Alla Canvas-uppgifter är med, även seminariepassen
+
+**Status:** gäller
+
+**Kontext:** En genomgång av Canvas visade att S1, S2, S3 och S7 fanns som uppgifter i Canvas
+(obligatorisk närvaro) men saknades som deadlines på sidan. Quizet om referenser låg ihopbakat med
+S4 trots att det är en egen poängsatt uppgift.
+
+**Beslut:** Alla 21 Canvas-uppgifter finns nu som deadlines med `canvas`-id. Seminarierna heter
+`S1-förberedelse` … `S7 · affärspitch` och pekar på respektive Canvas-uppgift. Kv5:s gamla
+"Seminar 7: Business pitch" (due 2025) hoppas över — den är kvar från förra årets kurs.
+
+**Konsekvens:** Datumlistan speglar Canvas exakt. Canvas är fortfarande källan: ändras en deadline
+där måste `data/course.js` uppdateras manuellt.
+
+---
+
 ## 018 – Förberedelserader hoppar till regionen de handlar om
 
 **Status:** gäller

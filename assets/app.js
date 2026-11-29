@@ -805,7 +805,13 @@
       });
     });
     (C.materials || []).forEach((m) =>
-      items.push({ kind: "dokument", title: m.label, meta: m.note || "Dokument", file: m.file })
+      items.push({
+        kind: "dokument",
+        title: m.label,
+        meta: m.note || "Dokument",
+        file: m.file,
+        link: m.link,
+      })
     );
     return items;
   }

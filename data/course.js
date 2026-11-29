@@ -107,6 +107,13 @@ window.COURSE = {
           track: "projekt",
           detail: "Anmälan låser också din seminarieklass (C–E).",
         },
+        {
+          date: "2026-11-05T23:59",
+          what: "S1-förberedelse",
+          canvas: 314528,
+          track: "seminarium",
+          detail: "Seminariet är fredag 6/11.",
+        },
       ],
       videos: [
         {
@@ -311,6 +318,13 @@ window.COURSE = {
           track: "projekt",
           detail: "Första kompletta versionen av projektrapporten.",
         },
+        {
+          date: "2026-11-12T23:59",
+          what: "S2-förberedelse",
+          canvas: 314529,
+          track: "seminarium",
+          detail: "Seminariet är fredag 13/11.",
+        },
       ],
       readings: [
         {
@@ -388,6 +402,7 @@ window.COURSE = {
           title: "VF5 – SPM II: planeringstekniker",
           who: "inspelad",
           url: "https://canvas.education.lu.se/courses/43923/pages/video-vf5-spm-ii-lecture-1-01-54",
+          slides: [{ label: "VF5 Planeringstekniker (bilder)", file: "pdfs/slides-vf5-planeringstekniker.pdf" }],
           note: "Systemanatomi, nätverksplanering, kostnadsuppskattning, risk, resursallokering. 1:01:54.",
         },
         {
@@ -475,6 +490,13 @@ window.COURSE = {
           canvas: 314514,
           track: "projekt",
           detail: "Görs individuellt, på en annan grupps rapport.",
+        },
+        {
+          date: "2026-11-19T23:59",
+          what: "S3-förberedelse",
+          canvas: 314530,
+          track: "seminarium",
+          detail: "Seminariet är fredag 20/11.",
         },
         {
           date: "2026-11-20T23:59",
@@ -652,10 +674,17 @@ window.COURSE = {
       deadlines: [
         {
           date: "2026-11-26T23:59",
-          what: "S4-förberedelse + quiz om referenser",
+          what: "S4-förberedelse",
           canvas: 314531,
           track: "seminarium",
-          detail: "Quizet är poängsatt (4 p) och ska göras före seminariet.",
+          detail: "Seminariet är fredag 27/11.",
+        },
+        {
+          date: "2026-11-26T23:59",
+          what: "Quiz om referenser (4 p)",
+          canvas: 314512,
+          track: "seminarium",
+          detail: "Poängsatt quiz som görs före S4.",
         },
         {
           date: "2026-11-29T23:59",
@@ -1121,6 +1150,13 @@ window.COURSE = {
           track: "uppsats",
           detail: "Görs individuellt.",
         },
+        {
+          date: "2026-12-17T23:59",
+          what: "S7 · affärspitch",
+          canvas: 314520,
+          track: "seminarium",
+          detail: "Seminariet är fredag 18/12.",
+        },
       ],
       readings: [],
     },
@@ -1158,6 +1194,10 @@ window.COURSE = {
     { label: "F8 – patent, copyright & GDPR", file: "pdfs/f8-legal-patent-gdpr.pdf", note: "Slides från Fredrik Edman" },
     { label: "Veckans To Do, kv 2", file: "pdfs/kv2-todo.pdf", note: "Lärarnas checklista" },
     { label: "Veckans To Do, kv 4", file: "pdfs/kv4-todo.pdf", note: "Lärarnas checklista" },
+    { label: "VF5 – planeringstekniker", file: "pdfs/slides-vf5-planeringstekniker.pdf", note: "Bilder från videoföreläsningen" },
+    { label: "IEEE Conference Template", link: "https://www.overleaf.com/latex/templates/ieee-conference-template/grfzhhncsfqn", note: "Mallen uppsatsen ska sättas i" },
+    { label: "Att skriva på engelska", link: "https://canvas.education.lu.se/courses/12628/pages/checklista-for-engelska-spraket", note: "LTH:s checklista" },
+    { label: "Referenshantering & litteratursökning", link: "https://canvas.education.lu.se/courses/12628/pages/referenshantering-o-literatursokning", note: "LTH:s guide" },
   ],
 
   /* Projektets och uppsatsens uppgiftstrappa, för referens. */
