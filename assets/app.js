@@ -662,7 +662,7 @@
     c.href = C.canvas;
     c.target = "_blank";
     c.rel = "noopener";
-    c.append(icon("flag", 15));
+    c.append(icon("school", 15));
     const cm = el("div", "grow");
     cm.append(el("div", "row-title", "Kursen i Canvas"), el("div", "row-note", "Inlämningar och diskussioner"));
     c.append(cm, el("div", "row-right muted", "↗"));
