@@ -1096,6 +1096,37 @@
 
     host.append(track);
 
+    const about = el("section", "card");
+    about.append(el("h2", null, "Om sidan"));
+    about.append(
+      el(
+        "p",
+        "muted",
+        "Kursens Canvas är rörig: schemat ligger i en PDF, uppgifterna i moduler och litteraturen på en egen sida. Det här är ett försök att samla allt på ett ställe där det går att hitta — veckorna, deadlines, seminarieförberedelserna och alla filer."
+      )
+    );
+    const aboutLinks = el("div", "links");
+    const gh = el("a", "link");
+    gh.href = "https://github.com/memagu/barabusiness";
+    gh.target = "_blank";
+    gh.rel = "noopener";
+    gh.append(icon("doc", 13), document.createTextNode("memagu/barabusiness"));
+    const cv = el("a", "link");
+    cv.href = C.canvas;
+    cv.target = "_blank";
+    cv.rel = "noopener";
+    cv.append(icon("flag", 13), document.createTextNode("Kursen i Canvas"));
+    aboutLinks.append(gh, cv);
+    about.append(aboutLinks);
+    about.append(
+      el(
+        "p",
+        "muted",
+        "Inofficiell sida, inte kopplad till LTH. Kursmaterialet tillhör LTH och respektive författare. Koden är fri att återanvända."
+      )
+    );
+    host.append(about);
+
     /* diskret vink om påskägget */
     host.append(el("p", "egg-hint", 'psst … skriv ”pengar” var som helst ;)'));
   }

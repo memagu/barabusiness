@@ -69,15 +69,15 @@
 }
 
 :root[data-d="on"][data-theme="dark"] {
-  --bg: #15101c;
-  --panel: #1c1525;
-  --side: #170f1e;
-  --ink: #f0e9f3;
-  --ink-2: #cbbfd6;
-  --muted: #a094ac;
-  --line: #362a44;
-  --line-soft: #261d31;
-  --hover: #241a2f;
+  --bg: #191013;
+  --panel: #22171b;
+  --side: #1c1215;
+  --ink: #f3eaec;
+  --ink-2: #d0c2c6;
+  --muted: #a6989c;
+  --line: #3a2830;
+  --line-soft: #2a1c21;
+  --hover: #291b1f;
 
   --accent: #f280a1;
   --accent-2: #9966cc;
@@ -96,9 +96,9 @@
   height: 3px;
   margin-top: 8px;
   border-radius: 2px;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 40%, var(--panel)));
 }
-[data-d="on"] .card-head { background: color-mix(in srgb, var(--accent) 7%, var(--panel)); }
+[data-d="on"] .card-head { background: color-mix(in srgb, var(--accent) 9%, var(--panel)); }
 [data-d="on"] .card-head .ico { color: var(--accent); }
 [data-d="on"] .glance-item .ico { color: var(--accent); }
 [data-d="on"] .tag.projekt { color: var(--accent-ink); background: color-mix(in srgb, var(--accent) 18%, transparent); }
@@ -567,7 +567,7 @@ ul.plain li { padding: 2px 0; }
   box-shadow: 0 1px 2px rgba(0, 0, 0, .25);
   transition: transform .15s ease;
 }
-.switch input:checked + .track { background: linear-gradient(90deg, #f280a1, #9966cc); }
+.switch input:checked + .track { background: linear-gradient(90deg, #f280a1, color-mix(in srgb, #f280a1 45%, var(--panel))); }
 .switch input:checked + .track .knob { transform: translateX(16px); }
 .switch input:focus-visible + .track { outline: 2px solid var(--ink); outline-offset: 2px; }
 .switch-label { font-weight: 600; color: var(--ink-2); }
