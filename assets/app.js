@@ -1068,6 +1068,9 @@
     }
 
     host.append(track);
+
+    /* diskret vink om påskägget */
+    host.append(el("p", "egg-hint", 'psst … skriv ”pengar” var som helst ;)'));
   }
 
   /* ------------------------------------------------------------ router */
