@@ -1200,6 +1200,41 @@
     }
   });
 
+  /* fyrverkeri när man klickar på logotypen */
+  const SPARK_COLORS = ["#5e6ad2", "#c2452f", "#3f7a52", "#e0b64a"];
+
+  function burst(x, y) {
+    for (let i = 0; i < 22; i++) {
+      const p = document.createElement("span");
+      p.className = "spark";
+      const angle = (Math.PI * 2 * i) / 22 + Math.random() * 0.25;
+      const dist = 55 + Math.random() * 85;
+      p.style.left = x + "px";
+      p.style.top = y + "px";
+      p.style.setProperty("--tx", Math.cos(angle) * dist + "px");
+      p.style.setProperty("--ty", Math.sin(angle) * dist + "px");
+      p.style.background = SPARK_COLORS[i % SPARK_COLORS.length];
+      p.style.animationDelay = Math.random() * 90 + "ms";
+      document.body.append(p);
+      p.addEventListener("animationend", () => p.remove());
+    }
+  }
+
+  function fireworks(x, y) {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const r = (a, b) => a + Math.random() * (b - a);
+    burst(x, y);
+    setTimeout(() => burst(x + r(-130, 130), y - r(50, 130)), 150);
+    setTimeout(() => burst(x + r(-170, 170), y - r(110, 210)), 310);
+  }
+
+  document.addEventListener("click", (e) => {
+    const mark = e.target.closest(".brand-mark");
+    if (!mark) return;
+    const r = mark.getBoundingClientRect();
+    fireworks(r.left + r.width / 2, r.top + r.height / 2);
+  });
+
   function moneyRain() {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     for (let i = 0; i < 18; i++) {

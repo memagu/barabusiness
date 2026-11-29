@@ -30,7 +30,8 @@ Plus **Inställningar** (kugghjulet nere till vänster): var dokument öppnas, t
 
 ## Påskägg
 
-Skriv `pengar` någonstans på sidan (utanför ett inmatningsfält).
+- **Skriv `pengar`** någonstans på sidan (utanför ett inmatningsfält) — det regnar sedlar.
+- **Klicka på logotypen** — fyrverkeri över skärmen.
 
 ## Design och beslut
 

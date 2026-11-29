@@ -249,6 +249,10 @@ som är klickbart ska se ut som text: rader med länk har pil, rader utan har in
 
 **Inställningar**: `seg` (två eller tre val) för dokumentbeteende, tema och bockar.
 
+**Fyrverkeri (`.spark`)** — klick på logotypen skickar ut tre krevader om 22 prickar vardera, i
+accent, signal, en grön och en gul. Samma undantag som sedlarna: färg som inte bär information,
+därför lokal i CSS:en. Avstängt vid `prefers-reduced-motion`.
+
 **Påskägg (`.money`)** — skriv `pengar` var som helst på sidan och arton sedlar regnar över
 skärmen i knappt två sekunder. Det är den enda platsen där färg inte bär information: sedlarna är
 gröna och färgen ligger därför lokalt i CSS:en, utanför paletten. Avstängt vid
