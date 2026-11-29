@@ -242,6 +242,9 @@ föreläsningar, videor, seminarium. Ger översikt utan att man scrollar.
 
 **Veckogrupp (`.group-h`)** — i Deadlines-vyn: veckans namn som länk, plus datumintervall i `muted`.
 
+**Intern markör (`↓`)** — en förberedelserad som pekar på en region på samma sida (t.ex. "Gå på F8
+och F7" → Undervisning) scrollar dit och ringar in kortet med `.flash` i accentfärg i 1,6 s.
+
 **Extern markör (`↗` / `.row-ext`)** — varje rad som leder till en källa (PDF-sida, Canvas,
 video) har en diskret pil längst ut. Ingenting som ser klickbart ut får vara dött, och ingenting
 som är klickbart ska se ut som text: rader med länk har pil, rader utan har ingen.

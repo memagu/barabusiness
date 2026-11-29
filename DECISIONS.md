@@ -23,6 +23,21 @@ innehåll — hamnar något i fel spalt blir sidan rörig igen.
 
 ---
 
+## 018 – Förberedelserader hoppar till regionen de handlar om
+
+**Status:** gäller
+
+**Kontext:** "Gå på F8 och F7" är en uppmaning att titta på undervisningen, men raden var död text.
+
+**Beslut:** Förberedelseposter kan bära `jump: "undervisning" | "lasning"`. Raden får en `↓` och
+scrollar till motsvarande kort, som ringas in i accentfärg i 1,6 s (`.flash`, avstängt vid
+`prefers-reduced-motion`). Externa källor behåller `↗`.
+
+**Konsekvens:** Klicket stannar på sidan och visar var informationen finns, i stället för att skicka
+iväg läsaren. Regionerna måste ha stabila id:n (`k-undervisning`, `k-lasning`).
+
+---
+
 ## 017 – Seminariets uppgifter länkar till sin sida, ikonen är en rik gubbe
 
 **Status:** gäller

@@ -246,6 +246,7 @@ main:focus { outline: none; }
 
 /* kort */
 .card {
+  scroll-margin-top: 16px;
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: var(--r);
@@ -488,6 +489,7 @@ ul.plain li { padding: 2px 0; }
 .seg-btn.on { background: var(--panel); color: var(--ink); font-weight: 500; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
 
 .card {
+  scroll-margin-top: 16px;
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: var(--r);
@@ -610,4 +612,15 @@ dialog::backdrop { background: rgba(10, 10, 12, .5); }
   main { padding: 0; }
   .row { break-inside: avoid; }
   body { background: #fff; color: #000; }
+}
+
+/* markering när man hoppar till en region */
+.card.flash { animation: flash 1.6s ease; }
+@keyframes flash {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); }
+  25% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 45%, transparent); }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card.flash { animation: none; outline: 2px solid var(--accent); outline-offset: 2px; }
 }

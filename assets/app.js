@@ -321,6 +321,7 @@
     const key = `prep:${w.n}:${i}`;
     const done = isDone(key);
     const target = item.pdf ? `${item.pdf}#page=${item.page || 1}` : item.href;
+    const jump = item.jump;
     const row = el(
       "div",
       "row" + (prefs.track ? "" : " no-check") + (done && prefs.track ? " done" : "")
@@ -339,6 +340,11 @@
       a.target = "_blank";
       a.rel = "noopener";
       main.append(a);
+    } else if (jump) {
+      const a = el("a", "row-title", text);
+      a.href = "#k-" + jump;
+      a.dataset.jump = jump;
+      main.append(a);
     } else {
       const lab = el("label", "row-title", text);
       if (cb) lab.htmlFor = cb.id;
@@ -347,6 +353,7 @@
 
     row.append(main);
     if (target) row.append(el("div", "row-right", "↗"));
+    else if (jump) row.append(el("div", "row-right muted", "↓"));
     return row;
   }
 
@@ -616,12 +623,14 @@
         .sort((a, b) => parse(a.date) - parse(b.date))
         .forEach((x) => rows.append(deadlineRow({ ...x, due: parse(x.date) })));
       d.body.append(rows);
+      d.card.id = "k-deadlines";
       d.card.classList.add("k-dl");
       top.append(d.card);
     }
 
     if (w.seminar) {
       const sem = seminarBlock(w);
+      sem.id = "k-seminarie";
       sem.classList.add("k-sem");
       left.append(sem);
     }
@@ -659,6 +668,7 @@
       const rows = el("div", "rows");
       w.readings.forEach((x) => rows.append(readingRow(w, x)));
       r.body.append(rows);
+      r.card.id = "k-lasning";
       r.card.classList.add("k-las");
       right.append(r.card);
     }
@@ -670,6 +680,7 @@
       (w.extra || []).forEach((l) => rows.append(lectureRow(l)));
       (w.videos || []).forEach((v) => rows.append(videoRow(v)));
       u.body.append(rows);
+      u.card.id = "k-undervisning";
       u.card.classList.add("k-und");
       right.append(u.card);
     }
@@ -1142,6 +1153,18 @@
 
   dlg.addEventListener("click", (e) => {
     if (e.target === dlg) dlg.close();
+  });
+
+  document.addEventListener("click", (e) => {
+    const j = e.target.closest("[data-jump]");
+    if (!j) return;
+    e.preventDefault();
+    const card = document.getElementById("k-" + j.dataset.jump);
+    if (!card) return;
+    card.scrollIntoView({ behavior: "smooth", block: "start" });
+    card.classList.remove("flash");
+    void card.offsetWidth;
+    card.classList.add("flash");
   });
 
   document.addEventListener("change", (e) => {

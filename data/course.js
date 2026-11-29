@@ -68,7 +68,7 @@ window.COURSE = {
         purpose:
           "Förstå hur man startar ett bolag kring en idé, bygga en första affärsmodell och förbereda MOM-test.",
         prep: [
-          { text: "Gå på F1 och F2 (upprop + affärsmodeller)" },
+          { text: "Gå på F1 och F2 (upprop + affärsmodeller)", jump: "undervisning" },
           { text: "Skumma projektspecen, särskilt task 1–4", pdf: "pdfs/project-assignment.pdf", page: 1 },
           { text: "Ta med 2–3 idéer till en mjukvarubaserad produkt" },
         ],
@@ -271,7 +271,7 @@ window.COURSE = {
         purpose:
           "Applicera Business Model Canvas på ett företag som bygger på OSS, och analysera ekosystemet kring det.",
         prep: [
-          { text: "Gå på F3 och F4" },
+          { text: "Gå på F3 och F4", jump: "undervisning" },
           { text: "Välj ett företag som använder OSS — du analyserar det i task 1", pdf: "pdfs/s2-oss-seco.pdf", page: 1 },
           { text: "Läs igenom task 3 innan seminariet", pdf: "pdfs/s2-oss-seco.pdf", page: 2 },
         ],
@@ -437,7 +437,7 @@ window.COURSE = {
         purpose:
           "Ta fram ledtid, resurser och kostnad för att bygga produkten – dvs. en första implementationsplan.",
         prep: [
-          { text: "Titta på VF5 och VF6", href: "https://canvas.education.lu.se/courses/43923/pages/video-vf5-spm-ii-lecture-1-01-54" },
+          { text: "Titta på VF5 och VF6", jump: "undervisning" },
           { text: "Entry task 1a–d med projektgruppen (krav och lo-fi-prototyp)", pdf: "pdfs/s3-project-planning.pdf", page: 1 },
           { text: "Fråga 2 och 3 svarar du på individuellt", pdf: "pdfs/s3-project-planning.pdf", page: 1 },
         ],
@@ -618,7 +618,7 @@ window.COURSE = {
         purpose:
           "Kom igång med uppsatsen: ämne, ekosystemfigur, introduktion enligt top-down-moves och referenslista.",
         prep: [
-          { text: "Gå på F8 och F7 (titta även på VF6)" },
+          { text: "Gå på F8 och F7 (titta även på VF6)", jump: "undervisning" },
           { text: "Gör quizet om referenser i Canvas", href: "https://canvas.education.lu.se/courses/43923/quizzes/105663" },
           { text: "Kontrollera att din uppsatsgrupp stämmer i Canvas", href: "https://canvas.education.lu.se/courses/43923/groups" },
           { text: "Läs igenom uppsatsbeskrivningen", pdf: "pdfs/essay-assignment.pdf", page: 1 },
@@ -768,7 +768,7 @@ window.COURSE = {
         purpose:
           "Förstå hur IPR och dataskydd träffar mjukvara, och hur du beskriver det i uppsatsens Section 3.",
         prep: [
-          { text: "Läs D1–D5, Gatto och OpenLearn-avsnittet — sidorna står i listan nedan" },
+          { text: "Läs D1–D5, Gatto och OpenLearn-avsnittet — sidorna står i listan nedan", jump: "lasning" },
           { text: "Svara på de fem entry-frågorna individuellt", pdf: "pdfs/s5-legal.pdf", page: 1 },
         ],
         questions: [
@@ -947,8 +947,8 @@ window.COURSE = {
         purpose:
           "Träna på att identifiera etiska dilemman och göra en etisk bedömning av din uppsats produkt/tjänst.",
         prep: [
-          { text: "Gå på F9 (etik för ingenjörer)" },
-          { text: "Läs de fem etikartiklarna — listan nedan" },
+          { text: "Gå på F9 (etik för ingenjörer)", jump: "undervisning" },
+          { text: "Läs de fem etikartiklarna — listan nedan", jump: "lasning" },
           { text: "Svara på de tre entry-frågorna individuellt", pdf: "pdfs/s6-ethics.pdf", page: 1 },
         ],
         questions: [
