@@ -165,4 +165,5 @@ Efter en deploy: `assets/style.css` och `assets/app.js` har en versionssträng i
 Koden är fri att återanvända. Kursinnehållet och PDF:erna tillhör sina respektive ägare.
 
 Ikonen `assets/brand.png` är en filmbild (The Great Gatsby) som användaren själv har lagt in och
-ansvarar för.
+ansvarar för. Sedelikonen `assets/money.svg` kommer från [SVG Repo](https://www.svgrepo.com/svg/485699/dollar)
+och är public domain.
