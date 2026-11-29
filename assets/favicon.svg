@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#f6f4ee"/>
+
+  <!-- sedlar som sprutar ur fickorna -->
+  <g fill="#3f7a52">
+    <rect x="1" y="27" width="13" height="9" rx="1.8" transform="rotate(-26 7.5 31.5)"/>
+    <rect x="50" y="27" width="13" height="9" rx="1.8" transform="rotate(26 56.5 31.5)"/>
+    <rect x="6" y="45" width="12" height="8" rx="1.8" transform="rotate(-10 12 49)"/>
+    <rect x="47" y="45" width="12" height="8" rx="1.8" transform="rotate(10 53 49)"/>
+  </g>
+
+  <!-- figuren -->
+  <g fill="#17171a">
+    <rect x="22" y="5" width="20" height="11" rx="1.4"/>
+    <rect x="15" y="15.5" width="34" height="4.4" rx="2.2"/>
+    <circle cx="32" cy="28" r="8.4"/>
+    <path d="M17 58v-9.6C17 40.6 23.7 35.6 32 35.6s15 5 15 12.8V58z"/>
+  </g>
+
+  <!-- ljus i sedlarna så de läses som pengar -->
+  <g fill="#f6f4ee" opacity=".85">
+    <rect x="4.2" y="30.6" width="5" height="1.7" rx=".85" transform="rotate(-26 6.7 31.4)"/>
+    <rect x="53.3" y="30.6" width="5" height="1.7" rx=".85" transform="rotate(26 55.8 31.4)"/>
+    <rect x="9" y="48" width="4.6" height="1.6" rx=".8" transform="rotate(-10 11.3 48.8)"/>
+    <rect x="49.6" y="48" width="4.6" height="1.6" rx=".8" transform="rotate(10 51.9 48.8)"/>
+  </g>
+</svg>

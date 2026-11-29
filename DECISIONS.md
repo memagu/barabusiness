@@ -23,6 +23,24 @@ innehåll — hamnar något i fel spalt blir sidan rörig igen.
 
 ---
 
+## 017 – Seminariets uppgifter länkar till sin sida, ikonen är en rik gubbe
+
+**Status:** gäller
+
+**Kontext:** Seminarieuppgifterna låg som punktlistor utan källa, och det gick inte att se vad som
+var klickbart. Favikonen var en tom platta.
+
+**Beslut:** `atSeminar` och `after` är objekt med `pdf` + `page` och renderas som rader med
+nummer/pil som öppnar rätt sida i seminarie-PDF:en. Även `prep`-poster kan bära `pdf`/`href`.
+Rader med länk får en `↗` till höger. Seminariekortet ordnas Förberedelse → Läsning inför →
+På seminariet → Efter seminariet. Favikonen är en egen SVG (`assets/favicon.svg`): en man i
+cylinderhatt med sedlar som sprutar ur fickorna, ritad i samma två färger som övriga ikoner.
+
+**Konsekvens:** Allt i seminariekortet går att verifiera mot originalet. Sidnumren är hårdkodade och
+måste följa med om seminarie-PDF:erna uppdateras.
+
+---
+
 ## 016 – Mosaik: deadlines överst, två kolumner under
 
 **Status:** gäller

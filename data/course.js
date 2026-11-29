@@ -68,9 +68,9 @@ window.COURSE = {
         purpose:
           "Förstå hur man startar ett bolag kring en idé, bygga en första affärsmodell och förbereda MOM-test.",
         prep: [
-          "Gå på F1 och F2 (upprop + affärsmodeller)",
-          "Skumma projektspecen, särskilt task 1–4",
-          "Ta med 2–3 idéer till en mjukvarubaserad produkt",
+          { text: "Gå på F1 och F2 (upprop + affärsmodeller)" },
+          { text: "Skumma projektspecen, särskilt task 1–4", pdf: "pdfs/project-assignment.pdf", page: 1 },
+          { text: "Ta med 2–3 idéer till en mjukvarubaserad produkt" },
         ],
         questions: [
           {
@@ -87,16 +87,16 @@ window.COURSE = {
           },
         ],
         atSeminar: [
-          "Task 1: välj en idé för en mjukvarubaserad produkt/tjänst (projekt task 1)",
-          "Task 2a: första versionen av affärsmodellen i Lean Canvas",
-          "Task 2b: förbered MOM-testet (genomförs efter seminariet)",
-          "Task 3a: pitch för idén till rapportens Section 1",
-          "Task 3b: marknadsanalys till Section 4",
+          { text: "Task 1: välj en idé för en mjukvarubaserad produkt/tjänst (projekt task 1)", pdf: "pdfs/s1-business.pdf", page: 1 },
+          { text: "Task 2a: första versionen av affärsmodellen i Lean Canvas", pdf: "pdfs/s1-business.pdf", page: 1 },
+          { text: "Task 2b: förbered MOM-testet (genomförs efter seminariet)", pdf: "pdfs/s1-business.pdf", page: 1 },
+          { text: "Task 3a: pitch för idén till rapportens Section 1", pdf: "pdfs/s1-business.pdf", page: 1 },
+          { text: "Task 3b: marknadsanalys till Section 4", pdf: "pdfs/s1-business.pdf", page: 1 },
         ],
         after: [
-          "Prata med 3–5 potentiella användare/kunder enligt MOM-test",
-          "Lämna in projektrapportens utkast 1 (fre)",
-          "Kamratgranska en annan grupps rapport",
+          { text: "Prata med 3–5 potentiella användare/kunder enligt MOM-test", pdf: "pdfs/s1-business.pdf", page: 1 },
+          { text: "Lämna in projektrapportens utkast 1 (fre)", href: "https://canvas.education.lu.se/courses/43923/assignments/314518" },
+          { text: "Kamratgranska en annan grupps rapport", href: "https://canvas.education.lu.se/courses/43923/assignments/314514" },
         ],
       },
       deadlines: [
@@ -271,9 +271,9 @@ window.COURSE = {
         purpose:
           "Applicera Business Model Canvas på ett företag som bygger på OSS, och analysera ekosystemet kring det.",
         prep: [
-          "Gå på F3 och F4",
-          "Välj ett företag som använder OSS – du analyserar det i task 1",
-          "Läs igenom task 3 innan seminariet",
+          { text: "Gå på F3 och F4" },
+          { text: "Välj ett företag som använder OSS — du analyserar det i task 1", pdf: "pdfs/s2-oss-seco.pdf", page: 1 },
+          { text: "Läs igenom task 3 innan seminariet", pdf: "pdfs/s2-oss-seco.pdf", page: 2 },
         ],
         questions: [
           {
@@ -294,13 +294,13 @@ window.COURSE = {
           },
         ],
         atSeminar: [
-          "Task 1: BMC-mappning av valt företag, presenteras muntligt",
-          "Task 2: identifiera och klassificera OSS-licenserna, diskutera implikationer",
-          "Task 3: ekosystemanalys – roller, governance, commercial vs community",
+          { text: "Task 1: BMC-mappning av valt företag, presenteras muntligt", pdf: "pdfs/s2-oss-seco.pdf", page: 1 },
+          { text: "Task 2: identifiera och klassificera OSS-licenserna, diskutera implikationer", pdf: "pdfs/s2-oss-seco.pdf", page: 2 },
+          { text: "Task 3: ekosystemanalys — roller, governance, commercial vs community", pdf: "pdfs/s2-oss-seco.pdf", page: 2 },
         ],
         after: [
-          "Planera prototyp av lösningen (projekt task 5) – lo-fi, för att testa product–market fit",
-          "Uppdatera affärsmodellen inför utkast 1",
+          { text: "Planera prototyp av lösningen (projekt task 5) — lo-fi, för att testa product–market fit", pdf: "pdfs/s2-oss-seco.pdf", page: 2 },
+          { text: "Uppdatera affärsmodellen inför utkast 1", pdf: "pdfs/s2-oss-seco.pdf", page: 2 },
         ],
       },
       deadlines: [
@@ -437,9 +437,9 @@ window.COURSE = {
         purpose:
           "Ta fram ledtid, resurser och kostnad för att bygga produkten – dvs. en första implementationsplan.",
         prep: [
-          "Titta på VF5 och VF6",
-          "Entry task 1a–d med projektgruppen (krav och lo-fi-prototyp)",
-          "Fråga 2 och 3 svarar du på individuellt",
+          { text: "Titta på VF5 och VF6", href: "https://canvas.education.lu.se/courses/43923/pages/video-vf5-spm-ii-lecture-1-01-54" },
+          { text: "Entry task 1a–d med projektgruppen (krav och lo-fi-prototyp)", pdf: "pdfs/s3-project-planning.pdf", page: 1 },
+          { text: "Fråga 2 och 3 svarar du på individuellt", pdf: "pdfs/s3-project-planning.pdf", page: 1 },
         ],
         questions: [
           {
@@ -456,16 +456,16 @@ window.COURSE = {
           },
         ],
         atSeminar: [
-          "Task 1: anatomidag – gör en systemanatomi (projekt 6a)",
-          "Task 2: identifiera aktiviteter till implementationsplanen (6b)",
-          "Task 3: uppskatta effort och resurstyp per aktivitet (6c–d)",
-          "Task 4: första versionen av implementationsplanen (6e)",
+          { text: "Task 1: anatomidag — gör en systemanatomi (projekt 6a)", pdf: "pdfs/s3-project-planning.pdf", page: 1 },
+          { text: "Task 2: identifiera aktiviteter till implementationsplanen (6b)", pdf: "pdfs/s3-project-planning.pdf", page: 1 },
+          { text: "Task 3: uppskatta effort och resurstyp per aktivitet (6c–d)", pdf: "pdfs/s3-project-planning.pdf", page: 1 },
+          { text: "Task 4: första versionen av implementationsplanen (6e)", pdf: "pdfs/s3-project-planning.pdf", page: 1 },
         ],
         after: [
-          "Riskhantering: identifiera, analysera och prioritera risker (projekt task 7)",
-          "Prototypa för att validera product–market fit (task 5)",
-          "Marknadsanalys med SWOT (task 8)",
-          "Uppdatera rapporten och lämna utkast 2 (söndag)",
+          { text: "Riskhantering: identifiera, analysera och prioritera risker (projekt task 7)", pdf: "pdfs/project-assignment.pdf", page: 1 },
+          { text: "Prototypa för att validera product–market fit (task 5)", pdf: "pdfs/project-assignment.pdf", page: 1 },
+          { text: "Marknadsanalys med SWOT (task 8)", pdf: "pdfs/project-assignment.pdf", page: 1 },
+          { text: "Uppdatera rapporten och lämna utkast 2 (söndag)", href: "https://canvas.education.lu.se/courses/43923/assignments/314519" },
         ],
       },
       deadlines: [
@@ -618,10 +618,10 @@ window.COURSE = {
         purpose:
           "Kom igång med uppsatsen: ämne, ekosystemfigur, introduktion enligt top-down-moves och referenslista.",
         prep: [
-          "Gå på F8 och F7 (titta även på VF6)",
-          "Gör quizet om referenser i Canvas",
-          "Kontrollera att din uppsatsgrupp stämmer i Canvas",
-          "Läs igenom uppsatsbeskrivningen",
+          { text: "Gå på F8 och F7 (titta även på VF6)" },
+          { text: "Gör quizet om referenser i Canvas", href: "https://canvas.education.lu.se/courses/43923/quizzes/105663" },
+          { text: "Kontrollera att din uppsatsgrupp stämmer i Canvas", href: "https://canvas.education.lu.se/courses/43923/groups" },
+          { text: "Läs igenom uppsatsbeskrivningen", pdf: "pdfs/essay-assignment.pdf", page: 1 },
         ],
         questions: [
           {
@@ -638,15 +638,15 @@ window.COURSE = {
           },
         ],
         atSeminar: [
-          "Task 1: argumentera enligt retorisk disposition",
-          "Task 2: hitta territory/niche och förbättra Executive summary med top-down writing",
-          "Task 3: välj uppsatsämne och system/tjänst",
-          "Task 4: skissa ekosystemfigur + skeleton för Introduction",
-          "Task 5: första referenslista med peer-reviewed källor från Finn",
+          { text: "Task 1: argumentera enligt retorisk disposition", pdf: "pdfs/s4-presentation-writing.pdf", page: 1 },
+          { text: "Task 2: hitta territory/niche och förbättra Executive summary med top-down writing", pdf: "pdfs/s4-presentation-writing.pdf", page: 1 },
+          { text: "Task 3: välj uppsatsämne och system/tjänst", pdf: "pdfs/s4-presentation-writing.pdf", page: 1 },
+          { text: "Task 4: skissa ekosystemfigur + skeleton för Introduction", pdf: "pdfs/s4-presentation-writing.pdf", page: 1 },
+          { text: "Task 5: första referenslista med peer-reviewed källor från Finn", pdf: "pdfs/s4-presentation-writing.pdf", page: 1 },
         ],
         after: [
-          "Läraråterkoppling på projektutkast 2 kommer i kv 5 – arbeta in den",
-          "Påbörja uppsatsutkast 1 (deadline onsdag kv 5)",
+          { text: "Läraråterkoppling på projektutkast 2 kommer i kv 5 — arbeta in den" },
+          { text: "Påbörja uppsatsutkast 1 (deadline onsdag kv 5)", href: "https://canvas.education.lu.se/courses/43923/assignments/314539" },
         ],
       },
       deadlines: [
@@ -768,8 +768,8 @@ window.COURSE = {
         purpose:
           "Förstå hur IPR och dataskydd träffar mjukvara, och hur du beskriver det i uppsatsens Section 3.",
         prep: [
-          "Läs D1–D5, Gatto och OpenLearn-avsnittet – sidorna står i listan nedan",
-          "Svara på de fem entry-frågorna individuellt",
+          { text: "Läs D1–D5, Gatto och OpenLearn-avsnittet — sidorna står i listan nedan" },
+          { text: "Svara på de fem entry-frågorna individuellt", pdf: "pdfs/s5-legal.pdf", page: 1 },
         ],
         questions: [
           {
@@ -794,14 +794,14 @@ window.COURSE = {
           },
         ],
         atSeminar: [
-          "Task 1: matris – vilka IPR skyddar mjukvarufunktioner, design, UI respektive kod?",
-          "Task 1b: vad är idén med patentsystemet, och fungerar det för mjukvarupatent?",
-          "Task 2: koppla IPR till ditt uppsats-case + skissa Section 3",
-          "Task 3: OSS – vilken IPR skyddar OSS-policy, vilka licenser ”taintar”, varför dual licensing?",
+          { text: "Task 1: matris — vilka IPR skyddar mjukvarufunktioner, design, UI respektive kod?", pdf: "pdfs/s5-legal.pdf", page: 1 },
+          { text: "Task 1b: vad är idén med patentsystemet, och fungerar det för mjukvarupatent?", pdf: "pdfs/s5-legal.pdf", page: 1 },
+          { text: "Task 2: koppla IPR till ditt uppsats-case + skissa Section 3", pdf: "pdfs/s5-legal.pdf", page: 2 },
+          { text: "Task 3: OSS — vilken IPR skyddar OSS-policy, vilka licenser ”taintar”, varför dual licensing?", pdf: "pdfs/s5-legal.pdf", page: 2 },
         ],
         after: [
-          "Skriv klart uppsatsutkast 1 (deadline onsdag, men lämna i tid)",
-          "Arbeta in läraråterkopplingen på projektutkast 2",
+          { text: "Skriv klart uppsatsutkast 1 (deadline onsdag, men lämna i tid)", href: "https://canvas.education.lu.se/courses/43923/assignments/314539" },
+          { text: "Arbeta in läraråterkopplingen på projektutkast 2" },
         ],
       },
       deadlines: [
@@ -947,9 +947,9 @@ window.COURSE = {
         purpose:
           "Träna på att identifiera etiska dilemman och göra en etisk bedömning av din uppsats produkt/tjänst.",
         prep: [
-          "Gå på F9 (etik för ingenjörer)",
-          "Läs de fem etikartiklarna – listan nedan",
-          "Svara på de tre entry-frågorna individuellt",
+          { text: "Gå på F9 (etik för ingenjörer)" },
+          { text: "Läs de fem etikartiklarna — listan nedan" },
+          { text: "Svara på de tre entry-frågorna individuellt", pdf: "pdfs/s6-ethics.pdf", page: 1 },
         ],
         questions: [
           {
@@ -966,15 +966,15 @@ window.COURSE = {
           },
         ],
         atSeminar: [
-          "Task 1: debatt om ingenjörens ansvar (case 1–3, pro/contra)",
-          "Task 2: para ihop Berenbachs dilemman med exempel från ditt projekt",
-          "Task 3a–b: etisk bedömning av uppsatsens produkt + bedrägeririsk",
-          "Task 3c: skissa Section 4 (etik) i uppsatsen",
-          "Task 3d: revidera abstraktet",
+          { text: "Task 1: debatt om ingenjörens ansvar (case 1–3, pro/contra)", pdf: "pdfs/s6-ethics.pdf", page: 1 },
+          { text: "Task 2: para ihop Berenbachs dilemman med exempel från ditt projekt", pdf: "pdfs/s6-ethics.pdf", page: 2 },
+          { text: "Task 3a–b: etisk bedömning av uppsatsens produkt + bedrägeririsk", pdf: "pdfs/s6-ethics.pdf", page: 2 },
+          { text: "Task 3c: skissa Section 4 (etik) i uppsatsen", pdf: "pdfs/s6-ethics.pdf", page: 2 },
+          { text: "Task 3d: revidera abstraktet", pdf: "pdfs/s6-ethics.pdf", page: 2 },
         ],
         after: [
-          "Slutversion av projektrapporten (söndag)",
-          "Uppsatsutkast 2 till måndag kv 7",
+          { text: "Slutversion av projektrapporten (söndag)", href: "https://canvas.education.lu.se/courses/43923/assignments/314517" },
+          { text: "Uppsatsutkast 2 till måndag kv 7", href: "https://canvas.education.lu.se/courses/43923/assignments/314540" },
         ],
       },
       deadlines: [
@@ -1070,9 +1070,9 @@ window.COURSE = {
         purpose:
           "Pitcha ert projekt och agera diskutant på ett annat projekts pitch.",
         prep: [
-          "Skicka rapporten till diskussionsgruppen senast 2 dagar före",
-          "Ladda upp presentationsmaterial senast dagen före",
-          "Läs rapporten du ska vara diskutant på",
+          { text: "Skicka rapporten till diskussionsgruppen senast 2 dagar före", href: "https://canvas.education.lu.se/courses/43923/assignments/314516" },
+          { text: "Ladda upp presentationsmaterial senast dagen före", href: "https://canvas.education.lu.se/courses/43923/assignments/314515" },
+          { text: "Läs rapporten du ska vara diskutant på" },
         ],
         questions: [
           {
@@ -1085,10 +1085,12 @@ window.COURSE = {
           },
         ],
         atSeminar: [
-          "Pitcha ert projekt",
-          "Var diskutant på ett annat projekt",
+          { text: "Pitcha ert projekt", pdf: "pdfs/project-assignment.pdf", page: 5 },
+          { text: "Var diskutant på ett annat projekt", pdf: "pdfs/project-assignment.pdf", page: 17 },
         ],
-        after: ["Inget – bara uppsatsens slutversion kvar (7 januari)"],
+        after: [
+          { text: "Inget — bara uppsatsens slutversion kvar (7 januari)", href: "https://canvas.education.lu.se/courses/43923/assignments/314538" },
+        ],
       },
       deadlines: [
         {

@@ -188,8 +188,9 @@ Sidan läses uppifrån och ner:
 1. **Rubrik** — vecka, datum, tema, en mening om veckan, och en **snabböverblick** på en rad:
    `2 deadlines · 5 texter · 2 föreläsningar · 4 videor · S4 fre 27/11` med ikoner.
 2. **Nästa inlämning** — en rad, bara om nästa deadline ligger i en annan vecka.
-3. **Seminarium** (bredast, först) — dokumentlänkar, Förberedelse, På seminariet, Efter seminariet
-   och Frågor. Bara Frågor är hopfällt: på/efter-vyn är det man agerar på och ska synas direkt.
+3. **Seminarium** (bredast, först) — i den ordning man gör sakerna: **Förberedelse**, **Läsning
+   inför** (kort lista med länkar), **På seminariet** (numrerade rader), **Efter seminariet** och
+   Frågor. Bara Frågor är hopfällt.
 4. **Läsning** och **Undervisning** — under seminariet i samma kolumn.
 5. **Deadlines** i högerspalten, plus **Kursen** som ett kort över hela bredden längst ner.
 6. **Bläddra** till föregående eller nästa vecka.
@@ -241,7 +242,9 @@ föreläsningar, videor, seminarium. Ger översikt utan att man scrollar.
 
 **Veckogrupp (`.group-h`)** — i Deadlines-vyn: veckans namn som länk, plus datumintervall i `muted`.
 
-**Extern markör (`.row-ext`)** — litet `↗` efter en radtitel som leder ut ur sidan (Canvas).
+**Extern markör (`↗` / `.row-ext`)** — varje rad som leder till en källa (PDF-sida, Canvas,
+video) har en diskret pil längst ut. Ingenting som ser klickbart ut får vara dött, och ingenting
+som är klickbart ska se ut som text: rader med länk har pil, rader utan har ingen.
 
 **Inställningar**: `seg` (två eller tre val) för dokumentbeteende, tema och bockar.
 
@@ -255,6 +258,8 @@ PDF:en på första sidan. Raden i sig är bara en länk när den inte innehålle
 ## Do's and Don'ts
 
 Do:
+- Länka alltid till originalet: en seminarieuppgift till sin sida i PDF:en, en deadline till sin
+  Canvas-inlämning, en läsning till första rätt sida. Sidan aggregerar källor, den ersätter dem inte.
 - Använd en ikon per radtyp: föreläsning, video, text, deadline, seminarie, dokument.
 - Länka till Canvas för inlämningar och till PDF:er för slides — en rad som ser klickbar ut ska
   leda någonstans.

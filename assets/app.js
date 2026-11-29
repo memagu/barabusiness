@@ -316,22 +316,57 @@
     return row;
   }
 
-  function prepRow(w, text, i) {
+  function prepRow(w, item, i) {
+    const text = typeof item === "string" ? item : item.text;
     const key = `prep:${w.n}:${i}`;
     const done = isDone(key);
-    const row = el("div", "row" + (prefs.track ? "" : " no-check") + (done && prefs.track ? " done" : ""));
-    const main = el("div", "grow");
+    const target = item.pdf ? `${item.pdf}#page=${item.page || 1}` : item.href;
+    const row = el(
+      "div",
+      "row" + (prefs.track ? "" : " no-check") + (done && prefs.track ? " done" : "")
+    );
+
+    let cb = null;
     if (prefs.track) {
-      const cb = checkbox(key);
+      cb = checkbox(key, text);
       row.append(cb);
-      const lab = el("label", "row-title", text);
-      lab.htmlFor = cb.id;
-      main.append(lab);
-    } else {
-      main.append(el("div", "row-title", text));
     }
+
+    const main = el("div", "grow");
+    if (target) {
+      const a = el("a", "row-title", text);
+      a.href = target;
+      a.target = "_blank";
+      a.rel = "noopener";
+      main.append(a);
+    } else {
+      const lab = el("label", "row-title", text);
+      if (cb) lab.htmlFor = cb.id;
+      main.append(lab);
+    }
+
     row.append(main);
+    if (target) row.append(el("div", "row-right", "↗"));
     return row;
+  }
+
+  function linkRow(item, num) {
+    const href = item.pdf ? `${item.pdf}#page=${item.page || 1}` : item.href;
+    const a = document.createElement(href ? "a" : "div");
+    a.className = "row";
+    if (href) {
+      a.href = href;
+      a.target = "_blank";
+      a.rel = "noopener";
+    }
+    if (num != null) a.append(el("span", "row-num", String(num)));
+    else a.append(icon("arrow", 14));
+
+    const main = el("div", "grow");
+    main.append(el("div", "row-title", item.text));
+    a.append(main);
+    if (href) a.append(el("div", "row-right", "↗"));
+    return a;
   }
 
   function readingRow(w, r) {
@@ -405,6 +440,46 @@
     return box;
   }
 
+  function glance(w) {
+    const box = el("div", "glance");
+    const add = (ic, n, label) => {
+      if (!n) return;
+      const s = el("span", "glance-item");
+      s.append(icon(ic, 13), el("span", null, `${n} ${label}`));
+      box.append(s);
+    };
+    add("flag", w.deadlines?.length, w.deadlines?.length === 1 ? "deadline" : "deadlines");
+    add("book", w.readings?.length, "texter");
+    add("lecture", w.lectures?.length, "föreläsningar");
+    add("play", w.videos?.length, "videor");
+    if (w.seminar) {
+      const s = el("span", "glance-item");
+      s.append(icon("people", 13), el("span", null, `${w.seminar.id} ${w.seminar.day}`));
+      box.append(s);
+    }
+    return box;
+  }
+
+  function glance(w) {
+    const box = el("div", "glance");
+    const add = (ic, n, label) => {
+      if (!n) return;
+      const s = el("span", "glance-item");
+      s.append(icon(ic, 13), el("span", null, `${n} ${label}`));
+      box.append(s);
+    };
+    add("flag", w.deadlines?.length, w.deadlines?.length === 1 ? "deadline" : "deadlines");
+    add("book", w.readings?.length, "texter");
+    add("lecture", w.lectures?.length, "föreläsningar");
+    add("play", w.videos?.length, "videor");
+    if (w.seminar) {
+      const s = el("span", "glance-item");
+      s.append(icon("people", 13), el("span", null, `${w.seminar.id} ${w.seminar.day}`));
+      box.append(s);
+    }
+    return box;
+  }
+
   function seminarBlock(w) {
     const s = w.seminar;
     const card = el("section", "card");
@@ -432,6 +507,7 @@
       body.append(links);
     }
 
+    /* 1. förberedelse – det man gör först */
     if (s.prep?.length) {
       body.append(subHead("Förberedelse", s.prep.length));
       const rows = el("div", "rows");
@@ -439,20 +515,43 @@
       body.append(rows);
     }
 
+    /* 2. vad som ska läsas */
+    if (w.readings?.length) {
+      body.append(subHead("Läsning inför", w.readings.length));
+      const rows = el("div", "rows");
+      w.readings.forEach((r) => {
+        const a = el("a", "row");
+        if (r.file) a.href = `${r.file}#page=${r.chunks?.[0]?.page || 1}`;
+        else if (r.link) a.href = r.link;
+        else return;
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.append(icon("book", 14));
+        const main = el("div", "grow");
+        main.append(el("div", "row-title", r.title));
+        a.append(main, el("div", "row-right", "↗"));
+        rows.append(a);
+      });
+      body.append(rows);
+    }
+
+    /* 3. på seminariet */
     if (s.atSeminar?.length) {
-      body.append(subHead("På seminariet"));
-      const ul = el("ul", "plain");
-      s.atSeminar.forEach((x) => ul.append(el("li", null, x)));
-      body.append(ul);
+      body.append(subHead("På seminariet", s.atSeminar.length));
+      const rows = el("div", "rows");
+      s.atSeminar.forEach((item, i) => rows.append(linkRow(item, i + 1)));
+      body.append(rows);
     }
 
+    /* 4. efter seminariet */
     if (s.after?.length) {
-      body.append(subHead("Efter seminariet"));
-      const ul = el("ul", "plain");
-      s.after.forEach((x) => ul.append(el("li", null, x)));
-      body.append(ul);
+      body.append(subHead("Efter seminariet", s.after.length));
+      const rows = el("div", "rows");
+      s.after.forEach((item) => rows.append(linkRow(item)));
+      body.append(rows);
     }
 
+    /* 5. frågor */
     if (s.questions?.length) {
       const det = el("details", "fold");
       det.append(el("summary", null, `Frågor att förbereda (${s.questions.length})`));
