@@ -5,8 +5,12 @@ description: Synkar kursöversikten mot Canvas-kursen ETSF25 (43923) — deadlin
 
 # Canvas-sync
 
-Sidan är en spegling av Canvas-kursen **ETSF25, course_id 43923**. Canvas är källan, `data/course.js`
-är kopian. Allt som visas ska gå att spåra till en Canvas-sida, en PDF-sida eller en Canvas-uppgift.
+Sidan är en spegling av Canvas-kursen **ETSF25, course_id 43923** *och* av kursens egna PDF:er i
+`pdfs/`. `data/course.js` är kopian. Allt som visas ska gå att spåra till en Canvas-sida, en
+PDF-sida eller en Canvas-uppgift.
+
+Läs alltid **steg 0** först: kursöversikten är schemat, Canvas är uppgifterna. Att bara titta i
+Canvas moduler ger filerna men inte kurslogiken.
 
 ## Vad som speglas
 
@@ -17,12 +21,55 @@ Sidan är en spegling av Canvas-kursen **ETSF25, course_id 43923**. Canvas är k
 | Läslistan per kv | `weeks[].readings[]` med `file` + `chunks[].page` |
 | Videor och föreläsningsslides | `weeks[].videos[]` / `lectures[].slides[]` |
 | Övriga filer (To Do, slides, uppgiftsbeskrivningar) | `COURSE.materials[]` |
-| Schema, rum, lärare, betyg | `weeks[].lectures[]`, `COURSE.*` |
+| Schema, rum, lärare (från `kursoversikt.pdf`) | `weeks[].lectures[]`, `COURSE.*` |
 
 **Speglas inte:** personliga betyg, Inbox, diskussionsforumet, `Hjälp`/`Backup Zoom`-sidorna.
 Löpande nyheter (announcements) läses för att upptäcka ändringar, men kopieras inte in som text.
 
-## 1. Hämta läget
+## 0. Läs kursens egna dokument först
+
+Kursen beskriver sig själv i två PDF:er i `pdfs/`. De är schemat och kurslogiken — Canvas är bara
+uppgifterna och filerna. Läs dem innan du jämför något:
+
+```sh
+pdftotext -layout pdfs/kursoversikt.pdf -   # hela terminen: vecka, föreläsning, seminarium, deadlines
+pdftotext -layout pdfs/kursprogram.pdf -    # syfte, innehåll per kv, examination, betyg
+```
+
+**`kursoversikt.pdf`** är en tabell med en rad per kursvecka: föreläsningarnas tid och sal, vilket
+seminarium som hör dit, och alla inlämningar med veckodag. Det är den som avgör vad en vecka
+*innehåller* — inte modullistan i Canvas.
+
+**`kursprogram.pdf`** ger syfte, kursinnehåll per kv, examinationsformer och betygskrav.
+
+Seminariernas innehåll (förberedelse, uppgifter, vad som händer på plats) står i `pdfs/s1-…` till
+`pdfs/s7-…`, inte i kursöversikten.
+
+**Om en PDF är en bild** (pdftotext ger nästan inget): rendera sidan och läs den visuellt.
+
+```sh
+pdftoppm -png -r 150 -f 1 -l 1 pdfs/kursoversikt.pdf /tmp/schema   # -> /tmp/schema-1.png
+```
+
+Läs bilden med `read`-verktyget. `canvas_read_file` kan också extrahera text ur de flesta filer —
+prova den först.
+
+### Vilken källa vinner?
+
+| Fråga | Källa |
+|---|---|
+| Vad händer i vecka N (föreläsning, seminarium, tema) | `kursoversikt.pdf` |
+| Deadline för en inlämning | Canvas (`due_at`) — och kursöversikten som kontroll |
+| Seminariepassens egna deadlines (S1–S7, quizet) | Canvas, de finns inte i kursöversikten |
+| Vad ska förberedas och göras på seminariet | seminarie-PDF:erna |
+| Länk till inlämningen | Canvas assignment-id |
+| Litteratur och sidor | läslistesidan på Canvas |
+
+Om kursöversikten och Canvas säger olika datum: **Canvas vinner** (det är där inlämningen sker), men
+notera avvikelsen — läraren uppdaterar kursöversikten löpande och den kan vara äldre. Kolla
+"senast uppdaterad" i filens huvud.
+
+## 1. Hämta läget från Canvas
 
 ```
 canvas_list_assignments({ course_id: 43923 })          // alla uppgifter + due + id
@@ -73,6 +120,9 @@ Regler:
 
 ```sh
 node --check data/course.js && node --check assets/app.js
+
+# stäm av veckans föreläsningar mot kursöversikten
+pdftotext -layout pdfs/kursoversikt.pdf - | sed -n '/^ *1 /,/To 7 januari/p'
 
 python3 -m http.server 8899 &
 # kontrollera att alla pdf-länkar finns
