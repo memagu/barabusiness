@@ -164,28 +164,33 @@ Sidomenyn, uppifrån: varumärke, Material, Uppgifter, avdelare, veckolista (num
 pågående vecka), och längst ner framsteg + ikonknappar. Vald vecka är vit panel med 1 px kant;
 pågående vecka har en accentpunkt.
 
-Veckovyn är delad i två regioner i stället för en lång kolumn: materialet till vänster och det som
-ska göras till höger.
+Veckovyn är fyra **kort** i två kolumner. Korten är regionerna — de ger ögat en ram att stanna på
+och en rubrik att skanna efter.
 
 ```
 ┌──────────────────────────────────┬─────────────────────────┐
-│ Läsning                          │ Deadlines               │
-│ Undervisning                     │ Seminarium + förberedelse│
-└──────────────────────────────────┴─────────────────────────┘
+│ Seminarium                       │ Deadlines               │
+│ Läsning                          │                         │
+│ Undervisning                     │                         │
+├──────────────────────────────────┴─────────────────────────┤
+│ Kursen (länkar, full bredd)                                │
+└────────────────────────────────────────────────────────────┘
 ```
 
-Regionerna är `minmax(0,1fr) / 340px` med 40 px mellanrum. Under 1000 px staplas de, och då kommer
-högerspalten (deadlines och seminarium) först — det är det man öppnar sidan för.
+Regionerna är `minmax(0,1fr) / 340px` med 40 px mellanrum; högerspalten är sticky så att deadlines
+följer med när man läser. Under 1000 px staplas de: deadlines först, sedan seminarium, läsning,
+undervisning och sist Kursen — det är ordningen man öppnar sidan i.
 
 Sidan läses uppifrån och ner:
 
 1. **Rubrik** — vecka, datum, tema, en mening om veckan, och en **snabböverblick** på en rad:
    `2 deadlines · 5 texter · 2 föreläsningar · 4 videor · S4 fre 27/11` med ikoner.
 2. **Nästa inlämning** — en rad, bara om nästa deadline ligger i en annan vecka.
-3. **Region höger** — Deadlines den här veckan, sedan seminariet med dokumentlänkar, förberedelse
-   och hopfällda frågor.
-4. **Region vänster** — Läsning med sidhänvisningar, sedan Undervisning (föreläsningar och videor).
-5. **Bläddra** till föregående eller nästa vecka.
+3. **Seminarium** (bredast, först) — dokumentlänkar, Förberedelse, På seminariet, Efter seminariet
+   och Frågor. Bara Frågor är hopfällt: på/efter-vyn är det man agerar på och ska synas direkt.
+4. **Läsning** och **Undervisning** — under seminariet i samma kolumn.
+5. **Deadlines** i högerspalten, plus **Kursen** som ett kort över hela bredden längst ner.
+6. **Bläddra** till föregående eller nästa vecka.
 
 Deadlines-vyn grupperar alla kommande inlämningar per vecka, med veckans namn som rubrik och
 passerade/avklarade hopfällda längst ner.
@@ -210,7 +215,14 @@ material. Grid med tre kolumner: 16 px ledare (ikon eller checkbox), innehåll, 
 Hela raden är en `<a>` när raden leder någonstans; då syns hover-bakgrund och en chevron till höger.
 Rader med checkbox är inte klickbara i sig — titeln är länken.
 
-**Sektionsrubrik (`.sec-head`)** — ikon + 13 px rubrik + antal i `muted`. Ingen versal, ingen linje.
+**Kort (`.card`)** — panel, 1 px kant, 8 px radie. Rubrikrad (`.card-head`) med ikon, titel och
+antal, och en tunn avgränsare mot innehållet. Raderna blöder ut till kortets kanter så hover och
+avgränsare går hela vägen.
+
+**Underrubrik (`.sub-head`)** — 12 px / 600 i `ink-2`, med valfritt antal. Används inuti kort för
+Förberedelse, På seminariet, Efter seminariet.
+
+**Sektionsrubrik (`.sec-head`)** — används bara i Deadlines-vyn, där grupperna inte är kort.
 
 **Piller (`.pill`)** — status: `now` (pågår, accent) och `hot` (idag/imorgon, signal). Används sparsamt.
 

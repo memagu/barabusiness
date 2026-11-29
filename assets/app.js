@@ -197,6 +197,24 @@
     return h;
   }
 
+  function cardEl(title, iconName, count) {
+    const card = el("section", "card");
+    const head = el("header", "card-head");
+    if (iconName) head.append(icon(iconName, 14));
+    head.append(el("h2", null, title));
+    if (count != null) head.append(el("span", "count", String(count)));
+    const body = el("div", "card-body");
+    card.append(head, body);
+    return { card, head, body };
+  }
+
+  function subHead(title, count) {
+    const h = el("h3", "sub-head");
+    h.append(document.createTextNode(title));
+    if (count != null) h.append(el("span", "count", String(count)));
+    return h;
+  }
+
   function section(title, iconName, count) {
     const s = el("section", "sec");
     s.append(secHead(title, iconName, count));
@@ -389,14 +407,15 @@
 
   function seminarBlock(w) {
     const s = w.seminar;
-    const sec = el("section", "sec");
+    const card = el("section", "card");
+    const head = el("header", "card-head sem-card-head");
+    head.append(el("span", "sem-id", s.id), el("h2", null, s.title), tag(s.track));
+    card.append(head);
 
-    const bar = el("div", "sem-bar");
-    bar.append(el("span", "sem-id", s.id), el("h2", null, s.title), tag(s.track));
-    bar.append(
-      el("span", "sem-bar-meta", `${s.day} · C ${C.seminarTimes.C} · D ${C.seminarTimes.D} · E ${C.seminarTimes.E}`)
+    const body = el("div", "card-body");
+    body.append(
+      el("p", "sem-meta", `${s.day} · C ${C.seminarTimes.C} · D ${C.seminarTimes.D} · E ${C.seminarTimes.E}`)
     );
-    sec.append(bar);
 
     if (s.file || s.links?.length) {
       const links = el("div", "links");
@@ -410,19 +429,33 @@
         a.append(icon("doc", 13), document.createTextNode(l.label));
         links.append(applyDoc(a, l.file, l.page || 1, l.label));
       });
-      sec.append(links);
+      body.append(links);
     }
 
     if (s.prep?.length) {
-      sec.append(secHead("Förberedelse", "list", s.prep.length));
+      body.append(subHead("Förberedelse", s.prep.length));
       const rows = el("div", "rows");
       s.prep.forEach((p, i) => rows.append(prepRow(w, p, i)));
-      sec.append(rows);
+      body.append(rows);
+    }
+
+    if (s.atSeminar?.length) {
+      body.append(subHead("På seminariet"));
+      const ul = el("ul", "plain");
+      s.atSeminar.forEach((x) => ul.append(el("li", null, x)));
+      body.append(ul);
+    }
+
+    if (s.after?.length) {
+      body.append(subHead("Efter seminariet"));
+      const ul = el("ul", "plain");
+      s.after.forEach((x) => ul.append(el("li", null, x)));
+      body.append(ul);
     }
 
     if (s.questions?.length) {
       const det = el("details", "fold");
-      det.append(el("summary", null, `Frågor (${s.questions.length})`));
+      det.append(el("summary", null, `Frågor att förbereda (${s.questions.length})`));
       const ol = el("ol", "qs");
       s.questions.forEach((q) => {
         const li = el("li", null, q.q);
@@ -435,28 +468,11 @@
         ol.append(li);
       });
       det.append(ol);
-      sec.append(det);
+      body.append(det);
     }
 
-    if (s.atSeminar?.length || s.after?.length) {
-      const det = el("details", "fold");
-      det.append(el("summary", null, "På och efter seminariet"));
-      if (s.atSeminar?.length) {
-        det.append(el("div", "row-meta", "På seminariet"));
-        const ul = el("ul", "plain");
-        s.atSeminar.forEach((x) => ul.append(el("li", null, x)));
-        det.append(ul);
-      }
-      if (s.after?.length) {
-        det.append(el("div", "row-meta", "Efter seminariet"));
-        const ul = el("ul", "plain");
-        s.after.forEach((x) => ul.append(el("li", null, x)));
-        det.append(ul);
-      }
-      sec.append(det);
-    }
-
-    return sec;
+    card.append(body);
+    return card;
   }
 
   function renderVecka(host, n) {
@@ -487,43 +503,71 @@
       host.append(a);
     }
 
-    /* två regioner: vad som ska göras (höger) och materialet (vänster) */
+    /* två regioner: deadlines till höger, resten i läsordning till vänster */
     const grid = el("div", "week-grid");
     const rail = el("div", "week-rail");
     const col = el("div", "week-main");
+    const foot = el("div", "week-foot");
 
     if (w.deadlines?.length) {
-      const s = section("Deadlines", "flag", w.deadlines.length);
+      const d = cardEl("Deadlines", "flag", w.deadlines.length);
       const rows = el("div", "rows");
       w.deadlines
         .slice()
         .sort((a, b) => parse(a.date) - parse(b.date))
-        .forEach((d) => rows.append(deadlineRow({ ...d, due: parse(d.date) })));
-      s.append(rows);
-      rail.append(s);
+        .forEach((x) => rows.append(deadlineRow({ ...x, due: parse(x.date) })));
+      d.body.append(rows);
+      rail.append(d.card);
     }
 
-    if (w.seminar) rail.append(seminarBlock(w));
+    /* snabblänkar i högerspalten */
+    const k = cardEl("Kursen", "doc");
+    const krows = el("div", "rows");
+    [
+      ["Kursöversikt", "pdfs/kursoversikt.pdf", "Schema och alla deadlines"],
+      ["Projektuppgiften", "pdfs/project-assignment.pdf", "Task 1–13"],
+      ["Uppsatsuppgiften", "pdfs/essay-assignment.pdf", "Krav och betygsmatris"],
+    ].forEach(([label, file, note]) => {
+      const a = el("a", "row");
+      a.append(icon("doc", 15));
+      const main = el("div", "grow");
+      main.append(el("div", "row-title", label), el("div", "row-note", note));
+      a.append(main, el("div", "row-right muted", "PDF"));
+      krows.append(applyDoc(a, file, 1, label));
+    });
+    const c = el("a", "row");
+    c.href = C.canvas;
+    c.target = "_blank";
+    c.rel = "noopener";
+    c.append(icon("flag", 15));
+    const cm = el("div", "grow");
+    cm.append(el("div", "row-title", "Kursen i Canvas"), el("div", "row-note", "Inlämningar och diskussioner"));
+    c.append(cm, el("div", "row-right muted", "↗"));
+    krows.append(c);
+    k.body.append(krows);
+    foot.append(k.card);
+
+    if (w.seminar) col.append(seminarBlock(w));
 
     if (w.readings?.length) {
-      const s = section("Läsning", "book", w.readings.length);
+      const r = cardEl("Läsning", "book", w.readings.length);
       const rows = el("div", "rows");
-      w.readings.forEach((r) => rows.append(readingRow(w, r)));
-      s.append(rows);
-      col.append(s);
+      w.readings.forEach((x) => rows.append(readingRow(w, x)));
+      r.body.append(rows);
+      col.append(r.card);
     }
 
     if (w.lectures?.length || w.videos?.length || w.extra?.length) {
-      const s = section("Undervisning", "lecture");
+      const u = cardEl("Undervisning", "lecture");
       const rows = el("div", "rows");
       (w.lectures || []).forEach((l) => rows.append(lectureRow(l)));
       (w.extra || []).forEach((l) => rows.append(lectureRow(l)));
       (w.videos || []).forEach((v) => rows.append(videoRow(v)));
-      s.append(rows);
-      col.append(s);
+      u.body.append(rows);
+      col.append(u.card);
     }
 
-    grid.append(col, rail);
+    grid.append(col, rail, foot);
     host.append(grid);
 
     /* bläddra */

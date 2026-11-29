@@ -23,6 +23,23 @@ innehåll — hamnar något i fel spalt blir sidan rörig igen.
 
 ---
 
+## 015 – Kort som regionsgränser, inget viktigt hopfällt
+
+**Status:** gäller
+
+**Kontext:** Raderna flöt ihop när regionerna saknade ram. "På och efter seminariet" låg dessutom
+hopfällt, trots att det är det man agerar på under veckan.
+
+**Beslut:** Fyra kort i veckovyn (Seminarium, Läsning, Undervisning, Deadlines) med rubrikrad och
+antal. Seminariet flyttas till huvudkolumnen och får bredden; deadlines ligger i en sticky
+högerspalt; "Kursen" blir ett kort över hela bredden längst ner. På seminariet och Efter seminariet
+renderas som synliga underrubriker — bara Frågor är fortfarande hopfällt.
+
+**Konsekvens:** Sidan går att skanna i block i stället för att läsas rad för rad. Fler rubriker att
+hålla konsekventa, och högerspalten blir tom under deadlines på långa veckor (den är sticky).
+
+---
+
 ## 014 – Bockar är en inställning, inte standard
 
 **Status:** gäller

@@ -244,18 +244,58 @@ main:focus { outline: none; }
 }
 .glance-item .ico { stroke-width: 1.9; }
 
+/* kort */
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.card-head {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.card-head h2 { font-size: 13px; font-weight: 600; }
+.card-head .count { font-size: 12px; color: var(--muted); }
+.card-head .ico { stroke-width: 1.9; }
+.card-body { padding: 0 8px 8px; }
+.card-body > .plain { padding: 4px 6px 0; margin: 0 0 0 18px; }
+
+.sub-head {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12px; font-weight: 600; color: var(--ink-2);
+  margin: 14px 6px 2px;
+}
+.sub-head .count { font-size: 11.5px; font-weight: 400; color: var(--muted); }
+
+.sem-card-head { align-items: baseline; }
+.sem-card-head h2 { font-size: 14px; }
+.sem-meta { font-size: 12px; color: var(--muted); padding: 8px 6px 0; }
+.card-body > .links { padding: 8px 6px 0; margin: 0; }
+
 /* två regioner i veckovyn */
 .week-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
-  grid-template-areas: "main rail";
+  grid-template-areas:
+    "main rail"
+    "foot foot";
   gap: 0 40px;
   align-items: start;
 }
+.week-foot { grid-area: foot; min-width: 0; }
+.week-foot .rows { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0 16px; }
+.week-foot .row { border-top: 0; }
 .week-main { grid-area: main; min-width: 0; }
 .week-rail { grid-area: rail; min-width: 0; }
+@media (min-width: 1001px) {
+  .week-rail { position: sticky; top: 16px; align-self: start; }
+}
+.week-grid > div > .card:last-child { margin-bottom: 0; }
 @media (max-width: 1000px) {
-  .week-grid { grid-template-columns: 1fr; grid-template-areas: "rail" "main"; gap: 0; }
+  .week-grid { grid-template-columns: 1fr; grid-template-areas: "rail" "main" "foot"; gap: 0; }
 }
 
 /* veckogrupper i deadlines-vyn */
